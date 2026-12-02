@@ -1,10 +1,10 @@
 /* ---------- detail ---------- */
 var dMap=null,dIO=[];
 // day photos: justified rows that keep each photo's own orientation (no forced crops)
-function pgHTML(ps,ctx){if(!ps.length)return '';var rows=[],n=ps.length,i=0;var sizes=n===4?[2,2]:n===5?[3,2]:null;
- if(sizes)sizes.forEach(function(k){rows.push(ps.slice(i,i+k));i+=k});else for(;i<n;i+=3)rows.push(ps.slice(i,i+3));
- return '<div class="pg">'+rows.map(function(r){var sum=0;r.forEach(function(p){sum+=(p.w||3)/(p.h||4)});var mw=r.length===1?((p0=r[0]).w>p0.h?100:58):(sum<1.6?78:100);
-  return '<div class="pgr" style="max-width:'+mw+'%">'+r.map(function(p){var ar=(p.w||3)/(p.h||4);return img(p,{lift:true,attrs:' data-lbi="'+ctx.indexOf(p)+'"',alt:p.place,sizes:'(max-width:860px) '+Math.round(100*ar/sum)+'vw, '+Math.round(45*ar/sum)+'vw',style:'flex:'+ar.toFixed(3)+' 1 0;aspect-ratio:'+(p.w||3)+'/'+(p.h||4)})}).join('')+'</div>'}).join('')+'</div>'}
+function pgHTML(ps,ctx){if(!ps.length)return '';var rows=[],n=ps.length,i=0;var mob=isMob(),sizes=!mob&&(n===4?[2,2]:n===5?[3,2]:null);
+ if(sizes)sizes.forEach(function(k){rows.push(ps.slice(i,i+k));i+=k});else for(;i<n;i+=(mob?2:3))rows.push(ps.slice(i,i+(mob?2:3)));
+ return '<div class="pg">'+rows.map(function(r){var sum=0;r.forEach(function(p){sum+=(p.w||3)/(p.h||4)});var solo=r.length===1;var mw=solo?(mob?100:((p0=r[0]).w>p0.h?100:58)):(sum<1.6&&!mob?78:100);
+  return '<div class="pgr'+(solo?' solo':'')+'" style="max-width:'+mw+'%">'+r.map(function(p){var ar=(p.w||3)/(p.h||4);return img(p,{lift:true,attrs:' data-lbi="'+ctx.indexOf(p)+'"',alt:p.place,sizes:'(max-width:860px) '+(solo?100:Math.round(100*ar/sum))+'vw, '+Math.round(45*ar/sum)+'vw',style:'flex:'+ar.toFixed(3)+' 1 0;aspect-ratio:'+(p.w||3)+'/'+(p.h||4)})}).join('')+'</div>'}).join('')+'</div>'}
 var p0;
 // v9.2b trip page: cover, one short line, places, route map, photos grouped by place.
 // v9.2k: non-draft day cards (itinerary) sit between the map and leftover photos.
@@ -158,10 +158,11 @@ function setupDetailMap(t,view){
   if(t.moments)routes=[{pts:tripPts(t),cls:'tg',bend:.1}];
   var stops=osmOK?pois.map(function(s){return {city:s.city,lat:s.lat,lng:s.lng}}):(area?[]:t.stops.map(function(s){return {city:s.city,lat:s.lat,lng:s.lng}}).concat(legStops(t)));
   dMap.setRoutes(routes,stops);
+  if(osmOK)addOSMCredit(box);
   if(isC)dMap.opt.labelAllow=chinaLabelAllow();
   var cap0=isC?(chinaProvinces().length+' 个地方'):area?t.countries.join('、'):isE?'4 次':t.cityCount+' 座城';
   var fitPts=osmOK?cityPts:isC?cnFrame:framePts;
-  var fitPad=isC?(isMob()?[.05,.04,.1,.04]:[.07,.06,.08,.06]):(isMob()?[.14,.1,.16,.1]:[.12,.12,.16,.12]);
+  var fitPad=isC?(isMob()?[.05,.04,.1,.04]:[.07,.06,.08,.06]):(osmOK?[.18,.12,.2,.12]:(isMob()?[.16,.1,.16,.1]:[.14,.1,.14,.1]));
   var minS=isC?0:isE?7:moscow?Math.max(1.2,routeSpan(pts)*1.08):osmOK?cityMinSpan(t):frameMinSpan(t);
   var fitAll={pad:fitPad,minSpan:minS};
   dMap.fitAll=fitAll;
@@ -188,9 +189,9 @@ function setupDetailMap(t,view){
   var on=-1,outT=0;
   function lightUp(el){clearTimeout(outT);var si=+el.getAttribute('data-stop');if(si===on)return;on=si;$$('.st-c',view).forEach(function(c){c.classList.toggle('on',c===el)});
    if(isE){dMap.rings=+el.getAttribute('data-visit')+1;$('#dmapcap').textContent='第 '+dMap.rings+' 次';dMap.setActive(0);return}
-   if(osmOK){var p=pois[si];$('#dmapcap').textContent=p?p.city:'首尔';dMap.setActive(si);return}
+   if(osmOK){var p=pois[si];$('#dmapcap').textContent=p?p.city:'首尔';dMap.setActive(si);if(p)dMap.view([[p.lng,p.lat]],{pad:[.2,.16,.22,.16],minSpan:Math.max(.08,cityMinSpan(t)*.65),dur:800});return}
    if(area)return;var s=t.stops[si];$('#dmapcap').textContent=s?(s.city+(s.province?' · '+s.province:'')):'';dMap.setActive(si);if(isC&&s&&s.province)dMap.highlight([s.province]);
-   if(!isMob()&&!moscow&&!isC){var ll=s?[s.lng,s.lat]:null,near=ll?[ll]:[pts[si]||pts[0]];if(si>0)near.push(pts[si-1]);if(si<pts.length-1)near.push(pts[si+1]);dMap.view(near,{pad:.22,minSpan:Math.max(routeSpan(near),2),dur:900})}}
+   if(!moscow&&!isC&&s)dMap.view([[s.lng,s.lat]],{pad:[.18,.12,.2,.12],minSpan:Math.max(6,Math.min((routeSpan(pts)||6)*.35,12)),dur:800})}
   function reset(){outT=setTimeout(function(){if(!dMap||gen!==detailMapGen)return;on=-1;$$('.st-c',view).forEach(function(c){c.classList.remove('on')});dMap.setActive(-1);dMap.rings=0;if(isC)dMap.highlight([]);$('#dmapcap').textContent=osmOK?'首尔':cap0;var dest=osmOK?cityPts:moscow?focusPts:isC?cnFrame:framePts;dMap.view(dest,{pad:moscow?[.18,.18,.2,.18]:fitAll.pad,minSpan:osmOK?minS:moscow?0:fitAll.minSpan,dur:900,linear:moscow})},260)}
   $$('.st-c',view).forEach(function(c){c.addEventListener('mouseenter',function(){lightUp(c)});c.addEventListener('focus',function(){lightUp(c)});c.addEventListener('click',function(e){if(e.target.closest('a'))return;lightUp(c)});c.addEventListener('mouseleave',reset);c.addEventListener('blur',reset)});
   // hovering a photo group heading lights its place too
@@ -270,11 +271,12 @@ function wireFootprint(view,sel){
 function renderCountry(view,name){
  var X=countryIndex(),g=X.by[name];if(!g){view.innerHTML=missHTML();return}
  var i=X.order.indexOf(name),prev=X.order[(i-1+X.order.length)%X.order.length],next=X.order[(i+1)%X.order.length];
- var h='<section class="cpage"><div class="wrap"><div class="c-head"><div class="k latin">'+esc(COUNTRY_EN[name]||'')+'</div><h1>'+esc(name)+'</h1>'+
+ var h='<section class="cpage"><div class="wrap"><div class="c-layout"><div class="c-head"><div class="k latin">'+esc(COUNTRY_EN[name]||'')+'</div><h1>'+esc(name)+'</h1>'+
   '<div class="c-meta">'+[g.trips.length+' 段旅行',yearsTxt(g),g.cities.length?g.cities.length+' 座城市':'',g.ph.length?g.ph.length+' 张照片':''].filter(Boolean).map(esc).join(' · ')+'</div></div>'+
-  '<div class="c-grid"><div class="c-map'+(name==='中国'?' cn':'')+'" id="cmap"></div><div class="c-side">'+
+  '<div class="c-side">'+
   (g.cities.length?'<div class="c-k">去过的城市</div><div class="c-cities">'+g.cities.map(function(c){return '<span>'+esc(c)+'</span>'}).join('')+'</div>':'')+
-  '<div class="c-k">这些旅行</div><div class="c-trips">'+g.trips.map(function(t){var cm=companion(t);return '<a href="#/trip/'+t.id+'"><b>'+esc(t.title)+'</b><small>'+esc(t.start&&t.start.length>8?fmtRange(t.start,t.end):(t.visits?t.visits.length+' 次':''))+(cm?' · '+esc(cm.txt):'')+'</small>'+ARROW+'</a>'}).join('')+'</div></div></div>'+
+  '<div class="c-k">这些旅行</div><div class="c-trips">'+g.trips.map(function(t){var cm=companion(t);return '<a href="#/trip/'+t.id+'"><b>'+esc(t.title)+'</b><small>'+esc(t.start&&t.start.length>8?fmtRange(t.start,t.end):(t.visits?t.visits.length+' 次':''))+(cm?' · '+esc(cm.txt):'')+'</small>'+ARROW+'</a>'}).join('')+'</div></div>'+
+  '<div class="c-map'+(name==='中国'?' cn':'')+'" id="cmap"></div></div>'+
   (g.ph.length?'<div class="c-k" style="margin-top:64px">照片</div><div class="c-photos">'+g.ph.map(function(p,j){return img(p,{lift:true,attrs:' data-lbi="'+j+'"',alt:p.place,sizes:'(max-width:860px) 50vw, 25vw'})}).join('')+'</div>':'')+
   '<div class="c-nav"><a href="#/country/'+encodeURIComponent(prev)+'">‹&nbsp; '+esc(prev)+'</a><a href="#/archive" data-sec="archive">全部国家</a><a href="#/country/'+encodeURIComponent(next)+'">'+esc(next)+' &nbsp;›</a></div>'+
   '</div>'+footHTML()+'</section>';

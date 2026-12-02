@@ -15,7 +15,7 @@ function FlatMap(el,opt){
  this.gOver=this.svg.append('g');this.gSeaL=this.gOver.append('g');this.gCty=this.gOver.append('g');this.ctxG=this.gOver.append('g');this.gRoute=this.gOver.append('g');this.gDots=this.gOver.append('g');this.gLbl=this.gOver.append('g');
  this.resize();
 }
-var LAND_STYLE={n:['#1B1814','rgba(201,162,122,.2)'],v:['#5A4A38','rgba(237,230,218,.32)'],hl:['#6E5A44','rgba(237,230,218,.40)'],p:['#161310','rgba(237,230,218,.22)'],pv:['#8A654C','rgba(232,206,170,.82)'],ph:['#A67B56','rgba(246,230,206,.95)']};
+var LAND_STYLE={n:['#3A322B','rgba(237,230,218,.22)'],v:['#6E5A44','rgba(201,162,122,.5)'],hl:['#8A6A4C','rgba(237,230,218,.55)'],p:['#161310','rgba(237,230,218,.22)'],pv:['#8A654C','rgba(232,206,170,.82)'],ph:['#A67B56','rgba(246,230,206,.95)']};
 FlatMap.prototype.resize=function(){
  var el=this.el,W=el.clientWidth||300,H=el.clientHeight||200,o=this.opt;this.W=W;this.H=H;
  this.dpr=Math.min(1.5,window.devicePixelRatio||1);this.cv.width=Math.round(W*this.dpr);this.cv.height=Math.round(H*this.dpr);this.cv.style.width=W+'px';this.cv.style.height=H+'px';
@@ -78,7 +78,7 @@ function refOverlay(fc){if(!fc)return null;var P=d3.geoMercator().scale(REFS).tr
 FlatMap.prototype.paintLand=function(){
  if(this.opt.cityDiagram){this.paintCityDiagram();return;}
  var T=this.T,W=this.W,H=this.H,c=this.cx,dpr=this.dpr,o=this.opt,m=this.m,t=this.t0,cls=this.cls||{},hl=this.hlSet||{};if(!c)return;
- c.setTransform(1,0,0,1,0,0);c.fillStyle='#0E0C0B';c.fillRect(0,0,this.cv.width,this.cv.height);
+ c.setTransform(1,0,0,1,0,0);c.fillStyle='#0B0A09';c.fillRect(0,0,this.cv.width,this.cv.height);
  var set=o.useWorld?((this.landD&&T.k>=1.9)?this.landD:this.landW):this.landD;
  if(this.landO&&this.landO.some(function(r){return r.kind==='land'}))set=null;
  var K=T.k*m,X=T.k*t[0]+T.x,Y=T.k*t[1]+T.y;
@@ -153,7 +153,7 @@ FlatMap.prototype.renderOver=function(){
   for(var j=0;j<=n;j++){var t=j/n,u=1-t,x=u*u*a[0]+2*u*t*mx+t*t*b[0],y=u*u*a[1]+2*u*t*my+t*t*b[1];if(Math.hypot(x-a[0],y-a[1])<7||Math.hypot(x-b[0],y-b[1])<7)continue;lineB.push([x-2.5,y-2.5,x+2.5,y+2.5])}
 }});
  (this.dots||[]).forEach(function(d){var p=self.S(d.ll);d.p=p;var on=d.idx.indexOf(self.active)>=0;var past=self.active>=0&&Math.min.apply(null,d.idx)<=self.active;
-  d.c.style('opacity',o.dotSet&&!o.dotSet[d.city]?0:1);d.c.attr('cx',p[0]).attr('cy',p[1]).attr('r',on?5.4:(o.dotR||3.4)).attr('class','mp-dot '+(on?'cur':(o.progress&&self.active>=0?(past?'past':''):d.cls)));if(o.goldDots){d.c.style('fill',on?'#F0D7B0':'#C9A27A').style('stroke','#1A120C').style('stroke-width','1.7');if(d.hit)d.hit.attr('cx',p[0]).attr('cy',p[1]).style('display',o.dotSet&&!o.dotSet[d.city]?'none':null)}if(!(o.dotSet&&!o.dotSet[d.city]))obst.push([p[0]-5,p[1]-5,p[0]+5,p[1]+5])});
+  d.c.style('opacity',o.dotSet&&!o.dotSet[d.city]?0:1);d.c.attr('cx',p[0]).attr('cy',p[1]).attr('r',on?6:(o.dotR||3.6)).attr('class','mp-dot '+(on?'cur':(o.progress&&self.active>=0?(past?'past':''):d.cls)));if(o.goldDots){d.c.style('fill',on?'#F0D7B0':(self.active>=0?'rgba(201,162,122,.45)':'#C9A27A')).style('stroke','#1A120C').style('stroke-width','1.7');if(d.hit)d.hit.attr('cx',p[0]).attr('cy',p[1]).style('display',o.dotSet&&!o.dotSet[d.city]?'none':null)}else{d.c.style('fill',on?'#C9A27A':(self.active>=0?'rgba(201,162,122,.45)':'#C9A27A')).style('stroke','#C9A27A').style('stroke-width',on?'1.6':'1')}if(!(o.dotSet&&!o.dotSet[d.city]))obst.push([p[0]-5,p[1]-5,p[0]+5,p[1]+5])});
  if(this.pulse){var cur=(this.dots||[]).filter(function(d){return d.idx.indexOf(self.active)>=0})[0];if(cur&&o.pulse!==false){this.pulse.attr('cx',cur.p[0]).attr('cy',cur.p[1]).attr('display',null)}else this.pulse.attr('display','none')}
  if(this.ringsG){var ed=(this.dots||[])[0];this.ringsG.selectAll('circle').remove();if(ed&&this.rings){for(var r=1;r<=this.rings;r++)this.ringsG.append('circle').attr('cx',ed.p[0]).attr('cy',ed.p[1]).attr('r',6+r*8).attr('class','mp-ring').style('opacity',r===this.rings?0.9:0.32)}}
  // city labels with candidate placement + hysteresis
@@ -168,7 +168,7 @@ FlatMap.prototype.renderOver=function(){
   if(prev!=null){var pr=rect(C[prev]);if(bad(pr)===0){best=prev;bs=0}}
   if(best==null)C.forEach(function(c,i){var sc=bad(rect(c))+i*0.01;if(sc<bs){bs=sc;best=i}});
   self.lblPos[d.city]=best;var c=C[best],r=rect(c);if(!((bs>=1&&!on)||bs>=5))placed.push(r);
-  d.t.attr('x',p[0]+c[3]).attr('y',p[1]+c[4]).attr('text-anchor',c[2]).attr('class','mp-lbl'+(on?' cur':'')+(self.active>=0&&!on&&o.progress?' dim':'')).style('opacity',(bs>=1&&!on)||bs>=5?0:1)});
+  d.t.attr('x',p[0]+c[3]).attr('y',p[1]+c[4]).attr('text-anchor',c[2]).attr('class','mp-lbl'+(on?' cur':'')+(self.active>=0&&!on?' dim':'')).style('opacity',(bs>=1&&!on)||bs>=5?0:1)});
  boxes=placed.concat(obst);
  if(this.ctxG){this.ctxG.selectAll('*').remove();if(o.ctxCities&&T0k(self)>=(o.ctxK||1.6)){var stopsLL=(this.dots||[]).map(function(d){return d.ll});
   CTXC.forEach(function(cc){if(stopsLL.some(function(l){return Math.abs(l[0]-cc[1])<0.35&&Math.abs(l[1]-cc[2])<0.35}))return;var p=self.S([cc[1],cc[2]]);if(p[0]<20||p[0]>W-20||p[1]<20||p[1]>H-20-(o.capH||0))return;
@@ -297,7 +297,7 @@ FlatMap.prototype.paintCityDiagram = function() {
   if (!c) return;
   if (!this.cityGeo) throw new Error('paintCityDiagram: cityGeo not initialized');
   c.setTransform(1, 0, 0, 1, 0, 0);
-  c.fillStyle = '#12100E';
+  c.fillStyle = '#2C2622';
   c.fillRect(0, 0, this.cv.width, this.cv.height);
   var m = this.m, t0 = this.t0;
   var K = T.k * m;

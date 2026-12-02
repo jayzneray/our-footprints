@@ -1129,6 +1129,63 @@ body.is-detail .search-toggle{display:none}
 @media (max-width:860px){.hero-idx{margin-top:18px;font-size:10.5px}}
 .idx-sel::after{content:'⌄';font-size:12px;top:50%;transform:translateY(-58%);right:11px;color:var(--muted)}
 
+/* director pass: solid chrome, readable maps, tighter index */
+html.sheet-open,html.sheet-open body{overflow:hidden}
+.top.solid,.is-detail .top,.is-index .top,.is-map .top{background:#12100E;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom-color:var(--line)}
+.mp-lbl{fill:rgba(237,230,218,.85)}
+.mp-lbl.dim{fill:rgba(237,230,218,.42)}
+.cover::after{background:linear-gradient(to bottom,rgba(18,16,14,.5) 0%,rgba(18,16,14,0) 22%),linear-gradient(to top,rgba(18,16,14,.88) 0%,rgba(18,16,14,.4) 42%,transparent 72%)}
+.cover h1{color:#F3EDE3}
+.ending{padding:80px var(--pad) 56px}
+.ending .rule{height:48px;margin-bottom:28px;background:linear-gradient(var(--acc),transparent)}
+.ending h2{color:#8C8378}
+.ending p{color:#8C8378}
+.sec-t,.idx-t,.trip h3,.cover h1{text-wrap:balance;word-break:keep-all;overflow-wrap:normal}
+.facts{max-width:920px}
+.facts>span{flex:0 0 auto;min-width:108px;padding:16px 28px 14px 0}
+.facts b{color:#C9A27A}
+.facts i{font-size:12px;letter-spacing:.14em;color:#8C8378}
+.tl-tr span{min-height:36px;padding:6px 12px;border:1px solid rgba(237,230,218,.18);border-radius:999px}
+.c-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(240px,.78fr);gap:18px 40px;align-items:start;margin-top:28px}
+.c-layout .c-head{grid-column:1;grid-row:1}
+.c-layout .c-side{grid-column:2;grid-row:1 / span 2;padding-top:12px}
+.c-layout .c-map{grid-column:1;grid-row:2;margin:0}
+.trip-quicknav.away{position:relative;top:auto;visibility:hidden;height:0;margin:0;padding:0;border:0;overflow:hidden}
+.resume-journey{left:16px;right:auto;bottom:calc(16px + env(safe-area-inset-bottom));max-width:min(280px,calc(100vw - 32px));display:flex;align-items:center;gap:10px;z-index:40}
+.resume-journey .rj-x{flex:0 0 auto;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border-left:1px solid var(--line2);margin:-4px -6px -4px 2px;color:var(--muted)}
+.resume-journey.park{opacity:0;visibility:hidden;pointer-events:none}
+.dmap .zoom{top:auto;bottom:48px}
+@media (min-width:861px){
+  .dmap.tp-map{position:sticky;top:118px;z-index:4}
+  .dmap.tp-map .box{max-height:calc(100svh - 148px)}
+  .idx-row>a{grid-template-columns:92px 120px minmax(0,1fr) auto 22px;padding:18px 0}
+  .idx-th{width:120px;height:80px}
+}
+@media (max-width:860px){
+  .sheet{top:0;z-index:80;height:100vh;height:100dvh;background:#12100E;padding:76px var(--pad) 28px;overflow:auto}
+  .sheet.open{background:#12100E}
+  .trip .vis:has(.maparts){height:min(52vw,280px);min-height:240px;aspect-ratio:auto}
+  .trip .vis:has(.maparts) .main{height:100%;aspect-ratio:auto}
+  .dmap.tp-map{position:sticky;top:104px;z-index:4;background:#12100E}
+  .dmap.tp-map .box{aspect-ratio:auto;height:min(42vh,320px)}
+  .dmap.tp-map.unstick{position:relative;top:auto}
+  .idx-bar{flex-direction:column;align-items:stretch;gap:10px}
+  .idx-search,.idx-chips,.idx-tools{width:100%}
+  .idx-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .idx-who{padding-top:2px}
+  .idx-who .idx-chip[aria-pressed="true"]{background:transparent;color:var(--acc);border-color:var(--acc)}
+  .idx-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px;width:100%}
+  .idx-stat span{font-size:12px;color:#8C8378;letter-spacing:.08em}
+  .c-layout{grid-template-columns:1fr}
+  .c-layout .c-head,.c-layout .c-side,.c-layout .c-map{grid-column:1;grid-row:auto}
+  .pgr.solo{max-width:100%!important}
+  .c-photos{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.osm-credit{position:absolute;top:auto;left:0;right:0;bottom:0;max-width:none;display:flex;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;gap:4px 8px;padding:16px 10px 6px;background:linear-gradient(to top,rgba(11,10,9,.94),rgba(11,10,9,0));font:10px/1.35 sans-serif;color:rgba(237,230,218,.8);z-index:6;pointer-events:none;overflow:visible}
+.osm-credit a{color:inherit;white-space:normal;overflow:visible;text-overflow:clip;background:none;padding:0;border-radius:0;pointer-events:auto}
+.idx-who{padding-left:2px}
+.idx-who .idx-chip[aria-pressed="true"]{background:transparent;color:var(--acc);border-color:var(--acc)}
+
 /* province labels on the China atlas: tighter than the airy country names */
 .mp-cty.cn{letter-spacing:.12em;font-size:11px;font-family:var(--sans)}
 .mp-lbl,.mp-cty,.mp-sealbl,.mp-city-label,.mp-city-leader{pointer-events:none}

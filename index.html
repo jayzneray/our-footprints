@@ -1151,6 +1151,63 @@ body.is-detail .search-toggle{display:none}
 @media (max-width:860px){.hero-idx{margin-top:18px;font-size:10.5px}}
 .idx-sel::after{content:'⌄';font-size:12px;top:50%;transform:translateY(-58%);right:11px;color:var(--muted)}
 
+/* director pass: solid chrome, readable maps, tighter index */
+html.sheet-open,html.sheet-open body{overflow:hidden}
+.top.solid,.is-detail .top,.is-index .top,.is-map .top{background:#12100E;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom-color:var(--line)}
+.mp-lbl{fill:rgba(237,230,218,.85)}
+.mp-lbl.dim{fill:rgba(237,230,218,.42)}
+.cover::after{background:linear-gradient(to bottom,rgba(18,16,14,.5) 0%,rgba(18,16,14,0) 22%),linear-gradient(to top,rgba(18,16,14,.88) 0%,rgba(18,16,14,.4) 42%,transparent 72%)}
+.cover h1{color:#F3EDE3}
+.ending{padding:80px var(--pad) 56px}
+.ending .rule{height:48px;margin-bottom:28px;background:linear-gradient(var(--acc),transparent)}
+.ending h2{color:#8C8378}
+.ending p{color:#8C8378}
+.sec-t,.idx-t,.trip h3,.cover h1{text-wrap:balance;word-break:keep-all;overflow-wrap:normal}
+.facts{max-width:920px}
+.facts>span{flex:0 0 auto;min-width:108px;padding:16px 28px 14px 0}
+.facts b{color:#C9A27A}
+.facts i{font-size:12px;letter-spacing:.14em;color:#8C8378}
+.tl-tr span{min-height:36px;padding:6px 12px;border:1px solid rgba(237,230,218,.18);border-radius:999px}
+.c-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(240px,.78fr);gap:18px 40px;align-items:start;margin-top:28px}
+.c-layout .c-head{grid-column:1;grid-row:1}
+.c-layout .c-side{grid-column:2;grid-row:1 / span 2;padding-top:12px}
+.c-layout .c-map{grid-column:1;grid-row:2;margin:0}
+.trip-quicknav.away{position:relative;top:auto;visibility:hidden;height:0;margin:0;padding:0;border:0;overflow:hidden}
+.resume-journey{left:16px;right:auto;bottom:calc(16px + env(safe-area-inset-bottom));max-width:min(280px,calc(100vw - 32px));display:flex;align-items:center;gap:10px;z-index:40}
+.resume-journey .rj-x{flex:0 0 auto;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border-left:1px solid var(--line2);margin:-4px -6px -4px 2px;color:var(--muted)}
+.resume-journey.park{opacity:0;visibility:hidden;pointer-events:none}
+.dmap .zoom{top:auto;bottom:48px}
+@media (min-width:861px){
+  .dmap.tp-map{position:sticky;top:118px;z-index:4}
+  .dmap.tp-map .box{max-height:calc(100svh - 148px)}
+  .idx-row>a{grid-template-columns:92px 120px minmax(0,1fr) auto 22px;padding:18px 0}
+  .idx-th{width:120px;height:80px}
+}
+@media (max-width:860px){
+  .sheet{top:0;z-index:80;height:100vh;height:100dvh;background:#12100E;padding:76px var(--pad) 28px;overflow:auto}
+  .sheet.open{background:#12100E}
+  .trip .vis:has(.maparts){height:min(52vw,280px);min-height:240px;aspect-ratio:auto}
+  .trip .vis:has(.maparts) .main{height:100%;aspect-ratio:auto}
+  .dmap.tp-map{position:sticky;top:104px;z-index:4;background:#12100E}
+  .dmap.tp-map .box{aspect-ratio:auto;height:min(42vh,320px)}
+  .dmap.tp-map.unstick{position:relative;top:auto}
+  .idx-bar{flex-direction:column;align-items:stretch;gap:10px}
+  .idx-search,.idx-chips,.idx-tools{width:100%}
+  .idx-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .idx-who{padding-top:2px}
+  .idx-who .idx-chip[aria-pressed="true"]{background:transparent;color:var(--acc);border-color:var(--acc)}
+  .idx-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px;width:100%}
+  .idx-stat span{font-size:12px;color:#8C8378;letter-spacing:.08em}
+  .c-layout{grid-template-columns:1fr}
+  .c-layout .c-head,.c-layout .c-side,.c-layout .c-map{grid-column:1;grid-row:auto}
+  .pgr.solo{max-width:100%!important}
+  .c-photos{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.osm-credit{position:absolute;top:auto;left:0;right:0;bottom:0;max-width:none;display:flex;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;gap:4px 8px;padding:16px 10px 6px;background:linear-gradient(to top,rgba(11,10,9,.94),rgba(11,10,9,0));font:10px/1.35 sans-serif;color:rgba(237,230,218,.8);z-index:6;pointer-events:none;overflow:visible}
+.osm-credit a{color:inherit;white-space:normal;overflow:visible;text-overflow:clip;background:none;padding:0;border-radius:0;pointer-events:auto}
+.idx-who{padding-left:2px}
+.idx-who .idx-chip[aria-pressed="true"]{background:transparent;color:var(--acc);border-color:var(--acc)}
+
 /* province labels on the China atlas: tighter than the airy country names */
 .mp-cty.cn{letter-spacing:.12em;font-size:11px;font-family:var(--sans)}
 .mp-lbl,.mp-cty,.mp-sealbl,.mp-city-label,.mp-city-leader{pointer-events:none}
@@ -1257,7 +1314,7 @@ body.is-detail .search-toggle{display:none}
   <a href="#/archive" data-sec="archive"><b>国家</b><small class="latin">Countries</small></a>
 </nav>
 <main id="view"></main>
-<button class="resume-journey" id="resumeJourney" type="button" hidden>继续上次的旅行</button>
+<button class="resume-journey" id="resumeJourney" type="button" hidden><span class="rj-t">继续上次的旅行</span><span class="rj-x" data-resume-dismiss role="button" aria-label="关闭">×</span></button>
 <div class="lb" id="lb" role="dialog" aria-label="照片"><div class="stage"><img alt=""></div><div class="cap"></div>
   <button class="x" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <button class="pv" aria-label="上一张"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -1302,8 +1359,8 @@ function photoPlace(pk, ph, p){
   }
   return (ph && ph.place) || (p && p.name) || '';
 }
-var LEAD={'2026-korea':'korea/02','2024-paris-winter':'paris24/03','2024-iceland':'iceland/02','2024-iberia-may':'iberia-t56-lisbon/01','2024-switzerland':'switzerland/01','2024-thailand':'thailand/04','2024-cornwall-zx':'cornwall-zx/03','2024-highlands-zx':'highlands/07','2024-scotland-dec-zx':'scotland-dec/03','2024-morocco':'morocco/07','2025-wales':'wales/06','2025-france':'france/06','2025-italy-spring':'vatican/02','2025-greece':'greece/04','2025-spain-summer':'spain/12','2025-car-day':'birmingham/06','2024-uk-loop':'ukloop24/04','2024-cornwall':'cornwall24/04','2025-family-uk':'london-dec25/07','2026-singapore-zx':'singapore/01','2026-sea-honeymoon':'honeymoon/14','2026-moscow-zx':'moscow/05','2026-jakarta-zx':'jakarta/02','2026-seoul-mom':'seoul-mom/09','edinburgh-again':'edinburgh/04','uk-years':'london/06','china':'qinhuangdao/04'};
-var SECOND={'2026-korea':'korea/03','2024-paris-winter':'paris24/04','2024-iceland':'iceland/04','2024-iberia-may':'iberia-t56-barcelona/01','2024-switzerland':'switzerland/05','2024-thailand':'thailand/05','2024-cornwall-zx':'cornwall-zx/06','2024-highlands-zx':'highlands/05','2024-scotland-dec-zx':'scotland-dec/06','2024-morocco':'morocco/02','2025-wales':'wales2/02','2025-italy-spring':'italy/02','2025-greece':'greece/06','2025-spain-summer':'spain/06','2025-car-day':'birmingham/03','2025-family-uk':'london-dec25/03','2026-singapore-zx':'singapore/02','2026-sea-honeymoon':'honeymoon/09','2026-moscow-zx':'moscow/02','2026-jakarta-zx':'jakarta/03','2026-seoul-mom':'seoul-mom/02'};
+var LEAD={'2026-korea':'korea/02','2024-paris-winter':'paris24/03','2024-iceland':'iceland/02','2024-iberia-may':'iberia-t56-lisbon/01','2024-switzerland':'switzerland/01','2024-thailand':'thailand/04','2024-cornwall-zx':'cornwall-zx/03','2024-highlands-zx':'highlands/07','2024-scotland-dec-zx':'scotland-dec/03','2024-morocco':'morocco/07','2025-wales':'wales/06','2025-france':'france/06','2025-italy-spring':'vatican/02','2025-greece':'greece/04','2025-spain-summer':'spain/12','2025-car-day':'birmingham/06','2024-uk-loop':'ukloop24/04','2024-cornwall':'cornwall24/04','2025-family-uk':'london-dec25/07','2026-singapore-zx':'singapore/01','2026-sea-honeymoon':'honeymoon/14','2026-moscow-zx':'moscow/05','2026-jakarta-zx':'jakarta/01','2026-seoul-mom':'seoul-mom/10','edinburgh-again':'edinburgh/04','uk-years':'london/06','china':'qinhuangdao/04'};
+var SECOND={'2026-korea':'korea/03','2024-paris-winter':'paris24/04','2024-iceland':'iceland/04','2024-iberia-may':'iberia-t56-barcelona/01','2024-switzerland':'switzerland/05','2024-thailand':'thailand/05','2024-cornwall-zx':'cornwall-zx/06','2024-highlands-zx':'highlands/05','2024-scotland-dec-zx':'scotland-dec/06','2024-morocco':'morocco/02','2025-wales':'wales2/02','2025-italy-spring':'italy/02','2025-greece':'greece/06','2025-spain-summer':'spain/06','2025-car-day':'birmingham/03','2025-family-uk':'london-dec25/03','2026-singapore-zx':'singapore/02','2026-sea-honeymoon':'honeymoon/09','2026-moscow-zx':'moscow/02','2026-jakarta-zx':'jakarta/05','2026-seoul-mom':'seoul-mom/06'};
 
 /* ---------- icons ---------- */
 var IC={
@@ -1479,7 +1536,7 @@ function FlatMap(el,opt){
  this.gOver=this.svg.append('g');this.gSeaL=this.gOver.append('g');this.gCty=this.gOver.append('g');this.ctxG=this.gOver.append('g');this.gRoute=this.gOver.append('g');this.gDots=this.gOver.append('g');this.gLbl=this.gOver.append('g');
  this.resize();
 }
-var LAND_STYLE={n:['#1B1814','rgba(201,162,122,.2)'],v:['#5A4A38','rgba(237,230,218,.32)'],hl:['#6E5A44','rgba(237,230,218,.40)'],p:['#161310','rgba(237,230,218,.22)'],pv:['#8A654C','rgba(232,206,170,.82)'],ph:['#A67B56','rgba(246,230,206,.95)']};
+var LAND_STYLE={n:['#3A322B','rgba(237,230,218,.22)'],v:['#6E5A44','rgba(201,162,122,.5)'],hl:['#8A6A4C','rgba(237,230,218,.55)'],p:['#161310','rgba(237,230,218,.22)'],pv:['#8A654C','rgba(232,206,170,.82)'],ph:['#A67B56','rgba(246,230,206,.95)']};
 FlatMap.prototype.resize=function(){
  var el=this.el,W=el.clientWidth||300,H=el.clientHeight||200,o=this.opt;this.W=W;this.H=H;
  this.dpr=Math.min(1.5,window.devicePixelRatio||1);this.cv.width=Math.round(W*this.dpr);this.cv.height=Math.round(H*this.dpr);this.cv.style.width=W+'px';this.cv.style.height=H+'px';
@@ -1542,7 +1599,7 @@ function refOverlay(fc){if(!fc)return null;var P=d3.geoMercator().scale(REFS).tr
 FlatMap.prototype.paintLand=function(){
  if(this.opt.cityDiagram){this.paintCityDiagram();return;}
  var T=this.T,W=this.W,H=this.H,c=this.cx,dpr=this.dpr,o=this.opt,m=this.m,t=this.t0,cls=this.cls||{},hl=this.hlSet||{};if(!c)return;
- c.setTransform(1,0,0,1,0,0);c.fillStyle='#0E0C0B';c.fillRect(0,0,this.cv.width,this.cv.height);
+ c.setTransform(1,0,0,1,0,0);c.fillStyle='#0B0A09';c.fillRect(0,0,this.cv.width,this.cv.height);
  var set=o.useWorld?((this.landD&&T.k>=1.9)?this.landD:this.landW):this.landD;
  if(this.landO&&this.landO.some(function(r){return r.kind==='land'}))set=null;
  var K=T.k*m,X=T.k*t[0]+T.x,Y=T.k*t[1]+T.y;
@@ -1617,7 +1674,7 @@ FlatMap.prototype.renderOver=function(){
   for(var j=0;j<=n;j++){var t=j/n,u=1-t,x=u*u*a[0]+2*u*t*mx+t*t*b[0],y=u*u*a[1]+2*u*t*my+t*t*b[1];if(Math.hypot(x-a[0],y-a[1])<7||Math.hypot(x-b[0],y-b[1])<7)continue;lineB.push([x-2.5,y-2.5,x+2.5,y+2.5])}
 }});
  (this.dots||[]).forEach(function(d){var p=self.S(d.ll);d.p=p;var on=d.idx.indexOf(self.active)>=0;var past=self.active>=0&&Math.min.apply(null,d.idx)<=self.active;
-  d.c.style('opacity',o.dotSet&&!o.dotSet[d.city]?0:1);d.c.attr('cx',p[0]).attr('cy',p[1]).attr('r',on?5.4:(o.dotR||3.4)).attr('class','mp-dot '+(on?'cur':(o.progress&&self.active>=0?(past?'past':''):d.cls)));if(o.goldDots){d.c.style('fill',on?'#F0D7B0':'#C9A27A').style('stroke','#1A120C').style('stroke-width','1.7');if(d.hit)d.hit.attr('cx',p[0]).attr('cy',p[1]).style('display',o.dotSet&&!o.dotSet[d.city]?'none':null)}if(!(o.dotSet&&!o.dotSet[d.city]))obst.push([p[0]-5,p[1]-5,p[0]+5,p[1]+5])});
+  d.c.style('opacity',o.dotSet&&!o.dotSet[d.city]?0:1);d.c.attr('cx',p[0]).attr('cy',p[1]).attr('r',on?6:(o.dotR||3.6)).attr('class','mp-dot '+(on?'cur':(o.progress&&self.active>=0?(past?'past':''):d.cls)));if(o.goldDots){d.c.style('fill',on?'#F0D7B0':(self.active>=0?'rgba(201,162,122,.45)':'#C9A27A')).style('stroke','#1A120C').style('stroke-width','1.7');if(d.hit)d.hit.attr('cx',p[0]).attr('cy',p[1]).style('display',o.dotSet&&!o.dotSet[d.city]?'none':null)}else{d.c.style('fill',on?'#C9A27A':(self.active>=0?'rgba(201,162,122,.45)':'#C9A27A')).style('stroke','#C9A27A').style('stroke-width',on?'1.6':'1')}if(!(o.dotSet&&!o.dotSet[d.city]))obst.push([p[0]-5,p[1]-5,p[0]+5,p[1]+5])});
  if(this.pulse){var cur=(this.dots||[]).filter(function(d){return d.idx.indexOf(self.active)>=0})[0];if(cur&&o.pulse!==false){this.pulse.attr('cx',cur.p[0]).attr('cy',cur.p[1]).attr('display',null)}else this.pulse.attr('display','none')}
  if(this.ringsG){var ed=(this.dots||[])[0];this.ringsG.selectAll('circle').remove();if(ed&&this.rings){for(var r=1;r<=this.rings;r++)this.ringsG.append('circle').attr('cx',ed.p[0]).attr('cy',ed.p[1]).attr('r',6+r*8).attr('class','mp-ring').style('opacity',r===this.rings?0.9:0.32)}}
  // city labels with candidate placement + hysteresis
@@ -1632,7 +1689,7 @@ FlatMap.prototype.renderOver=function(){
   if(prev!=null){var pr=rect(C[prev]);if(bad(pr)===0){best=prev;bs=0}}
   if(best==null)C.forEach(function(c,i){var sc=bad(rect(c))+i*0.01;if(sc<bs){bs=sc;best=i}});
   self.lblPos[d.city]=best;var c=C[best],r=rect(c);if(!((bs>=1&&!on)||bs>=5))placed.push(r);
-  d.t.attr('x',p[0]+c[3]).attr('y',p[1]+c[4]).attr('text-anchor',c[2]).attr('class','mp-lbl'+(on?' cur':'')+(self.active>=0&&!on&&o.progress?' dim':'')).style('opacity',(bs>=1&&!on)||bs>=5?0:1)});
+  d.t.attr('x',p[0]+c[3]).attr('y',p[1]+c[4]).attr('text-anchor',c[2]).attr('class','mp-lbl'+(on?' cur':'')+(self.active>=0&&!on?' dim':'')).style('opacity',(bs>=1&&!on)||bs>=5?0:1)});
  boxes=placed.concat(obst);
  if(this.ctxG){this.ctxG.selectAll('*').remove();if(o.ctxCities&&T0k(self)>=(o.ctxK||1.6)){var stopsLL=(this.dots||[]).map(function(d){return d.ll});
   CTXC.forEach(function(cc){if(stopsLL.some(function(l){return Math.abs(l[0]-cc[1])<0.35&&Math.abs(l[1]-cc[2])<0.35}))return;var p=self.S([cc[1],cc[2]]);if(p[0]<20||p[0]>W-20||p[1]<20||p[1]>H-20-(o.capH||0))return;
@@ -1761,7 +1818,7 @@ FlatMap.prototype.paintCityDiagram = function() {
   if (!c) return;
   if (!this.cityGeo) throw new Error('paintCityDiagram: cityGeo not initialized');
   c.setTransform(1, 0, 0, 1, 0, 0);
-  c.fillStyle = '#12100E';
+  c.fillStyle = '#2C2622';
   c.fillRect(0, 0, this.cv.width, this.cv.height);
   var m = this.m, t0 = this.t0;
   var K = T.k * m;
@@ -1855,7 +1912,7 @@ function renderHome(view){
  var nc=isMob()?3:6,cols=[];for(var c=0;c<nc;c++)cols.push(MOS.filter(function(p,k){return k%nc===c}).slice(0,2));
  h+='<section class="hero hero-m" id="globe"><div class="mosaic" aria-hidden="true">'+cols.map(function(col,c){return '<div class="mc mc'+c+'">'+col.map(function(p){return img(p,{eager:true,alt:'',sizes:isMob()?'34vw':'17vw'})}).join('')+'</div>'}).join('')+'</div>'+
   '<div class="hglobe"><div class="gl-canvas" id="gl"></div></div><div class="gscrub" id="gscrub"></div>'+
-  '<div class="cap"><div class="eyebrow latin">'+yr+'</div><h1>'+chars('旅行日志',.45)+'</h1><div class="en latin">Somewhere between here and everywhere</div><a class="hero-idx" href="#/trips">26 段旅行 · 打开索引<svg viewBox="0 0 18 8" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><path d="M1 4h16M13.5 .8 17 4l-3.5 3.2"/></svg></a></div>'+
+  '<div class="cap"><div class="eyebrow latin">'+yr+'</div><h1>'+chars('旅行日志',.45)+'</h1><div class="en latin">Somewhere between here and everywhere</div><a class="hero-idx" href="#/trips">'+journeyLine().text+' · 打开索引<svg viewBox="0 0 18 8" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><path d="M1 4h16M13.5 .8 17 4l-3.5 3.2"/></svg></a></div>'+
   '<div class="gl-card" id="glcard" aria-live="polite"></div>'+
   '<div class="ghint">拖动地球，点一条线</div><a class="cue" href="#y2026" data-scroll="y2026">往下<i></i></a></section>';
  // A practical index keeps the story-led home useful when the archive grows.
@@ -1917,7 +1974,7 @@ function countryIndex(){
  return {by:by,order:order}}
 function yearsTxt(g){var y=Object.keys(g.years).sort();if(!y.length)return '';return y.length>2?y[0]+' — '+y[y.length-1]:y.join(' · ')}
 function archiveHTML(){var X=countryIndex();
- return '<section class="arch" id="archive"><div class="wrap"><div class="sec-k rv">按国家看 · Countries</div><h2 class="sec-t rv d1">'+X.order.length+' 个国家，'+ALLPH.length+' 张照片</h2><div class="ctiles">'+
+ return '<section class="arch" id="archive"><div class="wrap"><div class="sec-k rv">按国家看 · Countries</div><h2 class="sec-t rv d1">'+X.order.length+' 国 · '+ALLPH.length+' 张照片</h2><div class="ctiles">'+
   X.order.map(function(c,i){var g=X.by[c],ph=countryTilePhoto(g,c);
    return '<a class="ctile rv'+(i%3?' d'+(i%3):'')+'" href="#/country/'+encodeURIComponent(c)+'">'+(ph?img(ph,{alt:c,sizes:'(max-width:860px) 50vw, 25vw'}):'<div class="ph cmap" data-cmap="'+esc(c)+'"></div>')+
     '<div class="ci"><b>'+esc(c)+'</b><small class="latin">'+(COUNTRY_EN[c]||'')+'</small><span>'+g.trips.length+' 段 · '+esc(yearsTxt(g))+'</span></div></a>'}).join('')+
@@ -2000,7 +2057,7 @@ function tripCard(t,n,L){
   '<a class="open" href="#/trip/'+t.id+'">打开这趟旅行'+ARROW+'</a></div></article>'}
 // the list's route view, in the old day page's manner: a big gold numeral, a small-caps row, thin rules, city chips that steer the map
 function rboxHTML(t){var seen={},chips=[];t.stops.forEach(function(s,i){if(s.area||seen[s.city])return;seen[s.city]=1;chips.push('<button type="button" class="chip" data-si="'+i+'">'+esc(s.city)+'</button>')});
- var n=t.nights||t.dayCount;return '<div class="rbox"><div class="rinfo">'+(n?'<div class="dn latin">'+p2(n)+'</div><div class="dl">'+(t.nights?'nights':'days')+'</div>':'')+'<div class="dd">'+fmtRange(t.start,t.end)+'</div>'+(chips.length?'<div class="chips">'+chips.join('')+'</div>':'')+'</div>'+
+ var n=t.nights||t.dayCount;return '<div class="rbox"><div class="rinfo">'+(n?'<div class="dn latin">'+p2(n)+'</div><div class="dl">'+(t.nights?'nights':'days')+'</div>':'')+(chips.length?'<div class="chips">'+chips.join('')+'</div>':'')+'</div>'+
  '<a class="rthumb" href="#/trip/'+t.id+'" tabindex="-1">'+thumbs(t,'rth')+'</a>'+'</div>'}
 function footHTML(){return '<div class="foot"><div>旅行日志 · 兴兴嘉怡一起</div><div>背景音乐：Erik Satie《Gymnopédie No. 1》，Robin Alciatore 演奏；Chopin《降 E 大调夜曲 Op. 9 No. 2》，Frank Lévy 演奏。均为公有领域录音，来自 <a href="https://musopen.org/" target="_blank" rel="noopener">Musopen</a> / <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>。</div></div>'}
 
@@ -2069,7 +2126,7 @@ function makeTripMap(el){
   m.setRoutes(rs,stops);
   m.trip=t;m.art=art;m.city=city;m.wide=base;
   if(city){m.view(koreaFrame,{pad:.16,instant:true});requestAnimationFrame(function(){if(!m.dead&&el._want&&el.isConnected)m.view(framePts,{pad:.2,minSpan:cityMinSpan(t),dur:1800,linear:true,forceMotion:true})})}
-  else m.view(framePts,art?{pad:.24,instant:true}:{pad:.14,minSpan:fms,instant:true});
+  else m.view(framePts,art?{pad:[.2,.12,.16,.12],instant:true}:{pad:[.16,.1,.14,.1],minSpan:fms,instant:true});
   if(!art){m.opt.lblSet={}}
   el._map=m;homeMaps.push(m);
   m._el=el;if(el.closest('.trip.act'))mapOnIdle(m);
@@ -2079,7 +2136,7 @@ var actTrip=null;
 // a route map zooms in and draws its line only once the page stops scrolling: animating big canvases mid-scroll cost ~6fps on desktop
 var mapIdleT=0;function mapOnIdle(m){if(!document.documentElement.classList.contains('scr')){mapOn(m);return}m._pendOn=1;clearTimeout(mapIdleT);mapIdleT=setTimeout(function chk(){if(document.documentElement.classList.contains('scr')){mapIdleT=setTimeout(chk,120);return}homeMaps.forEach(function(x){if(x._pendOn){x._pendOn=0;if(actTrip&&x._el&&actTrip.contains(x._el))mapOn(x)}})},180)}
 function activateTrip(tr){if(actTrip===tr)return;if(actTrip){actTrip.classList.remove('act');$$('[data-map]',actTrip).forEach(function(e){if(e._map){e._map._pendOn=0;mapOff(e._map)}})}actTrip=tr;tr.classList.add('act');$$('[data-map]',tr).forEach(function(e){if(e._map)mapOnIdle(e._map)})}
-function mapOn(m){var t=m.trip,pts=t.id==='2026-moscow-zx'?mapFocusPts(t):mapFramePts(t),moscow=t.id==='2026-moscow-zx',city=!!m.city;m.opt.lblSet=null;m.view(pts,{pad:city?.2:moscow?[.18,.18,.2,.18]:(m.art?.24:.24),minSpan:city?cityMinSpan(t):moscow?0:Math.max(tripMinSpan(t),0),dur:city?1800:moscow?1050:1300,linear:city||moscow,forceMotion:city});var n=m.segP.length;for(var i=0;i<n;i++)m.animateSeg(i,1,Math.max(450,900/n),700+i*Math.max(380,800/n));m.setActive(-1)}
+function mapOn(m){var t=m.trip,pts=t.id==='2026-moscow-zx'?mapFocusPts(t):mapFramePts(t),moscow=t.id==='2026-moscow-zx',city=!!m.city;m.opt.lblSet=null;m.view(pts,{pad:city?[.2,.16,.18,.16]:moscow?[.18,.18,.2,.18]:(m.art?[.2,.12,.16,.12]:[.16,.1,.14,.1]),minSpan:city?cityMinSpan(t):moscow?0:Math.max(tripMinSpan(t),0),dur:city?1800:moscow?1050:1300,linear:city||moscow,forceMotion:city});var n=m.segP.length;for(var i=0;i<n;i++)m.animateSeg(i,1,Math.max(450,900/n),700+i*Math.max(380,800/n));m.setActive(-1)}
 function mapOff(m){if(m.art)return;var q=document.documentElement.classList.contains('scr');m.opt.lblSet={};m.view([m.wide[0],m.wide[1]],{pad:0,dur:900,instant:q});for(var i=0;i<m.segP.length;i++)m.animateSeg(i,0,q?0:400,0)}
 
 function setupOverview(view){
@@ -2121,6 +2178,7 @@ function idxHash(){
  var p=[];if(IDX.q)p.push('q='+encodeURIComponent(IDX.q));if(IDX.y)p.push('y='+IDX.y);if(IDX.who)p.push('who='+IDX.who);if(IDX.c)p.push('c='+encodeURIComponent(IDX.c));if(IDX.sort!=='date')p.push('sort='+IDX.sort);
  return '#/trips'+(p.length?'?'+p.join('&'):'')}
 function idxYear(t){var y=(t.start||'').slice(0,4);if(/^\d{4}$/.test(y))return y;if(t.year)return String(t.year);return '合集'}
+function journeyLine(){var n=0,c=0;SEQ.forEach(function(t){if(t.kind==='trip')n++;else c++});return {n:n,c:c,text:n+' 段旅行'+(c?' · '+c+' 合集':'')}}
 function idxText(t){
  var parts=[t.title,t.summary,t.start,t.end,t.year,engMonth(t),(t.countries||[]).join(' '),(t.highlights||[]).join(' '),(t.stops||[]).map(function(s){return s.city+' '+(s.country||'')}).join(' ')];
  (t.days||[]).forEach(function(d){if(!d.draft)parts.push(d.title+' '+d.text+' '+(d.city||''))});
@@ -2156,10 +2214,11 @@ function renderIndex(view){
  years.sort(function(a,b){return a==='合集'?1:b==='合集'?-1:(a<b?1:-1)});
  var yl=idxReadParams().y;
  var h='<section class="idx"><div class="iw">';
+ var jl=journeyLine();
  h+='<header class="idx-h"><div><div class="k latin">Travel Index</div><h1>全部旅行</h1>'+
-  '<p class="lede">一段一行。按年份、同行方式或关键词找，点开就是完整记录。</p></div>'+
+  '<p class="lede">一段一行。'+esc(jl.text)+'。按年份、同行方式或关键词找，点开就是完整记录。</p></div>'+
   '<div class="idx-stats">'+
-   '<div class="idx-stat"><b>'+S.trips+'</b><span>段旅行</span></div>'+
+   '<div class="idx-stat"><b>'+jl.n+'</b><span>段旅行'+(jl.c?' · '+jl.c+' 合集':'')+'</span></div>'+
    '<div class="idx-stat"><b>'+S.countries+'</b><span>个国家</span></div>'+
    '<div class="idx-stat"><b>'+S.cities+'</b><span>座城市</span></div>'+
    '<div class="idx-stat"><b>'+ALLPH.length+'</b><span>张照片</span></div>'+
@@ -2171,14 +2230,15 @@ function renderIndex(view){
    '<button type="button" class="idx-chip" data-v="" aria-pressed="'+(yl?'false':'true')+'">全部</button>'+
    years.map(function(y){return '<button type="button" class="idx-chip" data-v="'+esc(y)+'" aria-pressed="'+(yl===y?'true':'false')+'">'+esc(y==='合集'?'常驻':y)+'</button>'}).join('')+
   '</div>'+
-  '<div class="idx-chips" id="idxWho" role="group" aria-label="按同行方式筛选">'+
+  '<div class="idx-chips idx-who" id="idxWho" role="group" aria-label="按同行方式筛选">'+
    '<button type="button" class="idx-chip" data-v="" aria-pressed="'+(IDX.who?'false':'true')+'">全部同行</button>'+
    '<button type="button" class="idx-chip" data-v="tg" aria-pressed="'+(IDX.who==='tg'?'true':'false')+'">一起</button>'+
    '<button type="button" class="idx-chip" data-v="solo" aria-pressed="'+(IDX.who==='solo'?'true':'false')+'">嘉怡一个人</button>'+
    '<button type="button" class="idx-chip" data-v="zx" aria-pressed="'+(IDX.who==='zx'?'true':'false')+'">兴兴一个人</button>'+
   '</div>'+
+  '<div class="idx-tools">'+
   '<span class="idx-sel"><select id="idxCountry" aria-label="按国家筛选"><option value="">所有国家</option>'+clist.map(function(c){return '<option value="'+esc(c)+'"'+(IDX.c===c?' selected':'')+'>'+esc(c)+'（'+cc[c]+'）</option>'}).join('')+'</select></span>'+'<div class="idx-sort"><span class="lbl">排序</span><button type="button" data-sort="date" aria-pressed="'+(IDX.sort==='date'?'true':'false')+'">时间</button><button type="button" data-sort="days" aria-pressed="'+(IDX.sort==='days'?'true':'false')+'">天数</button></div>'+
-  '<button type="button" class="idx-clear" id="idxClear">清除</button>'+
+  '<button type="button" class="idx-clear" id="idxClear">清除</button></div>'+
  '</div>';
  h+='<p class="idx-count" id="idxCount" aria-live="polite"></p>';
  h+='<ol class="idx-list" id="idxList">'+SEQ.map(idxRow).join('')+'</ol>';
@@ -2208,7 +2268,7 @@ function wireIndex(view,N){
     if(y!==last){last=y;var li=document.createElement('li');li.className='idx-yr';li.textContent=(y==='合集'?'常驻 · 合集':y);list.insertBefore(li,r)}
    });
   }
-  count.innerHTML='显示 <b>'+shown+'</b> / 共 '+N+' 段'+(qq||IDX.y||IDX.who||IDX.c?' · 已筛选':' · 全部');
+  var jl=journeyLine(),filtered=!!(qq||IDX.y||IDX.who||IDX.c);count.innerHTML=filtered?('显示 <b>'+shown+'</b> / '+jl.text+' · 已筛选'):jl.text;
   empty.classList.toggle('on',!shown);
   try{history.replaceState(null,'',location.pathname+location.search+idxHash());sessionStorage.setItem('fp-index',idxHash())}catch(e){}
  }
@@ -2237,10 +2297,10 @@ function wireIndex(view,N){
 /* ---------- detail ---------- */
 var dMap=null,dIO=[];
 // day photos: justified rows that keep each photo's own orientation (no forced crops)
-function pgHTML(ps,ctx){if(!ps.length)return '';var rows=[],n=ps.length,i=0;var sizes=n===4?[2,2]:n===5?[3,2]:null;
- if(sizes)sizes.forEach(function(k){rows.push(ps.slice(i,i+k));i+=k});else for(;i<n;i+=3)rows.push(ps.slice(i,i+3));
- return '<div class="pg">'+rows.map(function(r){var sum=0;r.forEach(function(p){sum+=(p.w||3)/(p.h||4)});var mw=r.length===1?((p0=r[0]).w>p0.h?100:58):(sum<1.6?78:100);
-  return '<div class="pgr" style="max-width:'+mw+'%">'+r.map(function(p){var ar=(p.w||3)/(p.h||4);return img(p,{lift:true,attrs:' data-lbi="'+ctx.indexOf(p)+'"',alt:p.place,sizes:'(max-width:860px) '+Math.round(100*ar/sum)+'vw, '+Math.round(45*ar/sum)+'vw',style:'flex:'+ar.toFixed(3)+' 1 0;aspect-ratio:'+(p.w||3)+'/'+(p.h||4)})}).join('')+'</div>'}).join('')+'</div>'}
+function pgHTML(ps,ctx){if(!ps.length)return '';var rows=[],n=ps.length,i=0;var mob=isMob(),sizes=!mob&&(n===4?[2,2]:n===5?[3,2]:null);
+ if(sizes)sizes.forEach(function(k){rows.push(ps.slice(i,i+k));i+=k});else for(;i<n;i+=(mob?2:3))rows.push(ps.slice(i,i+(mob?2:3)));
+ return '<div class="pg">'+rows.map(function(r){var sum=0;r.forEach(function(p){sum+=(p.w||3)/(p.h||4)});var solo=r.length===1;var mw=solo?(mob?100:((p0=r[0]).w>p0.h?100:58)):(sum<1.6&&!mob?78:100);
+  return '<div class="pgr'+(solo?' solo':'')+'" style="max-width:'+mw+'%">'+r.map(function(p){var ar=(p.w||3)/(p.h||4);return img(p,{lift:true,attrs:' data-lbi="'+ctx.indexOf(p)+'"',alt:p.place,sizes:'(max-width:860px) '+(solo?100:Math.round(100*ar/sum))+'vw, '+Math.round(45*ar/sum)+'vw',style:'flex:'+ar.toFixed(3)+' 1 0;aspect-ratio:'+(p.w||3)+'/'+(p.h||4)})}).join('')+'</div>'}).join('')+'</div>'}
 var p0;
 // v9.2b trip page: cover, one short line, places, route map, photos grouped by place.
 // v9.2k: non-draft day cards (itinerary) sit between the map and leftover photos.
@@ -2394,10 +2454,11 @@ function setupDetailMap(t,view){
   if(t.moments)routes=[{pts:tripPts(t),cls:'tg',bend:.1}];
   var stops=osmOK?pois.map(function(s){return {city:s.city,lat:s.lat,lng:s.lng}}):(area?[]:t.stops.map(function(s){return {city:s.city,lat:s.lat,lng:s.lng}}).concat(legStops(t)));
   dMap.setRoutes(routes,stops);
+  if(osmOK)addOSMCredit(box);
   if(isC)dMap.opt.labelAllow=chinaLabelAllow();
   var cap0=isC?(chinaProvinces().length+' 个地方'):area?t.countries.join('、'):isE?'4 次':t.cityCount+' 座城';
   var fitPts=osmOK?cityPts:isC?cnFrame:framePts;
-  var fitPad=isC?(isMob()?[.05,.04,.1,.04]:[.07,.06,.08,.06]):(isMob()?[.14,.1,.16,.1]:[.12,.12,.16,.12]);
+  var fitPad=isC?(isMob()?[.05,.04,.1,.04]:[.07,.06,.08,.06]):(osmOK?[.18,.12,.2,.12]:(isMob()?[.16,.1,.16,.1]:[.14,.1,.14,.1]));
   var minS=isC?0:isE?7:moscow?Math.max(1.2,routeSpan(pts)*1.08):osmOK?cityMinSpan(t):frameMinSpan(t);
   var fitAll={pad:fitPad,minSpan:minS};
   dMap.fitAll=fitAll;
@@ -2424,9 +2485,9 @@ function setupDetailMap(t,view){
   var on=-1,outT=0;
   function lightUp(el){clearTimeout(outT);var si=+el.getAttribute('data-stop');if(si===on)return;on=si;$$('.st-c',view).forEach(function(c){c.classList.toggle('on',c===el)});
    if(isE){dMap.rings=+el.getAttribute('data-visit')+1;$('#dmapcap').textContent='第 '+dMap.rings+' 次';dMap.setActive(0);return}
-   if(osmOK){var p=pois[si];$('#dmapcap').textContent=p?p.city:'首尔';dMap.setActive(si);return}
+   if(osmOK){var p=pois[si];$('#dmapcap').textContent=p?p.city:'首尔';dMap.setActive(si);if(p)dMap.view([[p.lng,p.lat]],{pad:[.2,.16,.22,.16],minSpan:Math.max(.08,cityMinSpan(t)*.65),dur:800});return}
    if(area)return;var s=t.stops[si];$('#dmapcap').textContent=s?(s.city+(s.province?' · '+s.province:'')):'';dMap.setActive(si);if(isC&&s&&s.province)dMap.highlight([s.province]);
-   if(!isMob()&&!moscow&&!isC){var ll=s?[s.lng,s.lat]:null,near=ll?[ll]:[pts[si]||pts[0]];if(si>0)near.push(pts[si-1]);if(si<pts.length-1)near.push(pts[si+1]);dMap.view(near,{pad:.22,minSpan:Math.max(routeSpan(near),2),dur:900})}}
+   if(!moscow&&!isC&&s)dMap.view([[s.lng,s.lat]],{pad:[.18,.12,.2,.12],minSpan:Math.max(6,Math.min((routeSpan(pts)||6)*.35,12)),dur:800})}
   function reset(){outT=setTimeout(function(){if(!dMap||gen!==detailMapGen)return;on=-1;$$('.st-c',view).forEach(function(c){c.classList.remove('on')});dMap.setActive(-1);dMap.rings=0;if(isC)dMap.highlight([]);$('#dmapcap').textContent=osmOK?'首尔':cap0;var dest=osmOK?cityPts:moscow?focusPts:isC?cnFrame:framePts;dMap.view(dest,{pad:moscow?[.18,.18,.2,.18]:fitAll.pad,minSpan:osmOK?minS:moscow?0:fitAll.minSpan,dur:900,linear:moscow})},260)}
   $$('.st-c',view).forEach(function(c){c.addEventListener('mouseenter',function(){lightUp(c)});c.addEventListener('focus',function(){lightUp(c)});c.addEventListener('click',function(e){if(e.target.closest('a'))return;lightUp(c)});c.addEventListener('mouseleave',reset);c.addEventListener('blur',reset)});
   // hovering a photo group heading lights its place too
@@ -2506,11 +2567,12 @@ function wireFootprint(view,sel){
 function renderCountry(view,name){
  var X=countryIndex(),g=X.by[name];if(!g){view.innerHTML=missHTML();return}
  var i=X.order.indexOf(name),prev=X.order[(i-1+X.order.length)%X.order.length],next=X.order[(i+1)%X.order.length];
- var h='<section class="cpage"><div class="wrap"><div class="c-head"><div class="k latin">'+esc(COUNTRY_EN[name]||'')+'</div><h1>'+esc(name)+'</h1>'+
+ var h='<section class="cpage"><div class="wrap"><div class="c-layout"><div class="c-head"><div class="k latin">'+esc(COUNTRY_EN[name]||'')+'</div><h1>'+esc(name)+'</h1>'+
   '<div class="c-meta">'+[g.trips.length+' 段旅行',yearsTxt(g),g.cities.length?g.cities.length+' 座城市':'',g.ph.length?g.ph.length+' 张照片':''].filter(Boolean).map(esc).join(' · ')+'</div></div>'+
-  '<div class="c-grid"><div class="c-map'+(name==='中国'?' cn':'')+'" id="cmap"></div><div class="c-side">'+
+  '<div class="c-side">'+
   (g.cities.length?'<div class="c-k">去过的城市</div><div class="c-cities">'+g.cities.map(function(c){return '<span>'+esc(c)+'</span>'}).join('')+'</div>':'')+
-  '<div class="c-k">这些旅行</div><div class="c-trips">'+g.trips.map(function(t){var cm=companion(t);return '<a href="#/trip/'+t.id+'"><b>'+esc(t.title)+'</b><small>'+esc(t.start&&t.start.length>8?fmtRange(t.start,t.end):(t.visits?t.visits.length+' 次':''))+(cm?' · '+esc(cm.txt):'')+'</small>'+ARROW+'</a>'}).join('')+'</div></div></div>'+
+  '<div class="c-k">这些旅行</div><div class="c-trips">'+g.trips.map(function(t){var cm=companion(t);return '<a href="#/trip/'+t.id+'"><b>'+esc(t.title)+'</b><small>'+esc(t.start&&t.start.length>8?fmtRange(t.start,t.end):(t.visits?t.visits.length+' 次':''))+(cm?' · '+esc(cm.txt):'')+'</small>'+ARROW+'</a>'}).join('')+'</div></div>'+
+  '<div class="c-map'+(name==='中国'?' cn':'')+'" id="cmap"></div></div>'+
   (g.ph.length?'<div class="c-k" style="margin-top:64px">照片</div><div class="c-photos">'+g.ph.map(function(p,j){return img(p,{lift:true,attrs:' data-lbi="'+j+'"',alt:p.place,sizes:'(max-width:860px) 50vw, 25vw'})}).join('')+'</div>':'')+
   '<div class="c-nav"><a href="#/country/'+encodeURIComponent(prev)+'">‹&nbsp; '+esc(prev)+'</a><a href="#/archive" data-sec="archive">全部国家</a><a href="#/country/'+encodeURIComponent(next)+'">'+esc(next)+' &nbsp;›</a></div>'+
   '</div>'+footHTML()+'</section>';
@@ -2831,7 +2893,9 @@ function saveTripProgress(){if(!curRoute||curRoute.v!=='trip'||scrollY<80)return
  var cards=$$('.itin-d');for(var i=0;i<cards.length;i++){if(cards[i].getBoundingClientRect().top<innerHeight*.55){var cue=cards[i].querySelector('h3')||cards[i].querySelector('.itin-k');r.label=cue?cue.textContent:'继续这段旅行'}}
  try{localStorage.setItem(lastTripKey,JSON.stringify(r))}catch(e){}
 }
-function refreshResume(){var b=$('#resumeJourney');if(!b)return;var p=readTripProgress(),t=p&&BYID[p.id];b.hidden=!(t&&curRoute&&curRoute.v==='home');if(t)b.textContent='继续上次 · '+t.title+(p.label&&p.label!=='继续这段旅行'?' · '+p.label:'')}
+function refreshResume(){var b=$('#resumeJourney');if(!b)return;var off=false;try{off=sessionStorage.getItem('fp-resume-hide')==='1'}catch(e){}var p=readTripProgress(),t=p&&BYID[p.id],show=!!(t&&curRoute&&curRoute.v==='home'&&!off);b.hidden=!show;if(t){var tx=$('.rj-t',b);if(tx)tx.textContent='继续上次 · '+t.title+(p.label&&p.label!=='继续这段旅行'?' · '+p.label:'')}if(show)placeResume()}
+function placeResume(){var b=$('#resumeJourney');if(!b||b.hidden)return;var hero=document.querySelector('.hero'),foot=document.querySelector('.foot'),onHero=hero&&hero.getBoundingClientRect().bottom>72,onFoot=foot&&foot.getBoundingClientRect().top<innerHeight-8;b.classList.toggle('park',!!(onHero||onFoot));if(onHero||onFoot){b.style.bottom='';return}var lift=16;var br=b.getBoundingClientRect();$$('.rthumb,.ctile .ci,.ag h4').forEach(function(el){var r=el.getBoundingClientRect();if(br.right<r.left||br.left>r.right||br.bottom<r.top||br.top>r.bottom)return;var need=Math.round(innerHeight-r.top+10);if(need>lift&&need<innerHeight*.55)lift=need});b.style.bottom='calc('+lift+'px + env(safe-area-inset-bottom))'}
+function placeQuicknav(){var nav=document.querySelector('.trip-quicknav'),foot=document.querySelector('.dfoot');if(!nav)return;if(!foot){nav.classList.remove('away');return}nav.classList.toggle('away',foot.getBoundingClientRect().top<72)}
 var ALIAS={again:'again',places:'again',archive:'archive',countries:'archive',globe:'globe',earth:'globe',intro:'globe'};
 function parse(){var h=location.hash.replace(/^#\/?/,'');if(/^trips(\?|$)/.test(h))return {v:'trips'};if(/^map(\?|$)/.test(h))return {v:'map'};var m=h.match(/^trip\/([^\/]+)(?:\/(\d+))?/);if(m){var tid=decodeURIComponent(m[1]);if(tid==='china')tid='china-diary';return {v:'trip',id:tid,day:m[2]?+m[2]:0}}
  var c=h.match(/^country\/(.+)$/);if(c){var nm;try{nm=decodeURIComponent(c[1])}catch(e){nm=c[1]}return {v:'country',id:nm}}
@@ -2885,8 +2949,8 @@ function scrollToId(id,instant,sec){id=ALIAS[id]||id;var el=document.getElementB
   var n=0,ok=0;(function fix(){var y2=tgt();if(Math.abs(y2-scrollY)>2){window.scrollTo({top:y2,behavior:'auto'});ok=0}else ok++;if(n===1)v.classList.remove('jump');if(++n<45&&ok<4)requestAnimationFrame(fix);else v.classList.remove('jump')})();
  }else window.scrollTo({top:y,behavior:'smooth'});
  if(sec&&location.hash!=='#/'+sec)history.replaceState(null,'','#/'+sec)}
-function openSheet(){var sh=$('#sheet');sh.classList.add('open');$('#menub').setAttribute('aria-expanded','true')}
-function closeSheet(){var sh=$('#sheet');if(!sh)return;sh.classList.remove('open');$('#menub').setAttribute('aria-expanded','false')}
+function openSheet(){var sh=$('#sheet');sh.classList.add('open');$('#menub').setAttribute('aria-expanded','true');document.documentElement.classList.add('sheet-open')}
+function closeSheet(){var sh=$('#sheet');if(!sh)return;sh.classList.remove('open');$('#menub').setAttribute('aria-expanded','false');document.documentElement.classList.remove('sheet-open')}
 function randomDay(){var pool=TRIPS.filter(function(t){return t.kind==='trip'||t.visits||t.moments});var cur=parse().id,pick;do{pick=pool[Math.floor(Math.random()*pool.length)]}while(pool.length>1&&pick.id===cur);location.hash='#/trip/'+pick.id}
 
 /* ---------- scroll ui ---------- */
@@ -2896,12 +2960,13 @@ function onScroll(){
  requestAnimationFrame(function(){
   ticking=false;var y=scrollY,H=document.documentElement.scrollHeight-innerHeight;
   $('#progress').style.transform='scaleX('+(H>0?y/H:0)+')';
-  var top=$('#top');top.classList.toggle('solid',y>innerHeight*0.6||(document.body.classList.contains('is-detail')&&y>innerHeight*0.5));
+  var top=$('#top');top.classList.toggle('solid',y>innerHeight*0.45||document.body.classList.contains('is-detail')||document.body.classList.contains('is-index')||document.body.classList.contains('is-map'));
   top.classList.toggle('show-title',document.body.classList.contains('is-detail')&&y>innerHeight*0.7);
   if(document.body.classList.contains('is-index')){$$('.nav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#/trips')})}
   else if(document.body.classList.contains('is-map')){$$('.nav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('data-sec')==='map')})}
   if(!document.body.classList.contains('is-detail')&&!document.body.classList.contains('is-index')&&!document.body.classList.contains('is-map')){var secs=['globe','y2026','y2025','y2024','again','archive'],on='';secs.forEach(function(s){var el=document.getElementById(s);if(el&&el.getBoundingClientRect().top<innerHeight*.5)on=s});$$('.nav a').forEach(function(a){var k=a.getAttribute('data-sec');a.classList.toggle('on',k===on||(k==='trips'&&/^y/.test(on)))})}
-  if(curRoute&&curRoute.v==='trip'){clearTimeout(progressSaveTimer);progressSaveTimer=setTimeout(saveTripProgress,450)}
+  if(curRoute&&curRoute.v==='trip'){clearTimeout(progressSaveTimer);progressSaveTimer=setTimeout(saveTripProgress,450);placeQuicknav()}
+  if(curRoute&&curRoute.v==='home')placeResume()
  });
 }
 
@@ -2933,7 +2998,7 @@ function init(){
   var tsEl=$('#tripSearch');if(tsEl)tsEl.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();var v=tsEl.value.trim();location.hash='#/trips'+(v?'?q='+encodeURIComponent(v):'')}});
   document.addEventListener('click',function(e){var st=e.target.closest('#searchToggle');if(st){e.preventDefault();var panel=$('#tripSearchPanel'),open=st.getAttribute('aria-expanded')==='true';st.setAttribute('aria-expanded',String(!open));panel.classList.toggle('open',!open);panel.setAttribute('aria-hidden',String(open));if(!open)$('#tripSearch').focus();return}var r=e.target.closest('[data-rand]');if(r){e.preventDefault();randomDay();return}var s=e.target.closest('[data-scroll]');if(s){e.preventDefault();scrollToId(s.getAttribute('data-scroll'))}
    var tripTarget=e.target.closest('[data-trip-target]');if(tripTarget){e.preventDefault();var anchor=$('#'+tripTarget.getAttribute('data-trip-target'));if(anchor)anchor.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});return}
-   var resume=e.target.closest('#resumeJourney');if(resume){e.preventDefault();var p=readTripProgress();if(p&&BYID[p.id]){if(curRoute&&curRoute.v==='trip'&&curRoute.id===p.id)window.scrollTo({top:p.y,behavior:RM?'auto':'smooth'});else{resumeAfterRoute=p;location.hash='#/trip/'+p.id}}return}
+   var resume=e.target.closest('#resumeJourney');if(resume){e.preventDefault();if(e.target.closest('[data-resume-dismiss]')){try{sessionStorage.setItem('fp-resume-hide','1')}catch(err){}resume.hidden=true;return}var p=readTripProgress();if(p&&BYID[p.id]){if(curRoute&&curRoute.v==='trip'&&curRoute.id===p.id)window.scrollTo({top:p.y,behavior:RM?'auto':'smooth'});else{resumeAfterRoute=p;location.hash='#/trip/'+p.id}}return}
    var mb=e.target.closest('#menub');if(mb){e.preventDefault();$('#sheet').classList.contains('open')?closeSheet():openSheet();return}
    var a=e.target.closest('a[data-sec]');if(a){e.preventDefault();closeSheet();var sec=a.getAttribute('data-sec');if(sec==='map'){location.hash='#/map';return}if(parse().v!=='home'){navJump=true;if(location.hash==='#/'+sec){route(false)}else location.hash='#/'+sec}else scrollToId(sec,false,sec);return}
    if($('#sheet').classList.contains('open')&&!e.target.closest('#sheet'))closeSheet()});
