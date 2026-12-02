@@ -4,7 +4,7 @@
 
 - 仓库：https://github.com/jayzneray/our-footprints
 - 正式站（GitHub Pages）：https://jayzneray.github.io/our-footprints/
-- 正式首页 = 仓库根 `index.html`（生成物，由 `src/` 经 `python3 build.py` 生成）。当前版本：260487 字节，sha256 `0a21dcf5b28d625a406dfe3542bb345e52dbc2ac3f94c06a9fe313478b11a2c6`（2026-12-02 更新）。
+- 正式首页 = 仓库根 `index.html`（生成物，由 `src/` 经 `python3 build.py` 生成）。当前版本：文件 280999 字节，sha256 `166113f78f1ed4a677ca284ca37a7d202cc7d378721946b5da4446131ed1dae0`（`python3 build.py` 打印字符数 276264）。
 - 本文件不写死 commit hash：提交本身会改变 hash，写死必然过时。用 `git log -1` 查当前 HEAD。
 - **还有第二个发布渠道**：WorkBuddy 分享链接（`https://our-footprints-48410.app.workbuddy.host/`，带 sharecode），它从本地目录打包上传、**不走 git**。推 GitHub 不会更新它，反之亦然，见 HANDOFF.md 第 9 节。
 

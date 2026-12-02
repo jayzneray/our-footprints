@@ -4,7 +4,7 @@
 
 - 仓库：https://github.com/jayzneray/our-footprints
 - 正式站（GitHub Pages）：https://jayzneray.github.io/our-footprints/
-- 正式首页 = 仓库根 `index.html`（生成物）。当前版本：260487 字节，sha256 `0a21dcf5b28d625a406dfe3542bb345e52dbc2ac3f94c06a9fe313478b11a2c6`（2026-12-02 更新）。
+- 正式首页 = 仓库根 `index.html`（生成物）。当前版本：文件 280999 字节，sha256 `166113f78f1ed4a677ca284ca37a7d202cc7d378721946b5da4446131ed1dae0`（`python3 build.py` 打印字符数 276264）。
 - 不写死 commit hash：提交本身会让 hash 变化，写死必然过时。用 `git log -1` 查当前 HEAD。另有 WorkBuddy 分享链接渠道，见第 9 节。
 
 规则摘要见 [AGENTS.md](AGENTS.md)。**接手前先读第 9 节「接手状态快照」。**
@@ -79,7 +79,7 @@ OUT=/tmp/our-footprints-rebuild-index.html python3 build.py
 sha256sum /tmp/our-footprints-rebuild-index.html index.html
 # OUT 必须写在命令前面（环境变量）。写在 python3 后面会被当成参数并忽略，还会覆盖根目录 index.html。
 # 源码与 brief 未改时，两者都应是
-# 0a21dcf5b28d625a406dfe3542bb345e52dbc2ac3f94c06a9fe313478b11a2c6
+# 166113f78f1ed4a677ca284ca37a7d202cc7d378721946b5da4446131ed1dae0
 ```
 
 可选环境变量：
@@ -201,7 +201,8 @@ node tools/serve.js
 
 ### 当前版本
 
-- 根目录 `index.html`：260487 字节，sha256 `0a21dcf5b28d625a406dfe3542bb345e52dbc2ac3f94c06a9fe313478b11a2c6`，由 `python3 build.py` 从 `src/` 生成。改 `src/` 后必须重建再提交，**不要手改 `index.html`**。
+- 根目录 `index.html`：文件 280999 字节，sha256 `166113f78f1ed4a677ca284ca37a7d202cc7d378721946b5da4446131ed1dae0`（`python3 build.py` 打印 276264），由 `python3 build.py` 从 `src/` 生成。改 `src/` 后必须重建再提交，**不要手改 `index.html`**。
+- **`#/map` 是足迹页，不再是地球的别名。** `#/globe` 仍滚到首页地球。足迹页用已有 `places.json` 点亮山东、河北、江苏、江西，城市来自国内日记的 6 个地点，不编路线、不写日记。省界仍是仓库里的 ECharts 4.9.0 `public/data/china-provinces.json`（Apache-2.0），这次没有新增地图文件。中国地图的 `FlatMap.base` 是固定全国窗口，不要改回东部城市 bbox。
 - 本文与 AGENTS.md 不写死 commit hash：提交本身会让 hash 变化，写死必然过时。用 `git log -1` 查当前 HEAD。
 - 本次提交含第 7、8 节全部改动、更新的说明书与生成物；正常情况下 `git status` 是干净的。改动集中在 `src/app1~5.js`、`src/body.html`、`src/style.css`、`AGENTS.md`、`HANDOFF.md`、`index.html`，**未改任何数据、照片、`public/` 资源**。
 
@@ -213,7 +214,7 @@ node tools/serve.js
 | WorkBuddy 分享链接 | `https://our-footprints-48410.app.workbuddy.host/` + sharecode | 需单独调用发布工具重新部署；它从本地目录打包上传，**不走 git** |
 
 - 推 GitHub **不会**更新 WorkBuddy 链接；重新发布 WorkBuddy 链接也**不会**改 GitHub 仓库。改完要两边都看到新效果，就得各同步一次。
-- 2026-12-02 提交时两边都已是同一份 260487 字节版本。凭证性质的 sharecode 不写进公开仓库，完整链接看发布记录或应用面板。
+- 2026-12-02 早先提交时两边都曾是同一份旧版本。这次足迹改动只在 git 分支里，**不会**自动更新 WorkBuddy。凭证性质的 sharecode 不写进公开仓库，完整链接看发布记录或应用面板。
 - 判断线上是不是最新版：比对首页字节数 / sha256，或搜 `frameMinSpan`（新版有）、`koreaOutlineMap`（旧版专有，新版已删）。
 
 ### 快速上手

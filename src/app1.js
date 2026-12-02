@@ -104,7 +104,11 @@ function build(tripsD,placesD,storyD){
   o.photos=[];(t.places||[]).forEach(function(pid){var p=PL[pid];if(!p)return;(p.photos||[]).forEach(function(ph){if(ph.hidden)return;var pk=phKey(ph.src);o.photos.push({src:'public/'+ph.src,bg:ph.bg||'#1b1814',w:ph.w,h:ph.h,fy:ph.focusY,place:photoPlace(pk,ph,p),pid:pid,key:pk,country:photoCountry(pk,ph,p),province:p.province})})});
   var lk=LEAD[o.id]||LEAD[t.id];o.cover=lk==='MAP'?null:((lk&&o.photos.filter(function(p){return p.key===lk})[0])||o.photos[0]||null);o.portrait=!!(o.cover&&o.cover.h>o.cover.w);
   var sk=SECOND[o.id]||SECOND[t.id];o.second=(sk&&o.photos.filter(function(p){return p.key===sk})[0])||o.photos.filter(function(p){return p!==o.cover})[0]||null;
-  if(t.id==='china'){o.stops=[{city:'中国',country:'中国',lat:35,lng:104,area:true,days:[]}];} // 国内日记: no cities, no route; the country is lit
+  if(t.id==='china'){
+    // Cities already recorded on the collection. No route: these are places, not a made-up itinerary.
+    o.unordered=true;
+    o.stops=(t.places||[]).map(function(pid){var p=PL[pid];if(!p||p.lat==null||p.lng==null)return null;return {city:p.name,country:'中国',province:p.province||'',lat:+p.lat,lng:+p.lng,area:false,days:[]}}).filter(Boolean);
+  }
   else if(s.route&&s.route.length){o.stops=s.route.slice().sort(function(a,b){return (a.order||0)-(b.order||0)}).map(function(r){return {city:r.city,country:r.country,lat:+r.lat,lng:+r.lng,area:!!r.area,days:r.days||[],by:'',note:''}})}
   else if(s.moments){var seen={};o.stops=[];s.moments.forEach(function(m){if(!seen[m.city]){seen[m.city]=1;o.stops.push({city:m.city,lat:+m.lat,lng:+m.lng,days:[]})}})}
   else o.stops=[];
@@ -137,6 +141,9 @@ var WHO={jy:'嘉怡一个人',zx:'兴兴一个人',sis:'嘉怡一个人',friend:
 function lineCls(w,tg){if(w==='zx'||w==='zxbiz'||w==='zxwork')return 'zx';if(w==='tg'||w==='fam')return 'tg';if(w)return 'solo';return tg?'tg':'solo'}
 function companion(t){if(t.who&&WHO[t.who])return {tg:t.lc==='tg',cls:t.lc,txt:WHO[t.who]};if(t.together===true)return {tg:true,cls:'tg',txt:'兴兴嘉怡一起'};if(t.together===false)return {tg:false,cls:'solo',txt:'嘉怡一个人'};return null}
 function routeText(t){if(t.unordered){return t.stops.filter(function(s){return !s.area}).map(function(s){return s.city})}var out=[];t.stops.forEach(function(s,i){if(i&&s.city===t.stops[i-1].city)return;out.push(s.city)});return out}
+function chinaPlaces(){var t=BYID['china-diary'];return t?t.stops.filter(function(s){return s.province&&!s.area}):[]}
+function chinaProvinces(){var o=[],seen={};chinaPlaces().forEach(function(s){if(!seen[s.province]){seen[s.province]=1;o.push(s.province)}});return o}
+function chinaPhotoN(city){var t=BYID['china-diary'],n=0;if(!t)return 0;t.photos.forEach(function(p){if(p.place===city)n++});return n}
 function engMonth(t){if(!t.start||t.start.length<8)return '';var d=D(t.start);return MONTH_EN[d.getMonth()]+' '+d.getFullYear()}
 
 function tripCountries(t){var o={};(t.countries||[]).forEach(function(c){if(c)o[c]=1});(t.stops||[]).forEach(function(s){if(s.country)o[s.country]=1});return Object.keys(o)}

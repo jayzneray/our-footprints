@@ -3,7 +3,7 @@ function vsrc(p,w){return p.src.replace(/\.webp$/,'-'+w+'.webp')}
 // variants are sized by LONG edge (480/960/1600); the srcset w descriptor is the real pixel width of each file
 function vw(p,e){var L=Math.max(p.w||e,p.h||e),s=Math.min(1,e/L);return Math.round((p.w||e)*s)}
 function img(p,o){o=o||{};if(!p)return '';var fy=p.fy!=null?p.fy:0.5;
- var ss=[480,960,1600].map(function(e){return vsrc(p,e)+' '+vw(p,e)+'w'}).join(', '),sz=o.sizes||'(max-width:860px) 88vw, 40vw',def=vsrc(p,o.big?1600:960);
+ var ss=[480,960,1600].map(function(e){return vsrc(p,e)+' '+vw(p,e)+'w'}).join(', '),sz=o.sizes||'(max-width:860px) 88vw, 40vw',def=vsrc(p,o.edge||(o.big?1600:960));
  var keyPrefix=(p.key||'').split('/')[0];var isIberia=keyPrefix.indexOf('iberia-t56-')===0;
  var alt=isIberia?(p.place||p.country||''):(MIXED_FOLDERS.indexOf(keyPrefix)>-1)?(p.place||p.country||''):(o.alt||p.place||'');
  return '<div class="ph'+(o.lift?' lift':'')+(o.cls?' '+o.cls:'')+'" style="background-color:'+(p.bg||'#1b1814')+';'+(o.style||'')+'" data-k="'+esc(p.key)+'"'+(o.attrs||'')+'><img alt="'+esc(alt)+'" '+(o.eager?'fetchpriority="high" ':'loading="lazy" ')+'decoding="async"'+(p.w&&p.h?' width="'+p.w+'" height="'+p.h+'"':'')+' src="'+def+'" srcset="'+ss+'" sizes="'+sz+'" style="object-position:50% '+(fy*100).toFixed(0)+'%"></div>'}
@@ -76,8 +76,9 @@ function againHTML(){
  var h='<section class="again" id="again"><div class="wrap"><div class="sec-k rv">常去的地方 · Again</div><h2 class="sec-t rv d1">有些地方，不止去一次</h2><div class="again-grid">';
  if(E){var vs=E.visits||[];h+=card('#/trip/edinburgh-again',E.cover,'Edinburgh','爱丁堡',vs.length+' 次','陪妹妹，陪爸妈和弟弟；兴兴也自己来过两次。<span class="note2">八月她来，九月他来，那时还不认识。</span>',vs.map(function(v){return '<span class="'+lineCls(v.who)+'">'+v.start.slice(0,7).replace('-','.')+'</span>'}).join(''))}
  if(U)h+=card('#/trip/uk-years',U.cover,'London · Exeter','在英国的日子',(U.moments||[]).length+' 个片段','伦敦和埃克塞特，下课、买菜、赶车的日常。','',' d1');
- if(C)h+=card('#/trip/china-diary',C.cover,'China',esc(C.title),'',esc(C.summary),'',' d2');
- return h+'</div></div></section>'}
+ if(C)h+=card('#/trip/china-diary',C.cover,'China',esc(C.title),C.cityCount?C.cityCount+' 座城':'',esc(C.summary),'',' d2');
+ var prov=chinaProvinces();
+ return h+'</div>'+(prov.length?'<a class="fp-home" href="#/map">足迹地图 · '+esc(prov.join('、'))+ARROW+'</a>':'')+'</div></section>'}
 /* ---------- countries ---------- */
 function countryTilePhoto(g,c){if(c==='泰国')return null;var ph=null;(g.trips||[]).forEach(function(t){if(!ph&&t&&t.cover&&t.cover.country===c)ph=t.cover});if(!ph){var phs=g.ph||[];ph=phs.filter(function(p){return p.country===c&&p.w>p.h})[0]||phs.filter(function(p){return p.country===c})[0]||null}return ph}
 function countryIndex(){
@@ -219,7 +220,7 @@ function legStops(t){var o=[],own={},by={};t.stops.forEach(function(s){own[s.cit
  o.forEach(function(e){if(e.roles.length)e.city+=' · '+e.roles.join('、')});return o}
 // the same three small photos everywhere on home: cover, the chosen second shot, then the next landscape one (480 variants, lazy)
 function smallSet(t){var o=[];function add(p){if(p&&o.indexOf(p)<0&&o.length<3)o.push(p)}add(t.cover);add(t.second);(t.photos||[]).forEach(function(p){if(p.w>p.h)add(p)});(t.photos||[]).forEach(add);return o}
-function thumbs(t,cls){var s=smallSet(t);return s.length?'<span class="'+cls+'">'+s.map(function(p){return img(p,{alt:'',sizes:'120px'})}).join('')+'</span>':''}
+function thumbs(t,cls){var s=smallSet(t);return s.length?'<span class="'+cls+'">'+s.map(function(p){return img(p,{alt:'',sizes:'120px',edge:480})}).join('')+'</span>':''}
 function tripPts(t){return t.stops.map(function(s){return [s.lng,s.lat]})}
 function tripMinSpan(t){if(isSeoulCity(t))return cityMinSpan(t);if(t.stops[0]&&t.stops[0].area)return 13;if(t.cityCount<2)return 9;var p=mapPts(t),sp=routeSpan(p);return Math.max(2.6,sp*1.25)}
 function whenMapBoxReady(el,fn){
@@ -316,7 +317,7 @@ function idxRow(t){
  return '<li class="idx-row" data-id="'+esc(t.id)+'" data-y="'+esc(idxYear(t))+'" data-who="'+(cm?cm.cls:'')+'" data-s="'+esc(idxText(t))+'">'+
   '<a href="#/trip/'+encodeURIComponent(t.id)+'">'+
    '<span class="idx-d">'+esc(date)+'</span>'+
-   '<span class="idx-th">'+(t.cover?img(t.cover,{alt:'',sizes:'80px'}):'<span class="idxc">'+esc(idxYear(t)==='合集'?'合集':'地图')+'</span>')+'</span>'+
+   '<span class="idx-th">'+(t.cover?img(t.cover,{alt:'',sizes:'80px',edge:480}):'<span class="idxc">'+esc(idxYear(t)==='合集'?'合集':'地图')+'</span>')+'</span>'+
    '<span class="idx-main"><span class="idx-t">'+esc(t.title)+'</span><span class="idx-m">'+idxMeta(t).map(function(b){return '<span>'+esc(b)+'</span>'}).join('<span class="sep">·</span>')+'</span></span>'+
    (cm?'<span class="idx-w '+cm.cls+'"><i></i>'+esc(cm.txt)+'</span>':'<span class="idx-w"></span>')+
    '<span class="idx-go">'+ARROW+'</span>'+

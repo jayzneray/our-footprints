@@ -65,9 +65,14 @@ html = f'''<!doctype html>
 <title>旅行日志</title>
 <meta name="description" content="兴兴嘉怡一起的旅行日志：走过的城市和路线。">
 <meta name="theme-color" content="#12100E">
+<link rel="canonical" href="https://jayzneray.github.io/our-footprints/">
 <meta property="og:title" content="旅行日志">
-<meta property="og:description" content="Somewhere between here and everywhere.">
-<meta property="og:image" content="public/og-cover.jpg">
+<meta property="og:description" content="兴兴嘉怡一起的旅行日志：走过的城市和路线。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:url" content="https://jayzneray.github.io/our-footprints/">
+<meta property="og:image" content="https://jayzneray.github.io/our-footprints/public/og-cover.jpg">
+<meta property="og:image:alt" content="旅行日志">
 <link rel="icon" href="public/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="public/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="public/apple-touch-icon.png">
