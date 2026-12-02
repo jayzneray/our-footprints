@@ -4,7 +4,7 @@
 
 - 仓库：https://github.com/jayzneray/our-footprints
 - 正式站（GitHub Pages）：https://jayzneray.github.io/our-footprints/
-- 正式首页 = 仓库根 `index.html`（生成物）。当前版本：文件 287381 字节，sha256 `81516e02c6878b016e114701efb966342260747841ff5107a891aa04b6766504`（`python3 build.py` 打印字符数 282643）。
+- 正式首页 = 仓库根 `index.html`（生成物）。当前版本：文件 296709 字节，sha256 `748bf70d53b4895f0931e221e9acb433a581958c0e1bb8aa4236db477255908d`（`python3 build.py` 打印字符数 291842）。
 - 不写死 commit hash：提交本身会让 hash 变化，写死必然过时。用 `git log -1` 查当前 HEAD。另有 WorkBuddy 分享链接渠道，见第 9 节。
 
 规则摘要见 [AGENTS.md](AGENTS.md)。**接手前先读第 9 节「接手状态快照」。**
@@ -79,7 +79,7 @@ OUT=/tmp/our-footprints-rebuild-index.html python3 build.py
 sha256sum /tmp/our-footprints-rebuild-index.html index.html
 # OUT 必须写在命令前面（环境变量）。写在 python3 后面会被当成参数并忽略，还会覆盖根目录 index.html。
 # 源码与 brief 未改时，两者都应是
-# 81516e02c6878b016e114701efb966342260747841ff5107a891aa04b6766504
+# 748bf70d53b4895f0931e221e9acb433a581958c0e1bb8aa4236db477255908d
 ```
 
 可选环境变量：
@@ -201,7 +201,7 @@ node tools/serve.js
 
 ### 当前版本
 
-- 根目录 `index.html`：文件 287381 字节，sha256 `81516e02c6878b016e114701efb966342260747841ff5107a891aa04b6766504`（`python3 build.py` 打印 282643），由 `python3 build.py` 从 `src/` 生成。改 `src/` 后必须重建再提交，**不要手改 `index.html`**。
+- 根目录 `index.html`：文件 296709 字节，sha256 `748bf70d53b4895f0931e221e9acb433a581958c0e1bb8aa4236db477255908d`（`python3 build.py` 打印 291842），由 `python3 build.py` 从 `src/` 生成。改 `src/` 后必须重建再提交，**不要手改 `index.html`**。
 - **`#/map` 是足迹页，不再是地球的别名。** `#/globe` 仍滚到首页地球。足迹页用已有 `places.json` 点亮山东、河北、江苏、江西，城市来自国内日记的 6 个地点，不编路线、不写日记。省界仍是仓库里的 ECharts 4.9.0 `public/data/china-provinces.json`（Apache-2.0），这次没有新增地图文件。中国地图的 `FlatMap.base` 是固定全国窗口，不要改回东部城市 bbox。
 - 本文与 AGENTS.md 不写死 commit hash：提交本身会让 hash 变化，写死必然过时。用 `git log -1` 查当前 HEAD。
 - 本次提交含第 7、8 节全部改动、更新的说明书与生成物；正常情况下 `git status` 是干净的。改动集中在 `src/app1~5.js`、`src/body.html`、`src/style.css`、`AGENTS.md`、`HANDOFF.md`、`index.html`，**未改任何数据、照片、`public/` 资源**。

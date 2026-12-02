@@ -50,8 +50,8 @@ function refreshResume(){var b=$('#resumeJourney');if(!b)return;var off=false;tr
 function placeResume(){var b=$('#resumeJourney');if(!b||b.hidden)return;var hero=document.querySelector('.hero'),foot=document.querySelector('.foot'),onHero=hero&&hero.getBoundingClientRect().bottom>72,onFoot=foot&&foot.getBoundingClientRect().top<innerHeight-8;b.classList.toggle('park',!!(onHero||onFoot));if(onHero||onFoot){b.style.bottom='';return}var lift=16;var br=b.getBoundingClientRect();$$('.rthumb,.ctile .ci,.ag h4').forEach(function(el){var r=el.getBoundingClientRect();if(br.right<r.left||br.left>r.right||br.bottom<r.top||br.top>r.bottom)return;var need=Math.round(innerHeight-r.top+10);if(need>lift&&need<innerHeight*.55)lift=need});b.style.bottom='calc('+lift+'px + env(safe-area-inset-bottom))'}
 function placeQuicknav(){var nav=document.querySelector('.trip-quicknav'),foot=document.querySelector('.dfoot');if(!nav)return;if(!foot){nav.classList.remove('away');return}nav.classList.toggle('away',foot.getBoundingClientRect().top<72)}
 var ALIAS={again:'again',places:'again',archive:'archive',countries:'archive',globe:'globe',earth:'globe',intro:'globe'};
-function parse(){var h=location.hash.replace(/^#\/?/,'');if(/^trips(\?|$)/.test(h))return {v:'trips'};if(/^map(\?|$)/.test(h))return {v:'map'};var m=h.match(/^trip\/([^\/]+)(?:\/(\d+))?/);if(m){var tid=decodeURIComponent(m[1]);if(tid==='china')tid='china-diary';return {v:'trip',id:tid,day:m[2]?+m[2]:0}}
- var c=h.match(/^country\/(.+)$/);if(c){var nm;try{nm=decodeURIComponent(c[1])}catch(e){nm=c[1]}return {v:'country',id:nm}}
+function parse(){var h=location.hash.replace(/^#\/?/,'');if(/^trips(\?|$)/.test(h))return {v:'trips'};if(/^map(\?|$)/.test(h))return {v:'map'};var m=h.match(/^trip\/([^\/?]+)(?:\/(\d+))?/);if(m){var tid=decodeURIComponent(m[1]);if(tid==='china')tid='china-diary';return {v:'trip',id:tid,day:m[2]?+m[2]:0}}
+ var c=h.match(/^country\/([^?]+)/);if(c){var nm;try{nm=decodeURIComponent(c[1])}catch(e){nm=c[1]}return {v:'country',id:nm}}
  if(/^china/.test(h)||/^trip\/china(\/|$)/.test(h))return {v:'trip',id:'china-diary'};var an=h&&!/^trip\//.test(h)?h:'';if(an&&ALIAS[an])an=ALIAS[an];return {v:'home',anchor:an}}
 function cleanup(){routeGen++;if($('#lb').classList.contains('open'))closeLB();homeIO.forEach(function(o){o.disconnect()});homeIO=[];dIO.forEach(function(o){o.disconnect()});dIO=[];
  [ovMap,dMap].concat(homeMaps).forEach(function(m){if(m&&m.destroy)try{m.destroy()}catch(e){}});
@@ -77,7 +77,7 @@ function route(first){
   document.body.classList.toggle('is-index',r.v==='trips');
   document.body.classList.toggle('is-map',r.v==='map');
   try{
-   if(r.v==='trip'){renderDetail(view,r.id);window.scrollTo(0,0);document.title=(BYID[r.id]?BYID[r.id].title+' · ':'')+'旅行日志'}
+   if(r.v==='trip'){renderDetail(view,r.id);window.scrollTo(0,0);document.title=(BYID[r.id]?BYID[r.id].title+' · ':'')+'旅行日志';if(r.id==='china-diary'){var cq=chinaNorm(fpRead());if(cq.city||cq.p)document.title=(cq.city||cq.p)+' · '+document.title}}
    else if(r.v==='country'){renderCountry(view,r.id);window.scrollTo(0,0);document.title=r.id+' · 旅行日志'}
    else if(r.v==='map'){renderFootprint(view);document.title='足迹 · 旅行日志';window.scrollTo(0,0)}
    else if(r.v==='trips'){renderIndex(view);document.title='全部旅行 · 旅行日志';window.scrollTo(0,curRoute&&(curRoute.v==='trip'||curRoute.v==='country')?idxY:0)}

@@ -694,7 +694,7 @@ body.is-detail .search-toggle{display:none}
 .tp-g h3{margin:0 0 16px;font-family:var(--serif);font-weight:400;font-size:15px;letter-spacing:.24em;color:var(--acc)}
 @media (max-width:860px){
   .trip-quicknav{top:56px;gap:0;padding:7px var(--pad)}
-  .trip-quicknav button{padding:9px 10px;font-size:10px}
+  .trip-quicknav button{min-height:44px;padding:10px 12px;font-size:12px}
   .trip-quicknav [data-replay-map]{margin-left:auto}
   .resume-journey{right:14px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:calc(100vw - 28px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .tp{grid-template-columns:1fr;padding:44px var(--pad) 32px;gap:28px}
@@ -1185,9 +1185,42 @@ html.sheet-open,html.sheet-open body{overflow:hidden}
 .osm-credit a{color:inherit;white-space:normal;overflow:visible;text-overflow:clip;background:none;padding:0;border-radius:0;pointer-events:auto}
 .idx-who{padding-left:2px}
 .idx-who .idx-chip[aria-pressed="true"]{background:transparent;color:var(--acc);border-color:var(--acc)}
+.cn-prov{margin-top:36px;scroll-margin-top:108px}
+.cn-prov-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 18px;margin-bottom:8px}
+.cn-prov-h h2{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(26px,3vw,36px);letter-spacing:.16em}
+.cn-prov-h p{margin:0;font-size:12px;letter-spacing:.12em;color:#8C8378}
+.cn-city{scroll-margin-top:120px}
+.cn-city.on h3,.cn-prov.on h2 a{color:var(--acc)}
+.cn-city-links a{display:inline-flex;align-items:center;gap:8px;min-height:40px;margin:-6px 0 8px;font-size:12px;letter-spacing:.14em;color:var(--muted)}
+.cn-city-links a:hover{color:var(--ink)}
+.cn-city-links svg{width:16px;height:7px}
+.fp-shots{margin-top:22px;padding-top:8px;border-top:1px solid var(--line)}
+.fp-shot-h{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 18px}
+.fp-shot-h p{margin:6px 0 12px;font-size:12px;letter-spacing:.12em;color:#8C8378}
+.fp-shot-h a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:12px;letter-spacing:.14em;color:var(--ink2)}
+.fp-shot-h svg{width:18px;height:8px}
+.fp-shotgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.fp-shotgrid .ph{aspect-ratio:3/4}
+.fp-shot-h h2{margin:8px 0 0;font-family:var(--serif);font-weight:500;font-size:clamp(28px,3vw,40px);letter-spacing:.14em}
+.fp-citycards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.fp-citycard{display:block}
+.fp-citycard .ph{aspect-ratio:3/4}
+.fp-citycard b{display:block;margin-top:10px;font-family:var(--serif);font-weight:500;font-size:18px;letter-spacing:.12em}
+.fp-citycard small{display:block;margin-top:4px;font-size:12px;letter-spacing:.12em;color:#8C8378}
+.cn-side-p{margin-bottom:18px}
+.cn-side-prov{display:inline-flex;align-items:center;min-height:36px;margin-bottom:8px;font-family:var(--serif);font-size:18px;letter-spacing:.14em}
+.cn-side-prov:hover{color:var(--acc)}
+.c-cities a{font-family:var(--serif);font-size:14px;letter-spacing:.1em;color:var(--ink2);padding:6px 12px;border:1px solid var(--line2);border-radius:999px;min-height:36px;display:inline-flex;align-items:center}
+.c-cities a:hover,.c-cities a:focus-visible{border-color:var(--acc);color:var(--ink);outline:0}
+@media (max-width:860px){
+ .fp-shotgrid,.fp-citycards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cn-prov-h h2{font-size:26px}
+}
 
 /* province labels on the China atlas: tighter than the airy country names */
-.mp-cty.cn{letter-spacing:.12em;font-size:11px;font-family:var(--sans)}
+.mp-cty.cn{letter-spacing:.12em;font-size:12px;font-family:var(--sans)}
+.mp-cty-lead{stroke:rgba(237,230,218,.32);stroke-width:1;fill:none;pointer-events:none}
+.trip-quicknav button:focus-visible,.nav a:focus-visible,.fp-stage .zoom button:focus-visible{outline:1px solid var(--acc);outline-offset:2px}
 .mp-lbl,.mp-cty,.mp-sealbl,.mp-city-label,.mp-city-leader{pointer-events:none}
 
 /* homepage entry to the footprint */

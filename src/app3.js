@@ -76,7 +76,7 @@ function againHTML(){
  var h='<section class="again" id="again"><div class="wrap"><div class="sec-k rv">常去的地方 · Again</div><h2 class="sec-t rv d1">有些地方，不止去一次</h2><div class="again-grid">';
  if(E){var vs=E.visits||[];h+=card('#/trip/edinburgh-again',E.cover,'Edinburgh','爱丁堡',vs.length+' 次','陪妹妹，陪爸妈和弟弟；兴兴也自己来过两次。<span class="note2">八月她来，九月他来，那时还不认识。</span>',vs.map(function(v){return '<span class="'+lineCls(v.who)+'">'+v.start.slice(0,7).replace('-','.')+'</span>'}).join(''))}
  if(U)h+=card('#/trip/uk-years',U.cover,'London · Exeter','在英国的日子',(U.moments||[]).length+' 个片段','伦敦和埃克塞特，下课、买菜、赶车的日常。','',' d1');
- if(C)h+=card('#/trip/china-diary',C.cover,'China',esc(C.title),C.cityCount?C.cityCount+' 座城':'',esc(C.summary),'',' d2');
+ if(C)h+=card('#/trip/china-diary',C.cover,'China',esc(C.title),chinaProvinces().join('、'),esc(C.summary),'',' d2');
  var prov=chinaProvinces();
  return h+'</div>'+(prov.length?'<a class="fp-home" href="#/map">足迹地图 · '+esc(prov.join('、'))+ARROW+'</a>':'')+'</div></section>'}
 /* ---------- countries ---------- */
@@ -88,14 +88,15 @@ function countryIndex(){
   t.countries.forEach(function(c){add(c,t)});
   t.photos.forEach(function(p){var c=p.country;if(!c)return;add(c,t);if(by[c].ph.indexOf(p)<0)by[c].ph.push(p)})});
  LOOSE.forEach(function(p){var c=p.country;if(!c)return;add(c,null);if(by[c].ph.indexOf(p)<0)by[c].ph.push(p)});
- if(by['中国'])by['中国'].trips=by['中国'].trips.filter(function(t){return t.id!=='china-diary'}).concat(BYID['china-diary']?[BYID['china-diary']]:[]);
+ if(by['中国']){var diary=BYID['china-diary'];by['中国'].trips=diary?[diary]:[];by['中国'].cities=chinaPlaces().map(function(s){return s.city});by['中国'].ph=diary?diary.photos.slice():[];by['中国'].years={}}
  return {by:by,order:order}}
 function yearsTxt(g){var y=Object.keys(g.years).sort();if(!y.length)return '';return y.length>2?y[0]+' — '+y[y.length-1]:y.join(' · ')}
 function archiveHTML(){var X=countryIndex();
  return '<section class="arch" id="archive"><div class="wrap"><div class="sec-k rv">按国家看 · Countries</div><h2 class="sec-t rv d1">'+X.order.length+' 国 · '+ALLPH.length+' 张照片</h2><div class="ctiles">'+
   X.order.map(function(c,i){var g=X.by[c],ph=countryTilePhoto(g,c);
+   var tripLab=g.trips.length===1&&g.trips[0]&&g.trips[0].kind!=='trip'?'合集':g.trips.length+' 段';var yr=yearsTxt(g);
    return '<a class="ctile rv'+(i%3?' d'+(i%3):'')+'" href="#/country/'+encodeURIComponent(c)+'">'+(ph?img(ph,{alt:c,sizes:'(max-width:860px) 50vw, 25vw'}):'<div class="ph cmap" data-cmap="'+esc(c)+'"></div>')+
-    '<div class="ci"><b>'+esc(c)+'</b><small class="latin">'+(COUNTRY_EN[c]||'')+'</small><span>'+g.trips.length+' 段 · '+esc(yearsTxt(g))+'</span></div></a>'}).join('')+
+    '<div class="ci"><b>'+esc(c)+'</b><small class="latin">'+(COUNTRY_EN[c]||'')+'</small><span>'+tripLab+(yr?' · '+esc(yr):'')+'</span></div></a>'}).join('')+
   '</div></div></section>'}
 function countryFeature(name){
   var wf = (name === '俄罗斯' || name === '中国') ? WORLD.features.filter(function(x){ return x.properties.name === name; })[0] : null;
@@ -298,7 +299,7 @@ function idxHash(){
 function idxYear(t){var y=(t.start||'').slice(0,4);if(/^\d{4}$/.test(y))return y;if(t.year)return String(t.year);return '合集'}
 function journeyLine(){var n=0,c=0;SEQ.forEach(function(t){if(t.kind==='trip')n++;else c++});return {n:n,c:c,text:n+' 段旅行'+(c?' · '+c+' 合集':'')}}
 function idxText(t){
- var parts=[t.title,t.summary,t.start,t.end,t.year,engMonth(t),(t.countries||[]).join(' '),(t.highlights||[]).join(' '),(t.stops||[]).map(function(s){return s.city+' '+(s.country||'')}).join(' ')];
+ var parts=[t.title,t.summary,t.start,t.end,t.year,engMonth(t),(t.countries||[]).join(' '),(t.highlights||[]).join(' '),(t.stops||[]).map(function(s){return s.city+' '+(s.province||'')+' '+(s.country||'')}).join(' ')];
  (t.days||[]).forEach(function(d){if(!d.draft)parts.push(d.title+' '+d.text+' '+(d.city||''))});
  (t.moments||[]).forEach(function(m){parts.push(m.city||'')});
  return parts.filter(Boolean).join(' ').toLocaleLowerCase()}
@@ -309,6 +310,7 @@ function idxMeta(t){
  if(t.kind==='trip')bits.push(t.dayCount+' 天');
  else if(t.moments)bits.push(t.moments.length+' 个片段');
  else if(t.visits)bits.push(t.visits.length+' 次');
+ if(t.id==='china-diary'&&chinaProvinces().length)bits.push(chinaProvinces().join('、'));
  if(t.cityCount)bits.push(t.cityCount+' 座城');
  var cs=tripCountries(t);if(cs.length&&cs.length<=2)bits.push(cs.join('、'));
  if(t.days&&t.days.filter(function(d){return !d.draft}).length)bits.push('有日记');

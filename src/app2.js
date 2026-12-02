@@ -177,10 +177,27 @@ FlatMap.prototype.renderOver=function(){
  // country labels
  var T=this.T;boxes=boxes.concat(lineB);this.gCty.selectAll('*').remove();this.gSeaL.selectAll('*').remove();
  if(o.countryLabels!==false&&this.ctyAnchors){var areaMin=o.ctyAreaMin||1600;
-  var block=o.china?placed:[];
-  this.ctyAnchors.slice().sort(function(a,b){return b.area-a.area}).forEach(function(a){if(o.labelAllow&&!o.labelAllow[a.n])return;var sa=a.area*T.k*T.k;if(!o.labelAllow&&sa<areaMin)return;var x=T.k*a.p[0]+T.x,y=T.k*a.p[1]+T.y+(o.china?-12:0);var fs2=o.china?12:10.5,w=textW(a.n,fs2,o.china?0.14:0.42)+8,r=[x-w/2,y-11,x+w/2,y+4];
-   if(r[0]<4||r[2]>W-4||r[1]<4||r[3]>H-4)return;var pile=o.china?block:boxes;if(pile.some(function(b){return !(r[2]<b[0]-4||r[0]>b[2]+4||r[3]<b[1]-4||r[1]>b[3]+4)}))return;(o.china?block:boxes).push(r);
-   self.gCty.append('text').attr('class','mp-cty'+(o.china?' cn':'')).attr('x',x).attr('y',y).style('fill',o.china?(a.v?'rgba(243,232,214,.9)':'rgba(237,230,218,.34)'):(a.v?'rgba(237,230,218,.62)':'rgba(237,230,218,.14)')).text(a.n)})}
+  var block=placed.slice();
+  function hitBox(box,list,pad){pad=pad||0;for(var i=0;i<list.length;i++){var b=list[i];if(!(box[2]<b[0]-pad||box[0]>b[2]+pad||box[3]<b[1]-pad||box[1]>b[3]+pad))return true}return false}
+  this.ctyAnchors.slice().sort(function(a,b){return (b.v-a.v)||(b.area-a.area)}).forEach(function(a){if(o.labelAllow&&!o.labelAllow[a.n])return;var sa=a.area*T.k*T.k;if(!o.labelAllow&&sa<areaMin)return;
+   var ax=T.k*a.p[0]+T.x,ay=T.k*a.p[1]+T.y,fs2=o.china?12:10.5,w=textW(a.n,fs2,o.china?0.12:0.42)+8,x=ax,y=ay,r,lead=null;
+   if(o.china){
+    var cap=o.capH||0,dirs=[[0,-1],[0.9,-0.45],[-0.9,-0.45],[1,0],[-1,0],[0.55,-1],[-0.55,-1],[0,1],[1,0.55],[-1,0.55]],dists=[22,36,52,70],best=null,bs=1e9;
+    var avoid=obst.slice();
+    avoid.push([W-62,0,W,156]);
+    avoid.push([0,0,168,26]);
+    function consider(cx,cy,dist){var box=[cx-w/2,cy-12,cx+w/2,cy+4];if(box[0]<6||box[2]>W-6||box[1]<6||box[3]>H-8-cap)return;var s=dist*0.2;if(hitBox(box,block,8))s+=500;if(hitBox(box,avoid,6))s+=120;if(s<bs){bs=s;best={box:box,cx:cx,cy:cy,dist:dist}}}
+    consider(ax,ay-16,16);
+    for(var di=0;di<dirs.length;di++){var dx=dirs[di][0],dy=dirs[di][1],len=Math.sqrt(dx*dx+dy*dy)||1;dx/=len;dy/=len;for(var li=0;li<dists.length;li++){consider(ax+dx*dists[li],ay+dy*dists[li],dists[li]);if(bs<8)break}if(bs<8)break}
+    if(!best||bs>=500)return;
+    r=best.box;x=best.cx;y=best.cy;block.push(r);
+    if(best.dist>18)lead=[ax,ay,x,y>ay?y-12:y+4];
+   }else{
+    y=ay;r=[x-w/2,y-11,x+w/2,y+4];
+    if(r[0]<4||r[2]>W-4||r[1]<4||r[3]>H-4)return;if(boxes.some(function(b){return !(r[2]<b[0]-4||r[0]>b[2]+4||r[3]<b[1]-4||r[1]>b[3]+4)}))return;boxes.push(r);
+   }
+   if(lead)self.gCty.append('line').attr('class','mp-cty-lead').attr('x1',lead[0]).attr('y1',lead[1]).attr('x2',lead[2]).attr('y2',lead[3]);
+   self.gCty.append('text').attr('class','mp-cty'+(o.china?' cn':'')).attr('x',x).attr('y',y).style('fill',o.china?(a.v?'rgba(243,232,214,.92)':'rgba(237,230,218,.4)'):(a.v?'rgba(237,230,218,.62)':'rgba(237,230,218,.14)')).text(a.n)})}
  if(o.seaLabels!==false){var chinaSea={'黄海':1,'渤海':1,'东海':1,'南海':1,'日本海':1};SEAS.forEach(function(s){if(o.china&&!chinaSea[s.n])return;var p=self.S(s.p),w=textW(s.n,13,.2),r=[p[0]-w/2,p[1]-11,p[0]+w/2,p[1]+3];if(r[0]<8||r[2]>W-8||r[1]<8||r[3]>H-8)return;
    if(T.k<(o.seaK||1.2))return;if(boxes.some(function(b){return !(r[2]<b[0]||r[0]>b[2]||r[3]<b[1]||r[1]>b[3])}))return;
    // must be in sea: check no land path under point is too expensive; rely on curated coordinates

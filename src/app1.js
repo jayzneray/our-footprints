@@ -107,7 +107,7 @@ function build(tripsD,placesD,storyD){
   if(t.id==='china'){
     // Cities already recorded on the collection. No route: these are places, not a made-up itinerary.
     o.unordered=true;
-    o.stops=(t.places||[]).map(function(pid){var p=PL[pid];if(!p||p.lat==null||p.lng==null)return null;return {city:p.name,country:'中国',province:p.province||'',lat:+p.lat,lng:+p.lng,area:false,days:[]}}).filter(Boolean);
+    o.stops=(t.places||[]).map(function(pid){var p=PL[pid];if(!p||p.lat==null||p.lng==null)return null;return {city:p.name,pid:pid,country:'中国',province:p.province||'',lat:+p.lat,lng:+p.lng,area:false,days:[]}}).filter(Boolean);
   }
   else if(s.route&&s.route.length){o.stops=s.route.slice().sort(function(a,b){return (a.order||0)-(b.order||0)}).map(function(r){return {city:r.city,country:r.country,lat:+r.lat,lng:+r.lng,area:!!r.area,days:r.days||[],by:'',note:''}})}
   else if(s.moments){var seen={};o.stops=[];s.moments.forEach(function(m){if(!seen[m.city]){seen[m.city]=1;o.stops.push({city:m.city,lat:+m.lat,lng:+m.lng,days:[]})}})}
@@ -142,11 +142,15 @@ function lineCls(w,tg){if(w==='zx'||w==='zxbiz'||w==='zxwork')return 'zx';if(w==
 function companion(t){if(t.who&&WHO[t.who])return {tg:t.lc==='tg',cls:t.lc,txt:WHO[t.who]};if(t.together===true)return {tg:true,cls:'tg',txt:'兴兴嘉怡一起'};if(t.together===false)return {tg:false,cls:'solo',txt:'嘉怡一个人'};return null}
 function routeText(t){if(t.unordered){return t.stops.filter(function(s){return !s.area}).map(function(s){return s.city})}var out=[];t.stops.forEach(function(s,i){if(i&&s.city===t.stops[i-1].city)return;out.push(s.city)});return out}
 function chinaPlaces(){var t=BYID['china-diary'];return t?t.stops.filter(function(s){return s.province&&!s.area}):[]}
-function chinaProvinces(){var o=[],seen={};chinaPlaces().forEach(function(s){if(!seen[s.province]){seen[s.province]=1;o.push(s.province)}});return o}
+function chinaProvinces(){var order=['山东','河北','江苏','江西'],have={},o=[];chinaPlaces().forEach(function(s){have[s.province]=1});order.forEach(function(p){if(have[p])o.push(p)});chinaPlaces().forEach(function(s){if(o.indexOf(s.province)<0)o.push(s.province)});return o}
+function chinaByKey(key){if(!key)return null;var hit=null;chinaPlaces().forEach(function(s){if(!hit&&(s.city===key||s.pid===key))hit=s});return hit}
+function chinaNorm(q){q=q||{};var city=chinaByKey(q.city),prov=q.p||'';if(city)prov=city.province;else if(prov&&chinaProvinces().indexOf(prov)<0)prov='';return {p:prov||'',city:city?city.city:'',pid:city?city.pid:''}}
 function chinaPhotoN(city){var t=BYID['china-diary'],n=0;if(!t)return 0;t.photos.forEach(function(p){if(p.place===city)n++});return n}
+function chinaShots(prov,city){var t=BYID['china-diary'];if(!t)return [];return t.photos.filter(function(p){if(city)return p.place===city;if(prov)return chinaPlaces().some(function(s){return s.city===p.place&&s.province===prov});return false})}
+function chinaLink(kind,prov,city){var s=chinaByKey(city),p=s?s.province:(prov||''),bits=[];if(p)bits.push('p='+encodeURIComponent(p));if(s&&s.pid)bits.push('city='+encodeURIComponent(s.pid));else if(city)bits.push('city='+encodeURIComponent(city));var q=bits.length?'?'+bits.join('&'):'';return (kind==='diary'?'#/trip/china-diary':'#/map')+q}
 function engMonth(t){if(!t.start||t.start.length<8)return '';var d=D(t.start);return MONTH_EN[d.getMonth()]+' '+d.getFullYear()}
 
-function tripCountries(t){var o={};(t.countries||[]).forEach(function(c){if(c)o[c]=1});(t.stops||[]).forEach(function(s){if(s.country)o[s.country]=1});return Object.keys(o)}
+function tripCountries(t){var o={};(t.countries||[]).forEach(function(c){if(c)o[c]=1});(t.stops||[]).forEach(function(s){if(!s.country)return;if(s.country==='中国'&&t.id!=='china-diary')return;o[s.country]=1});return Object.keys(o)}
 function allVisited(){var o={};TRIPS.forEach(function(t){tripCountries(t).forEach(function(c){o[c]=1})});return o}
 function isSeoulCity(t){if(!t||t.kind!=='trip')return false;var cs={};(t.stops||[]).forEach(function(s){if(!s.area)cs[s.city]=1});var k=Object.keys(cs);return k.length===1&&k[0]==='首尔'}
 var SEOUL_POI={'2026-seoul-mom':[{city:'狎鸥亭',lng:127.0286,lat:37.5273},{city:'圣水',lng:127.0556,lat:37.5445},{city:'光化门',lng:126.9769,lat:37.5759},{city:'西村',lng:126.9668,lat:37.5788},{city:'三清',lng:126.9816,lat:37.5845},{city:'林荫道',lng:127.023175,lat:37.5206268},{city:'汝矣岛',lng:126.9245,lat:37.5219},{city:'弘大',lng:126.9237,lat:37.5563},{city:'延南',lng:126.9253,lat:37.5662},{city:'仁川机场',lng:126.4407,lat:37.4602},{city:'岛山',lng:127.0363,lat:37.5226}],'2026-korea':[{city:'明洞',lng:126.9849,lat:37.5636},{city:'景福宫',lng:126.977,lat:37.5796},{city:'南山塔',lng:126.9882,lat:37.5512},{city:'仁寺洞',lng:126.986,lat:37.574},{city:'广藏市场',lng:126.9996,lat:37.570}]};

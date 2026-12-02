@@ -716,7 +716,7 @@ body.is-detail .search-toggle{display:none}
 .tp-g h3{margin:0 0 16px;font-family:var(--serif);font-weight:400;font-size:15px;letter-spacing:.24em;color:var(--acc)}
 @media (max-width:860px){
   .trip-quicknav{top:56px;gap:0;padding:7px var(--pad)}
-  .trip-quicknav button{padding:9px 10px;font-size:10px}
+  .trip-quicknav button{min-height:44px;padding:10px 12px;font-size:12px}
   .trip-quicknav [data-replay-map]{margin-left:auto}
   .resume-journey{right:14px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:calc(100vw - 28px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .tp{grid-template-columns:1fr;padding:44px var(--pad) 32px;gap:28px}
@@ -1207,9 +1207,42 @@ html.sheet-open,html.sheet-open body{overflow:hidden}
 .osm-credit a{color:inherit;white-space:normal;overflow:visible;text-overflow:clip;background:none;padding:0;border-radius:0;pointer-events:auto}
 .idx-who{padding-left:2px}
 .idx-who .idx-chip[aria-pressed="true"]{background:transparent;color:var(--acc);border-color:var(--acc)}
+.cn-prov{margin-top:36px;scroll-margin-top:108px}
+.cn-prov-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 18px;margin-bottom:8px}
+.cn-prov-h h2{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(26px,3vw,36px);letter-spacing:.16em}
+.cn-prov-h p{margin:0;font-size:12px;letter-spacing:.12em;color:#8C8378}
+.cn-city{scroll-margin-top:120px}
+.cn-city.on h3,.cn-prov.on h2 a{color:var(--acc)}
+.cn-city-links a{display:inline-flex;align-items:center;gap:8px;min-height:40px;margin:-6px 0 8px;font-size:12px;letter-spacing:.14em;color:var(--muted)}
+.cn-city-links a:hover{color:var(--ink)}
+.cn-city-links svg{width:16px;height:7px}
+.fp-shots{margin-top:22px;padding-top:8px;border-top:1px solid var(--line)}
+.fp-shot-h{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 18px}
+.fp-shot-h p{margin:6px 0 12px;font-size:12px;letter-spacing:.12em;color:#8C8378}
+.fp-shot-h a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:12px;letter-spacing:.14em;color:var(--ink2)}
+.fp-shot-h svg{width:18px;height:8px}
+.fp-shotgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.fp-shotgrid .ph{aspect-ratio:3/4}
+.fp-shot-h h2{margin:8px 0 0;font-family:var(--serif);font-weight:500;font-size:clamp(28px,3vw,40px);letter-spacing:.14em}
+.fp-citycards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.fp-citycard{display:block}
+.fp-citycard .ph{aspect-ratio:3/4}
+.fp-citycard b{display:block;margin-top:10px;font-family:var(--serif);font-weight:500;font-size:18px;letter-spacing:.12em}
+.fp-citycard small{display:block;margin-top:4px;font-size:12px;letter-spacing:.12em;color:#8C8378}
+.cn-side-p{margin-bottom:18px}
+.cn-side-prov{display:inline-flex;align-items:center;min-height:36px;margin-bottom:8px;font-family:var(--serif);font-size:18px;letter-spacing:.14em}
+.cn-side-prov:hover{color:var(--acc)}
+.c-cities a{font-family:var(--serif);font-size:14px;letter-spacing:.1em;color:var(--ink2);padding:6px 12px;border:1px solid var(--line2);border-radius:999px;min-height:36px;display:inline-flex;align-items:center}
+.c-cities a:hover,.c-cities a:focus-visible{border-color:var(--acc);color:var(--ink);outline:0}
+@media (max-width:860px){
+ .fp-shotgrid,.fp-citycards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cn-prov-h h2{font-size:26px}
+}
 
 /* province labels on the China atlas: tighter than the airy country names */
-.mp-cty.cn{letter-spacing:.12em;font-size:11px;font-family:var(--sans)}
+.mp-cty.cn{letter-spacing:.12em;font-size:12px;font-family:var(--sans)}
+.mp-cty-lead{stroke:rgba(237,230,218,.32);stroke-width:1;fill:none;pointer-events:none}
+.trip-quicknav button:focus-visible,.nav a:focus-visible,.fp-stage .zoom button:focus-visible{outline:1px solid var(--acc);outline-offset:2px}
 .mp-lbl,.mp-cty,.mp-sealbl,.mp-city-label,.mp-city-leader{pointer-events:none}
 
 /* homepage entry to the footprint */
@@ -1433,7 +1466,7 @@ function build(tripsD,placesD,storyD){
   if(t.id==='china'){
     // Cities already recorded on the collection. No route: these are places, not a made-up itinerary.
     o.unordered=true;
-    o.stops=(t.places||[]).map(function(pid){var p=PL[pid];if(!p||p.lat==null||p.lng==null)return null;return {city:p.name,country:'中国',province:p.province||'',lat:+p.lat,lng:+p.lng,area:false,days:[]}}).filter(Boolean);
+    o.stops=(t.places||[]).map(function(pid){var p=PL[pid];if(!p||p.lat==null||p.lng==null)return null;return {city:p.name,pid:pid,country:'中国',province:p.province||'',lat:+p.lat,lng:+p.lng,area:false,days:[]}}).filter(Boolean);
   }
   else if(s.route&&s.route.length){o.stops=s.route.slice().sort(function(a,b){return (a.order||0)-(b.order||0)}).map(function(r){return {city:r.city,country:r.country,lat:+r.lat,lng:+r.lng,area:!!r.area,days:r.days||[],by:'',note:''}})}
   else if(s.moments){var seen={};o.stops=[];s.moments.forEach(function(m){if(!seen[m.city]){seen[m.city]=1;o.stops.push({city:m.city,lat:+m.lat,lng:+m.lng,days:[]})}})}
@@ -1468,11 +1501,15 @@ function lineCls(w,tg){if(w==='zx'||w==='zxbiz'||w==='zxwork')return 'zx';if(w==
 function companion(t){if(t.who&&WHO[t.who])return {tg:t.lc==='tg',cls:t.lc,txt:WHO[t.who]};if(t.together===true)return {tg:true,cls:'tg',txt:'兴兴嘉怡一起'};if(t.together===false)return {tg:false,cls:'solo',txt:'嘉怡一个人'};return null}
 function routeText(t){if(t.unordered){return t.stops.filter(function(s){return !s.area}).map(function(s){return s.city})}var out=[];t.stops.forEach(function(s,i){if(i&&s.city===t.stops[i-1].city)return;out.push(s.city)});return out}
 function chinaPlaces(){var t=BYID['china-diary'];return t?t.stops.filter(function(s){return s.province&&!s.area}):[]}
-function chinaProvinces(){var o=[],seen={};chinaPlaces().forEach(function(s){if(!seen[s.province]){seen[s.province]=1;o.push(s.province)}});return o}
+function chinaProvinces(){var order=['山东','河北','江苏','江西'],have={},o=[];chinaPlaces().forEach(function(s){have[s.province]=1});order.forEach(function(p){if(have[p])o.push(p)});chinaPlaces().forEach(function(s){if(o.indexOf(s.province)<0)o.push(s.province)});return o}
+function chinaByKey(key){if(!key)return null;var hit=null;chinaPlaces().forEach(function(s){if(!hit&&(s.city===key||s.pid===key))hit=s});return hit}
+function chinaNorm(q){q=q||{};var city=chinaByKey(q.city),prov=q.p||'';if(city)prov=city.province;else if(prov&&chinaProvinces().indexOf(prov)<0)prov='';return {p:prov||'',city:city?city.city:'',pid:city?city.pid:''}}
 function chinaPhotoN(city){var t=BYID['china-diary'],n=0;if(!t)return 0;t.photos.forEach(function(p){if(p.place===city)n++});return n}
+function chinaShots(prov,city){var t=BYID['china-diary'];if(!t)return [];return t.photos.filter(function(p){if(city)return p.place===city;if(prov)return chinaPlaces().some(function(s){return s.city===p.place&&s.province===prov});return false})}
+function chinaLink(kind,prov,city){var s=chinaByKey(city),p=s?s.province:(prov||''),bits=[];if(p)bits.push('p='+encodeURIComponent(p));if(s&&s.pid)bits.push('city='+encodeURIComponent(s.pid));else if(city)bits.push('city='+encodeURIComponent(city));var q=bits.length?'?'+bits.join('&'):'';return (kind==='diary'?'#/trip/china-diary':'#/map')+q}
 function engMonth(t){if(!t.start||t.start.length<8)return '';var d=D(t.start);return MONTH_EN[d.getMonth()]+' '+d.getFullYear()}
 
-function tripCountries(t){var o={};(t.countries||[]).forEach(function(c){if(c)o[c]=1});(t.stops||[]).forEach(function(s){if(s.country)o[s.country]=1});return Object.keys(o)}
+function tripCountries(t){var o={};(t.countries||[]).forEach(function(c){if(c)o[c]=1});(t.stops||[]).forEach(function(s){if(!s.country)return;if(s.country==='中国'&&t.id!=='china-diary')return;o[s.country]=1});return Object.keys(o)}
 function allVisited(){var o={};TRIPS.forEach(function(t){tripCountries(t).forEach(function(c){o[c]=1})});return o}
 function isSeoulCity(t){if(!t||t.kind!=='trip')return false;var cs={};(t.stops||[]).forEach(function(s){if(!s.area)cs[s.city]=1});var k=Object.keys(cs);return k.length===1&&k[0]==='首尔'}
 var SEOUL_POI={'2026-seoul-mom':[{city:'狎鸥亭',lng:127.0286,lat:37.5273},{city:'圣水',lng:127.0556,lat:37.5445},{city:'光化门',lng:126.9769,lat:37.5759},{city:'西村',lng:126.9668,lat:37.5788},{city:'三清',lng:126.9816,lat:37.5845},{city:'林荫道',lng:127.023175,lat:37.5206268},{city:'汝矣岛',lng:126.9245,lat:37.5219},{city:'弘大',lng:126.9237,lat:37.5563},{city:'延南',lng:126.9253,lat:37.5662},{city:'仁川机场',lng:126.4407,lat:37.4602},{city:'岛山',lng:127.0363,lat:37.5226}],'2026-korea':[{city:'明洞',lng:126.9849,lat:37.5636},{city:'景福宫',lng:126.977,lat:37.5796},{city:'南山塔',lng:126.9882,lat:37.5512},{city:'仁寺洞',lng:126.986,lat:37.574},{city:'广藏市场',lng:126.9996,lat:37.570}]};
@@ -1698,10 +1735,27 @@ FlatMap.prototype.renderOver=function(){
  // country labels
  var T=this.T;boxes=boxes.concat(lineB);this.gCty.selectAll('*').remove();this.gSeaL.selectAll('*').remove();
  if(o.countryLabels!==false&&this.ctyAnchors){var areaMin=o.ctyAreaMin||1600;
-  var block=o.china?placed:[];
-  this.ctyAnchors.slice().sort(function(a,b){return b.area-a.area}).forEach(function(a){if(o.labelAllow&&!o.labelAllow[a.n])return;var sa=a.area*T.k*T.k;if(!o.labelAllow&&sa<areaMin)return;var x=T.k*a.p[0]+T.x,y=T.k*a.p[1]+T.y+(o.china?-12:0);var fs2=o.china?12:10.5,w=textW(a.n,fs2,o.china?0.14:0.42)+8,r=[x-w/2,y-11,x+w/2,y+4];
-   if(r[0]<4||r[2]>W-4||r[1]<4||r[3]>H-4)return;var pile=o.china?block:boxes;if(pile.some(function(b){return !(r[2]<b[0]-4||r[0]>b[2]+4||r[3]<b[1]-4||r[1]>b[3]+4)}))return;(o.china?block:boxes).push(r);
-   self.gCty.append('text').attr('class','mp-cty'+(o.china?' cn':'')).attr('x',x).attr('y',y).style('fill',o.china?(a.v?'rgba(243,232,214,.9)':'rgba(237,230,218,.34)'):(a.v?'rgba(237,230,218,.62)':'rgba(237,230,218,.14)')).text(a.n)})}
+  var block=placed.slice();
+  function hitBox(box,list,pad){pad=pad||0;for(var i=0;i<list.length;i++){var b=list[i];if(!(box[2]<b[0]-pad||box[0]>b[2]+pad||box[3]<b[1]-pad||box[1]>b[3]+pad))return true}return false}
+  this.ctyAnchors.slice().sort(function(a,b){return (b.v-a.v)||(b.area-a.area)}).forEach(function(a){if(o.labelAllow&&!o.labelAllow[a.n])return;var sa=a.area*T.k*T.k;if(!o.labelAllow&&sa<areaMin)return;
+   var ax=T.k*a.p[0]+T.x,ay=T.k*a.p[1]+T.y,fs2=o.china?12:10.5,w=textW(a.n,fs2,o.china?0.12:0.42)+8,x=ax,y=ay,r,lead=null;
+   if(o.china){
+    var cap=o.capH||0,dirs=[[0,-1],[0.9,-0.45],[-0.9,-0.45],[1,0],[-1,0],[0.55,-1],[-0.55,-1],[0,1],[1,0.55],[-1,0.55]],dists=[22,36,52,70],best=null,bs=1e9;
+    var avoid=obst.slice();
+    avoid.push([W-62,0,W,156]);
+    avoid.push([0,0,168,26]);
+    function consider(cx,cy,dist){var box=[cx-w/2,cy-12,cx+w/2,cy+4];if(box[0]<6||box[2]>W-6||box[1]<6||box[3]>H-8-cap)return;var s=dist*0.2;if(hitBox(box,block,8))s+=500;if(hitBox(box,avoid,6))s+=120;if(s<bs){bs=s;best={box:box,cx:cx,cy:cy,dist:dist}}}
+    consider(ax,ay-16,16);
+    for(var di=0;di<dirs.length;di++){var dx=dirs[di][0],dy=dirs[di][1],len=Math.sqrt(dx*dx+dy*dy)||1;dx/=len;dy/=len;for(var li=0;li<dists.length;li++){consider(ax+dx*dists[li],ay+dy*dists[li],dists[li]);if(bs<8)break}if(bs<8)break}
+    if(!best||bs>=500)return;
+    r=best.box;x=best.cx;y=best.cy;block.push(r);
+    if(best.dist>18)lead=[ax,ay,x,y>ay?y-12:y+4];
+   }else{
+    y=ay;r=[x-w/2,y-11,x+w/2,y+4];
+    if(r[0]<4||r[2]>W-4||r[1]<4||r[3]>H-4)return;if(boxes.some(function(b){return !(r[2]<b[0]-4||r[0]>b[2]+4||r[3]<b[1]-4||r[1]>b[3]+4)}))return;boxes.push(r);
+   }
+   if(lead)self.gCty.append('line').attr('class','mp-cty-lead').attr('x1',lead[0]).attr('y1',lead[1]).attr('x2',lead[2]).attr('y2',lead[3]);
+   self.gCty.append('text').attr('class','mp-cty'+(o.china?' cn':'')).attr('x',x).attr('y',y).style('fill',o.china?(a.v?'rgba(243,232,214,.92)':'rgba(237,230,218,.4)'):(a.v?'rgba(237,230,218,.62)':'rgba(237,230,218,.14)')).text(a.n)})}
  if(o.seaLabels!==false){var chinaSea={'黄海':1,'渤海':1,'东海':1,'南海':1,'日本海':1};SEAS.forEach(function(s){if(o.china&&!chinaSea[s.n])return;var p=self.S(s.p),w=textW(s.n,13,.2),r=[p[0]-w/2,p[1]-11,p[0]+w/2,p[1]+3];if(r[0]<8||r[2]>W-8||r[1]<8||r[3]>H-8)return;
    if(T.k<(o.seaK||1.2))return;if(boxes.some(function(b){return !(r[2]<b[0]||r[0]>b[2]||r[3]<b[1]||r[1]>b[3])}))return;
    // must be in sea: check no land path under point is too expensive; rely on curated coordinates
@@ -1958,7 +2012,7 @@ function againHTML(){
  var h='<section class="again" id="again"><div class="wrap"><div class="sec-k rv">常去的地方 · Again</div><h2 class="sec-t rv d1">有些地方，不止去一次</h2><div class="again-grid">';
  if(E){var vs=E.visits||[];h+=card('#/trip/edinburgh-again',E.cover,'Edinburgh','爱丁堡',vs.length+' 次','陪妹妹，陪爸妈和弟弟；兴兴也自己来过两次。<span class="note2">八月她来，九月他来，那时还不认识。</span>',vs.map(function(v){return '<span class="'+lineCls(v.who)+'">'+v.start.slice(0,7).replace('-','.')+'</span>'}).join(''))}
  if(U)h+=card('#/trip/uk-years',U.cover,'London · Exeter','在英国的日子',(U.moments||[]).length+' 个片段','伦敦和埃克塞特，下课、买菜、赶车的日常。','',' d1');
- if(C)h+=card('#/trip/china-diary',C.cover,'China',esc(C.title),C.cityCount?C.cityCount+' 座城':'',esc(C.summary),'',' d2');
+ if(C)h+=card('#/trip/china-diary',C.cover,'China',esc(C.title),chinaProvinces().join('、'),esc(C.summary),'',' d2');
  var prov=chinaProvinces();
  return h+'</div>'+(prov.length?'<a class="fp-home" href="#/map">足迹地图 · '+esc(prov.join('、'))+ARROW+'</a>':'')+'</div></section>'}
 /* ---------- countries ---------- */
@@ -1970,14 +2024,15 @@ function countryIndex(){
   t.countries.forEach(function(c){add(c,t)});
   t.photos.forEach(function(p){var c=p.country;if(!c)return;add(c,t);if(by[c].ph.indexOf(p)<0)by[c].ph.push(p)})});
  LOOSE.forEach(function(p){var c=p.country;if(!c)return;add(c,null);if(by[c].ph.indexOf(p)<0)by[c].ph.push(p)});
- if(by['中国'])by['中国'].trips=by['中国'].trips.filter(function(t){return t.id!=='china-diary'}).concat(BYID['china-diary']?[BYID['china-diary']]:[]);
+ if(by['中国']){var diary=BYID['china-diary'];by['中国'].trips=diary?[diary]:[];by['中国'].cities=chinaPlaces().map(function(s){return s.city});by['中国'].ph=diary?diary.photos.slice():[];by['中国'].years={}}
  return {by:by,order:order}}
 function yearsTxt(g){var y=Object.keys(g.years).sort();if(!y.length)return '';return y.length>2?y[0]+' — '+y[y.length-1]:y.join(' · ')}
 function archiveHTML(){var X=countryIndex();
  return '<section class="arch" id="archive"><div class="wrap"><div class="sec-k rv">按国家看 · Countries</div><h2 class="sec-t rv d1">'+X.order.length+' 国 · '+ALLPH.length+' 张照片</h2><div class="ctiles">'+
   X.order.map(function(c,i){var g=X.by[c],ph=countryTilePhoto(g,c);
+   var tripLab=g.trips.length===1&&g.trips[0]&&g.trips[0].kind!=='trip'?'合集':g.trips.length+' 段';var yr=yearsTxt(g);
    return '<a class="ctile rv'+(i%3?' d'+(i%3):'')+'" href="#/country/'+encodeURIComponent(c)+'">'+(ph?img(ph,{alt:c,sizes:'(max-width:860px) 50vw, 25vw'}):'<div class="ph cmap" data-cmap="'+esc(c)+'"></div>')+
-    '<div class="ci"><b>'+esc(c)+'</b><small class="latin">'+(COUNTRY_EN[c]||'')+'</small><span>'+g.trips.length+' 段 · '+esc(yearsTxt(g))+'</span></div></a>'}).join('')+
+    '<div class="ci"><b>'+esc(c)+'</b><small class="latin">'+(COUNTRY_EN[c]||'')+'</small><span>'+tripLab+(yr?' · '+esc(yr):'')+'</span></div></a>'}).join('')+
   '</div></div></section>'}
 function countryFeature(name){
   var wf = (name === '俄罗斯' || name === '中国') ? WORLD.features.filter(function(x){ return x.properties.name === name; })[0] : null;
@@ -2180,7 +2235,7 @@ function idxHash(){
 function idxYear(t){var y=(t.start||'').slice(0,4);if(/^\d{4}$/.test(y))return y;if(t.year)return String(t.year);return '合集'}
 function journeyLine(){var n=0,c=0;SEQ.forEach(function(t){if(t.kind==='trip')n++;else c++});return {n:n,c:c,text:n+' 段旅行'+(c?' · '+c+' 合集':'')}}
 function idxText(t){
- var parts=[t.title,t.summary,t.start,t.end,t.year,engMonth(t),(t.countries||[]).join(' '),(t.highlights||[]).join(' '),(t.stops||[]).map(function(s){return s.city+' '+(s.country||'')}).join(' ')];
+ var parts=[t.title,t.summary,t.start,t.end,t.year,engMonth(t),(t.countries||[]).join(' '),(t.highlights||[]).join(' '),(t.stops||[]).map(function(s){return s.city+' '+(s.province||'')+' '+(s.country||'')}).join(' ')];
  (t.days||[]).forEach(function(d){if(!d.draft)parts.push(d.title+' '+d.text+' '+(d.city||''))});
  (t.moments||[]).forEach(function(m){parts.push(m.city||'')});
  return parts.filter(Boolean).join(' ').toLocaleLowerCase()}
@@ -2191,6 +2246,7 @@ function idxMeta(t){
  if(t.kind==='trip')bits.push(t.dayCount+' 天');
  else if(t.moments)bits.push(t.moments.length+' 个片段');
  else if(t.visits)bits.push(t.visits.length+' 次');
+ if(t.id==='china-diary'&&chinaProvinces().length)bits.push(chinaProvinces().join('、'));
  if(t.cityCount)bits.push(t.cityCount+' 座城');
  var cs=tripCountries(t);if(cs.length&&cs.length<=2)bits.push(cs.join('、'));
  if(t.days&&t.days.filter(function(d){return !d.draft}).length)bits.push('有日记');
@@ -2352,7 +2408,7 @@ function renderDetail(view,id){
  var start=!isE&&!isC&&!isU&&t.stops.length>2&&t.stops[0].city===t.stops[t.stops.length-1].city?t.stops[0].city:'';
  h+='<nav class="trip-quicknav" aria-label="本次旅行导航"><button type="button" data-trip-target="trip-map">地图</button>'+(days.length?'<button type="button" data-trip-target="trip-days">行程</button>':'')+'<button type="button" data-trip-target="trip-photos">照片</button><button type="button" data-replay-map>重播地图镜头</button></nav>';
  h+='<section class="tp'+(places.length?'':' tp-solo')+'"><div class="tp-pl" id="trip-places"><div class="sec-k">'+(isE?'四次到访':isC?'去过的城市':t.stops.length===1&&t.stops[0].area?'去过的地方':'去过的地方')+'</div><ol>'+
-  places.map(function(pl,j){return '<li class="st-c" data-stop="'+pl.stop+'"'+(pl.visit!=null?' data-visit="'+pl.visit+'"':'')+' tabindex="0"><span class="n latin">'+(t.unordered?'·':p2(j+1))+'</span><span class="nm">'+esc(pl.nm)+'</span>'+(pl.sub?'<span class="sb">'+esc(pl.sub)+'</span>':'')+(pl.link&&BYID[pl.link]?'<a class="vlink" href="#/trip/'+pl.link+'">那一趟'+ARROW+'</a>':'')+'</li>'}).join('')+'</ol>'+
+  places.map(function(pl,j){var nm=isC?'<a class="nm" href="'+chinaLink('diary',pl.sub,pl.nm)+'">'+esc(pl.nm)+'</a>':'<span class="nm">'+esc(pl.nm)+'</span>';var extra=isC?'<a class="vlink" href="'+chinaLink('map',pl.sub,pl.nm)+'">地图'+ARROW+'</a>':(pl.link&&BYID[pl.link]?'<a class="vlink" href="#/trip/'+pl.link+'">那一趟'+ARROW+'</a>':'');return '<li class="st-c" data-stop="'+pl.stop+'" data-prov="'+esc(pl.sub||'')+'"'+(pl.visit!=null?' data-visit="'+pl.visit+'"':'')+' tabindex="0"><span class="n latin">'+(t.unordered?'·':p2(j+1))+'</span>'+nm+(pl.sub?'<span class="sb">'+esc(pl.sub)+'</span>':'')+extra+'</li>'}).join('')+'</ol>'+
   (start?'<div class="tp-note">从'+esc(start)+'出发，又回到'+esc(start)+'</div>':'')+'</div>'+
   '<div class="dmap'+(isC?' cn':'')+' tp-map"><div class="box" id="dmapbox"><span id="trip-map" class="trip-anchor"></span><div class="zoom"><button data-z="in" aria-label="放大">+</button><button data-z="out" aria-label="缩小">−</button><button data-z="fit" aria-label="'+(isC?'看全部':'全部路线')+'" style="font-size:11px">⤢</button></div><div class="cap"><span>'+(isE?'爱丁堡':isC?'国内':t.unordered?'到访城市':'路线')+'</span><b id="dmapcap"></b></div></div></div></section>'+(isC?'<p class="cn-jump"><a href="#/map">打开足迹地图'+ARROW+'</a></p>':'');
  h+=travelDirectionHTML(t);
@@ -2376,12 +2432,28 @@ function renderDetail(view,id){
    return row+'</li>';
   }).join('')+'</ol></section>';
  }
- // photos not already shown on a day card, grouped by place
- var rest=ctx.filter(function(p){return !used[p.key]}),groups=[],gi={};
+ // photos not already shown on a day card, grouped by place. China is grouped by province, then city, with no invented dates.
+ var rest=ctx.filter(function(p){return !used[p.key]});
+ if(isC){
+  h+='<section class="tp-ph cn-book" id="trip-photos"><div class="sec-k">按地方看</div>';
+  chinaProvinces().forEach(function(pv){
+   var cities=chinaPlaces().filter(function(s){return s.province===pv}),nph=0;
+   cities.forEach(function(s){nph+=chinaPhotoN(s.city)});
+   h+='<section class="cn-prov" data-prov="'+esc(pv)+'"><header class="cn-prov-h"><h2><a href="'+chinaLink('map',pv,'')+'">'+esc(pv)+'</a></h2><p>'+cities.length+' 座城 · '+nph+' 张照片</p></header>';
+   cities.forEach(function(s){
+    var ps=t.photos.filter(function(p){return p.place===s.city});
+    h+='<div class="tp-g cn-city" data-place="'+esc(s.city)+'" data-prov="'+esc(pv)+'"><h3 data-place="'+esc(s.city)+'">'+esc(s.city)+'</h3><div class="cn-city-links"><a href="'+chinaLink('map',pv,s.city)+'">在足迹地图上'+ARROW+'</a></div>'+pgHTML(ps,ctx)+'</div>';
+   });
+   h+='</section>';
+  });
+  h+='</section>';
+ }else{
+ var groups=[],gi={};
  rest.forEach(function(p){var nm=p.place||'';var cn=!nm&&p.country?p.country:'';if(gi[nm+'|'+cn]==null){gi[nm+'|'+cn]=groups.length;groups.push({nm:nm,cn:cn,ps:[]})}groups[gi[nm+'|'+cn]].ps.push(p)});
  if(rest.length){h+='<section class="tp-ph" id="trip-photos"><div class="sec-k">照片 · '+rest.length+'</div>'+groups.map(function(g){var head=groups.length>1&&g.nm?'<h3 data-place="'+esc(g.nm)+'">'+esc(g.nm)+'</h3>':(groups.length>1&&g.cn?'<h3 data-country="'+esc(g.cn)+'">'+esc(g.cn)+'</h3>':'');return '<div class="tp-g">'+head+pgHTML(g.ps,ctx)+'</div>'}).join('')+'</section>'}
  else if(days.length)h=h.replace('<section class="itin" id="trip-days">','<section class="itin" id="trip-days"><span id="trip-photos" class="trip-anchor"></span>');
- else h+='<span id="trip-photos" class="trip-anchor"></span>';
+ else if(!isC) h+='<span id="trip-photos" class="trip-anchor"></span>';
+ }
  h+='<section class="dfoot"><div class="k">继续看</div><div class="nx">'+nxHTML(prev,'上一站',false)+nxHTML(next,'下一站',true)+'</div><button class="shbtn" type="button" data-share="'+esc(title)+'">'+icon('link')+'分享这趟旅行</button><div class="keys">键盘 <kbd>←</kbd><kbd>→</kbd> 切换旅行，<kbd>Esc</kbd> 回到全部</div>'+
   '<div style="text-align:center"><button class="rand" data-rand>'+icon('shuffle')+'随便翻一段旅行</button></div>'+footHTML()+'</section>';
  view.innerHTML=h;markLoaded(view);
@@ -2394,6 +2466,7 @@ function renderDetail(view,id){
  setupDetailMap(t,view);
  var wantPlace='';try{wantPlace=sessionStorage.getItem('fp-place')||'';sessionStorage.removeItem('fp-place')}catch(e){}
  if(wantPlace){var hd=$$('.tp-g h3[data-place]',view).filter(function(el){return el.getAttribute('data-place')===wantPlace})[0];if(hd)setTimeout(function(){if(hd.isConnected)hd.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})},360)}
+ if(t.id==='china-diary'){var cq=chinaNorm(fpRead()),cel=null;if(cq.city){$$('[data-place]',view).forEach(function(el){if(!cel&&el.getAttribute('data-place')===cq.city)cel=el})}else if(cq.p){$$('[data-prov]',view).forEach(function(el){if(!cel&&el.getAttribute('data-prov')===cq.p&&el.classList.contains('cn-prov'))cel=el})}if(cel){cel.classList.add('on');setTimeout(function(){if(cel.isConnected)cel.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})},80)}}
 }
 function stopRange(t,s){
  var ds=(s.days||[]).filter(function(x){return x>0});if(!ds.length||!t.start||!t.start.length||t.start.length<8)return '';
@@ -2498,12 +2571,14 @@ function setupDetailMap(t,view){
 
 /* ---------- footprint: China provinces lit from places already on the diary ---------- */
 function fpRead(){var h=location.hash||'',i=h.indexOf('?'),o={p:'',city:''};if(i<0)return o;var q=new URLSearchParams(h.slice(i+1));o.p=q.get('p')||'';o.city=q.get('city')||'';return o}
-function fpWrite(prov,city){var bits=[];if(prov)bits.push('p='+encodeURIComponent(prov));if(city)bits.push('city='+encodeURIComponent(city));var next='#/map'+(bits.length?'?'+bits.join('&'):'');try{if(location.hash!==next)history.replaceState(null,'',location.pathname+location.search+next)}catch(e){}}
+function paintChinaShots(view,prov,city){var box=$('#fpshots',view);if(!box)return;var norm=chinaNorm({p:prov,city:city});prov=norm.p;city=norm.city;if(!prov&&!city){box.hidden=true;box.innerHTML='';return}box.hidden=false;
+ if(city){var shots=chinaShots(prov,city);box.innerHTML='<div class="fp-shot-h"><div><h2>'+esc(city)+'</h2><p>'+esc(prov)+'</p></div><a href="'+chinaLink('diary',prov,city)+'">国内日记'+ARROW+'</a></div><div class="fp-shotgrid">'+shots.map(function(p,i){return img(p,{lift:true,edge:480,attrs:' data-lbi="'+i+'"',alt:city,sizes:'(max-width:860px) 50vw, 18vw'})}).join('')+'</div>';$$('[data-lbi]',box).forEach(function(el){el.setAttribute('tabindex','0');el.setAttribute('role','button');el.addEventListener('click',function(){openLB(shots.map(function(p){return {p:p,a:city,b:''}}),+el.getAttribute('data-lbi'))});el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}})});return}
+ var cities=chinaPlaces().filter(function(s){return s.province===prov});
+ box.innerHTML='<div class="fp-shot-h"><div><h2>'+esc(prov)+'</h2><p>'+esc(cities.map(function(s){return s.city}).join('、'))+'</p></div><a href="'+chinaLink('diary',prov,'')+'">国内日记'+ARROW+'</a></div><div class="fp-citycards">'+cities.map(function(s){var cover=chinaShots(prov,s.city)[0];return '<a class="fp-citycard" href="'+chinaLink('map',prov,s.pid)+'">'+(cover?img(cover,{alt:s.city,sizes:'(max-width:860px) 50vw, 22vw',edge:480}):'<div class="ph"></div>')+'<b>'+esc(s.city)+'</b><small>'+chinaPhotoN(s.city)+' 张</small></a>'}).join('')+'</div>';
+}
+function fpWrite(prov,city){var s=chinaByKey(city),p=s?s.province:(prov||''),id=s&&s.pid?s.pid:(city||''),bits=[];if(p)bits.push('p='+encodeURIComponent(p));if(id)bits.push('city='+encodeURIComponent(id));var next='#/map'+(bits.length?'?'+bits.join('&'):'');try{if(location.hash!==next)history.replaceState(null,'',location.pathname+location.search+next)}catch(e){}}
 function renderFootprint(view){
- var t=BYID['china-diary'],prov=chinaProvinces(),places=chinaPlaces(),sel=fpRead();
- if(sel.p&&prov.indexOf(sel.p)<0)sel.p='';
- if(sel.city&&!places.some(function(s){return s.city===sel.city}))sel.city='';
- if(sel.city&&!sel.p){var hit=places.filter(function(s){return s.city===sel.city})[0];if(hit)sel.p=hit.province}
+ var t=BYID['china-diary'],prov=chinaProvinces(),places=chinaPlaces(),sel=chinaNorm(fpRead());
  var groups=[];var gby={};
  places.forEach(function(s){if(!gby[s.province]){gby[s.province]={province:s.province,cities:[]};groups.push(gby[s.province])}gby[s.province].cities.push(s)});
  var countries=countryIndex();
@@ -2516,11 +2591,13 @@ function renderFootprint(view){
  h+='<div class="fp-cap"><span id="fpcap">国内</span><b id="fpsub"></b></div>';
  h+='<a class="fp-lic" href="https://github.com/apache/echarts/blob/4.9.0/LICENSE" target="_blank" rel="noopener">ECharts 4.9.0 · Apache-2.0</a></div>';
  h+='<aside class="fp-side"><div class="fp-k">国内去过的地方</div><div class="fp-list" id="fplist" role="list">';
- h+=groups.map(function(g){return '<section class="fp-prov" data-p="'+esc(g.province)+'"><button type="button" class="fp-pb" data-p="'+esc(g.province)+'" aria-pressed="false"><b>'+esc(g.province)+'</b><small>'+g.cities.length+' 座城</small></button><div class="fp-cities">'+g.cities.map(function(c){var n=chinaPhotoN(c.city);return '<button type="button" class="fp-cb" data-p="'+esc(c.province)+'" data-city="'+esc(c.city)+'">'+esc(c.city)+(n?'<em>'+n+' 张</em>':'')+'</button><a class="fp-ph" data-fp-place="'+esc(c.city)+'" href="#/trip/china-diary">看照片'+ARROW+'</a>'}).join('')+'</div></section>'}).join('');
+ h+=groups.map(function(g){return '<section class="fp-prov" data-p="'+esc(g.province)+'"><button type="button" class="fp-pb" data-p="'+esc(g.province)+'" aria-pressed="false"><b>'+esc(g.province)+'</b><small>'+g.cities.length+' 座城</small></button><div class="fp-cities">'+g.cities.map(function(c){var n=chinaPhotoN(c.city);return '<button type="button" class="fp-cb" data-p="'+esc(c.province)+'" data-city="'+esc(c.city)+'">'+esc(c.city)+(n?'<em>'+n+' 张</em>':'')+'</button><a class="fp-ph" href="'+chinaLink('diary',c.province,c.city)+'">日记'+ARROW+'</a>'}).join('')+'</div></section>'}).join('');
  h+='</div><button type="button" class="shbtn" data-share="足迹">'+icon('link')+'分享这张地图</button>';
- h+='<div class="fp-k">到过的国家</div><div class="fp-countries">'+countries.order.map(function(c){return '<a href="'+(c==='中国'?'#/trip/china-diary':'#/country/'+encodeURIComponent(c))+'">'+esc(c)+'</a>'}).join('')+'</div></aside></div></div></section>';
+ h+='<div class="fp-k">到过的国家</div><div class="fp-countries">'+countries.order.map(function(c){return '<a href="'+(c==='中国'?'#/trip/china-diary':'#/country/'+encodeURIComponent(c))+'">'+esc(c)+'</a>'}).join('')+'</div></aside></div>';
+ h+='<div class="fp-shots" id="fpshots" hidden></div></div></section>';
  view.innerHTML=h;markLoaded(view);reveal(view);
  wireFootprint(view,sel);
+ paintChinaShots(view,sel.p,sel.city);
 }
 function wireFootprint(view,sel){
  var stage=$('#fpmap',view),wait=$('#fpwait',view),cap=$('#fpcap',view),sub=$('#fpsub',view),list=$('#fplist',view);
@@ -2538,7 +2615,7 @@ function wireFootprint(view,sel){
   if(row&&row.scrollIntoView){var r=row.getBoundingClientRect(),box=list.getBoundingClientRect();if(r.top<box.top||r.bottom>box.bottom)row.scrollIntoView({block:'nearest'})}
  }
  function paint(p){if(!dMap||dMap.dead)return;dMap.opt.labelAllow=chinaLabelAllow(p&&chinaProvinces().indexOf(p)<0?p:'');dMap.highlight(p?[p]:[]);var idx=-1;(dMap.opt.stops||[]).forEach(function(s,i){if(pinned.city&&s.city===pinned.city)idx=i});dMap.setActive(idx);dMap.renderOver()}
- function pin(p,city,write){pinned={p:p||'',city:city||''};if(pinned.city&&!pinned.p){var s=chinaPlaces().filter(function(x){return x.city===pinned.city})[0];if(s)pinned.p=s.province}hoverP='';show(pinned.p,pinned.city);paint(pinned.p);if(write!==false)fpWrite(pinned.p,pinned.city)}
+ function pin(p,city,write){pinned={p:p||'',city:city||''};if(pinned.city&&!pinned.p){var s=chinaPlaces().filter(function(x){return x.city===pinned.city})[0];if(s)pinned.p=s.province}hoverP='';show(pinned.p,pinned.city);paint(pinned.p);paintChinaShots(view,pinned.p,pinned.city);document.title=(pinned.city||pinned.p||'足迹')+' · 旅行日志';if(write!==false)fpWrite(pinned.p,pinned.city)}
  loadChina().then(function(){
   if(gen!==detailMapGen||!stage.isConnected)return;
   if(dMap){try{dMap.destroy()}catch(e){}dMap=null}
@@ -2551,7 +2628,7 @@ function wireFootprint(view,sel){
   dMap.fitChina=fit;dMap.cnFrame=frame;
   if(wait)wait.hidden=true;
   var zoom=$('.zoom',stage);if(zoom)zoom.hidden=false;
-  pin(pinned.p,pinned.city,false);
+  pin(pinned.p,pinned.city,true);
   $$('.zoom button',stage).forEach(function(b){b.addEventListener('click',function(){var z=b.getAttribute('data-z');if(!dMap)return;if(z==='in')dMap.zoomBy(1.6);else if(z==='out')dMap.zoomBy(1/1.6);else{pin('','');dMap.view(dMap.cnFrame,{pad:dMap.fitChina.pad,minSpan:0,dur:RM?0:800})}})});
   var moveRaf=0,moveEv=null;
   stage.addEventListener('pointermove',function(e){if(e.pointerType&&e.pointerType!=='mouse')return;moveEv=e;if(moveRaf)return;moveRaf=requestAnimationFrame(function(){moveRaf=0;if(!dMap||dMap.dead||!moveEv)return;var rc=stage.getBoundingClientRect(),name=dMap.hitProvince(moveEv.clientX-rc.left,moveEv.clientY-rc.top);if(name===hoverP)return;hoverP=name||'';if(hoverP){show(hoverP,pinned.city&&pinned.p===hoverP?pinned.city:'');paint(hoverP)}else{show(pinned.p,pinned.city);paint(pinned.p)}})});
@@ -2568,9 +2645,9 @@ function renderCountry(view,name){
  var X=countryIndex(),g=X.by[name];if(!g){view.innerHTML=missHTML();return}
  var i=X.order.indexOf(name),prev=X.order[(i-1+X.order.length)%X.order.length],next=X.order[(i+1)%X.order.length];
  var h='<section class="cpage"><div class="wrap"><div class="c-layout"><div class="c-head"><div class="k latin">'+esc(COUNTRY_EN[name]||'')+'</div><h1>'+esc(name)+'</h1>'+
-  '<div class="c-meta">'+[g.trips.length+' 段旅行',yearsTxt(g),g.cities.length?g.cities.length+' 座城市':'',g.ph.length?g.ph.length+' 张照片':''].filter(Boolean).map(esc).join(' · ')+'</div></div>'+
+  '<div class="c-meta">'+((name==='中国')?[chinaProvinces().length+' 个地方',chinaPlaces().length+' 座城',(BYID['china-diary']?BYID['china-diary'].photos.length:0)+' 张照片']: [g.trips.length+' 段旅行',yearsTxt(g),g.cities.length?g.cities.length+' 座城市':'',g.ph.length?g.ph.length+' 张照片':'']).filter(Boolean).map(esc).join(' · ')+'</div></div>'+
   '<div class="c-side">'+
-  (g.cities.length?'<div class="c-k">去过的城市</div><div class="c-cities">'+g.cities.map(function(c){return '<span>'+esc(c)+'</span>'}).join('')+'</div>':'')+
+  (name==='中国'?('<div class="c-k">按地方</div>'+chinaProvinces().map(function(pv){var cs=chinaPlaces().filter(function(s){return s.province===pv});return '<div class="cn-side-p"><a class="cn-side-prov" href="'+chinaLink('map',pv,'')+'">'+esc(pv)+'</a><div class="c-cities">'+cs.map(function(s){return '<a href="'+chinaLink('map',pv,s.city)+'">'+esc(s.city)+'</a>'}).join('')+'</div></div>'}).join('')):(g.cities.length?'<div class="c-k">去过的城市</div><div class="c-cities">'+g.cities.map(function(c){return '<span>'+esc(c)+'</span>'}).join('')+'</div>':''))+
   '<div class="c-k">这些旅行</div><div class="c-trips">'+g.trips.map(function(t){var cm=companion(t);return '<a href="#/trip/'+t.id+'"><b>'+esc(t.title)+'</b><small>'+esc(t.start&&t.start.length>8?fmtRange(t.start,t.end):(t.visits?t.visits.length+' 次':''))+(cm?' · '+esc(cm.txt):'')+'</small>'+ARROW+'</a>'}).join('')+'</div></div>'+
   '<div class="c-map'+(name==='中国'?' cn':'')+'" id="cmap"></div></div>'+
   (g.ph.length?'<div class="c-k" style="margin-top:64px">照片</div><div class="c-photos">'+g.ph.map(function(p,j){return img(p,{lift:true,attrs:' data-lbi="'+j+'"',alt:p.place,sizes:'(max-width:860px) 50vw, 25vw'})}).join('')+'</div>':'')+
@@ -2897,8 +2974,8 @@ function refreshResume(){var b=$('#resumeJourney');if(!b)return;var off=false;tr
 function placeResume(){var b=$('#resumeJourney');if(!b||b.hidden)return;var hero=document.querySelector('.hero'),foot=document.querySelector('.foot'),onHero=hero&&hero.getBoundingClientRect().bottom>72,onFoot=foot&&foot.getBoundingClientRect().top<innerHeight-8;b.classList.toggle('park',!!(onHero||onFoot));if(onHero||onFoot){b.style.bottom='';return}var lift=16;var br=b.getBoundingClientRect();$$('.rthumb,.ctile .ci,.ag h4').forEach(function(el){var r=el.getBoundingClientRect();if(br.right<r.left||br.left>r.right||br.bottom<r.top||br.top>r.bottom)return;var need=Math.round(innerHeight-r.top+10);if(need>lift&&need<innerHeight*.55)lift=need});b.style.bottom='calc('+lift+'px + env(safe-area-inset-bottom))'}
 function placeQuicknav(){var nav=document.querySelector('.trip-quicknav'),foot=document.querySelector('.dfoot');if(!nav)return;if(!foot){nav.classList.remove('away');return}nav.classList.toggle('away',foot.getBoundingClientRect().top<72)}
 var ALIAS={again:'again',places:'again',archive:'archive',countries:'archive',globe:'globe',earth:'globe',intro:'globe'};
-function parse(){var h=location.hash.replace(/^#\/?/,'');if(/^trips(\?|$)/.test(h))return {v:'trips'};if(/^map(\?|$)/.test(h))return {v:'map'};var m=h.match(/^trip\/([^\/]+)(?:\/(\d+))?/);if(m){var tid=decodeURIComponent(m[1]);if(tid==='china')tid='china-diary';return {v:'trip',id:tid,day:m[2]?+m[2]:0}}
- var c=h.match(/^country\/(.+)$/);if(c){var nm;try{nm=decodeURIComponent(c[1])}catch(e){nm=c[1]}return {v:'country',id:nm}}
+function parse(){var h=location.hash.replace(/^#\/?/,'');if(/^trips(\?|$)/.test(h))return {v:'trips'};if(/^map(\?|$)/.test(h))return {v:'map'};var m=h.match(/^trip\/([^\/?]+)(?:\/(\d+))?/);if(m){var tid=decodeURIComponent(m[1]);if(tid==='china')tid='china-diary';return {v:'trip',id:tid,day:m[2]?+m[2]:0}}
+ var c=h.match(/^country\/([^?]+)/);if(c){var nm;try{nm=decodeURIComponent(c[1])}catch(e){nm=c[1]}return {v:'country',id:nm}}
  if(/^china/.test(h)||/^trip\/china(\/|$)/.test(h))return {v:'trip',id:'china-diary'};var an=h&&!/^trip\//.test(h)?h:'';if(an&&ALIAS[an])an=ALIAS[an];return {v:'home',anchor:an}}
 function cleanup(){routeGen++;if($('#lb').classList.contains('open'))closeLB();homeIO.forEach(function(o){o.disconnect()});homeIO=[];dIO.forEach(function(o){o.disconnect()});dIO=[];
  [ovMap,dMap].concat(homeMaps).forEach(function(m){if(m&&m.destroy)try{m.destroy()}catch(e){}});
@@ -2924,7 +3001,7 @@ function route(first){
   document.body.classList.toggle('is-index',r.v==='trips');
   document.body.classList.toggle('is-map',r.v==='map');
   try{
-   if(r.v==='trip'){renderDetail(view,r.id);window.scrollTo(0,0);document.title=(BYID[r.id]?BYID[r.id].title+' · ':'')+'旅行日志'}
+   if(r.v==='trip'){renderDetail(view,r.id);window.scrollTo(0,0);document.title=(BYID[r.id]?BYID[r.id].title+' · ':'')+'旅行日志';if(r.id==='china-diary'){var cq=chinaNorm(fpRead());if(cq.city||cq.p)document.title=(cq.city||cq.p)+' · '+document.title}}
    else if(r.v==='country'){renderCountry(view,r.id);window.scrollTo(0,0);document.title=r.id+' · 旅行日志'}
    else if(r.v==='map'){renderFootprint(view);document.title='足迹 · 旅行日志';window.scrollTo(0,0)}
    else if(r.v==='trips'){renderIndex(view);document.title='全部旅行 · 旅行日志';window.scrollTo(0,curRoute&&(curRoute.v==='trip'||curRoute.v==='country')?idxY:0)}
