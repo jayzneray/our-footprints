@@ -2,21 +2,21 @@
 <div class="progress" id="progress"></div>
 <header class="top" id="top">
   <a class="mark" href="#/">旅行日志<i>Travel Journal</i></a>
-  <a class="back" href="#/">←&nbsp; 全部旅行</a>
+  <a class="back" href="#/trips">←&nbsp; 全部旅行</a>
   <div class="d-title" id="dtitle"></div>
   <div style="display:flex;align-items:center;gap:22px">
-    <nav class="nav" aria-label="目录"><a href="#/map" data-sec="map">足迹</a><a href="#/globe" data-sec="globe">地球</a><a href="#/trips" data-sec="trips">旅行</a><a href="#/again" data-sec="again">常去</a><a href="#/archive" data-sec="archive">国家</a></nav>
+    <nav class="nav" aria-label="目录"><a href="#/map" data-sec="map">足迹</a><a href="#/globe" data-sec="globe">地球</a><a href="#/trips">旅行</a><a href="#/again" data-sec="again">常去</a><a href="#/archive" data-sec="archive">国家</a></nav>
     <button class="search-toggle" id="searchToggle" aria-label="搜索旅行" aria-expanded="false" aria-controls="tripSearchPanel">⌕</button>
     <button class="menub" id="menub" aria-label="目录" aria-expanded="false" aria-controls="sheet"><span></span><span></span></button>
     <div class="d-nav"><a id="dprev" href="#/">‹&nbsp; <span class="lbl">上一站</span></a><a id="dnext" href="#/"><span class="lbl">下一站</span> &nbsp;›</a></div>
     <button class="music" id="music" aria-label="背景音乐" aria-pressed="false"><span class="tip">音乐</span><svg class="snd" viewBox="0 0 16 16" aria-hidden="true"><path class="spk" d="M2.5 6.2h2.6L8.6 3.4v9.2L5.1 9.8H2.5z"/><path class="w1" d="M10.8 6a2.8 2.8 0 0 1 0 4"/><path class="w2" d="M12.6 4.2a5.4 5.4 0 0 1 0 7.6"/><path class="x" d="M11 6.2l3.6 3.6M14.6 6.2L11 9.8"/></svg></button>
   </div>
 </header>
-<section class="search-panel" id="tripSearchPanel" aria-label="搜索旅行" aria-hidden="true"><div class="finder-controls"><label class="finder-search"><span class="sr-only">搜索旅行、城市或关键词</span><input id="tripSearch" type="search" placeholder="搜旅行名、城市、年份…" autocomplete="off"><span aria-hidden="true">⌕</span></label><label><span class="sr-only">按年份筛选</span><select id="tripYear"><option value="">所有年份</option></select></label><label><span class="sr-only">按同行筛选</span><select id="tripWho"><option value="">所有同行方式</option><option value="tg">兴兴嘉怡一起</option><option value="jy">嘉怡一个人</option><option value="zx">兴兴一个人</option></select></label><button type="button" id="tripClear">清除</button></div><p class="finder-count" id="finderCount" aria-live="polite"></p></section>
+<section class="search-panel" id="tripSearchPanel" aria-label="搜索旅行" aria-hidden="true"><div class="finder-controls"><label class="finder-search"><span class="sr-only">搜索旅行、城市或关键词</span><input id="tripSearch" type="search" placeholder="搜旅行名、城市、年份…" autocomplete="off"><span aria-hidden="true">⌕</span></label><label><span class="sr-only">按年份筛选</span><select id="tripYear"><option value="">所有年份</option></select></label><label><span class="sr-only">按同行筛选</span><select id="tripWho"><option value="">所有同行方式</option><option value="tg">兴兴嘉怡一起</option><option value="jy">嘉怡一个人</option><option value="zx">兴兴一个人</option></select></label><button type="button" id="tripClear">清除</button></div><p class="finder-count" id="finderCount" aria-live="polite"></p><a class="finder-all" href="#/trips">打开完整索引<svg viewBox="0 0 18 8" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><path d="M1 4h16M13.5 .8 17 4l-3.5 3.2"/></svg></a></section>
 <nav class="sheet" id="sheet" aria-label="目录">
   <a href="#/map" data-sec="map"><b>足迹</b><small class="latin">Atlas</small></a>
   <a href="#/globe" data-sec="globe"><b>地球</b><small class="latin">Globe</small></a>
-  <a href="#/trips" data-sec="trips"><b>旅行</b><small class="latin">Trips</small></a>
+  <a href="#/trips"><b>旅行</b><small class="latin">Trips</small></a>
   <a href="#/again" data-sec="again"><b>常去的地方</b><small class="latin">Again</small></a>
   <a href="#/archive" data-sec="archive"><b>国家</b><small class="latin">Countries</small></a>
 </nav>

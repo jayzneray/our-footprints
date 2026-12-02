@@ -3,23 +3,25 @@
 本文件说明如何在本仓库里直接修改旅行日志，而不必手改生成后的 `index.html`，也不依赖某台机器上的绝对路径。
 
 - 仓库：https://github.com/jayzneray/our-footprints
-- 正式站：https://jayzneray.github.io/our-footprints/
-- 当前正式首页提交：`3063b8a315ac4ccfe09b3402a8b9f2e48c774d23`（2026-11-24 约 11:25 Asia/Shanghai 上线）
-- 正式 `index.html` sha256：`259e127bc1bfa6103d2d3923b0df4c615a73b9b1d6ac098c245007162d72ec77`（221593 字节）
+- 正式站（GitHub Pages）：https://jayzneray.github.io/our-footprints/
+- 正式首页 = 仓库根 `index.html`（生成物）。当前版本：260487 字节，sha256 `0a21dcf5b28d625a406dfe3542bb345e52dbc2ac3f94c06a9fe313478b11a2c6`（2026-12-02 更新）。
+- 不写死 commit hash：提交本身会让 hash 变化，写死必然过时。用 `git log -1` 查当前 HEAD。另有 WorkBuddy 分享链接渠道，见第 9 节。
 
-规则摘要见 [AGENTS.md](AGENTS.md)。
+规则摘要见 [AGENTS.md](AGENTS.md)。**接手前先读第 9 节「接手状态快照」。**
 
 ## 1. 已测与未测
 
 已测：
 
 - 桌面键盘：进入首页首卡 → 返回 → 再进入；灯箱开关与左右键。
-- 桌面视觉复验（即正式 259e127）：「去见她之前」地图在 1320×743 已画出国家轮廓、格拉斯哥—爱丁堡路线和地名；双列大照片；高地行程 7 段路线正常。
+- 桌面视觉复验：「去见她之前」地图在 1320×743 已画出国家轮廓、格拉斯哥—爱丁堡路线和地名；双列大照片；高地行程 7 段路线正常。
 - 正式 Pages 已 success；2026-11-24 11:28（Asia/Shanghai）线上浏览器抽检通过，26 张主图 HTTP 200。
+- **2026-11-24 / 12-02 补测**：390 宽手机视口已验——首尔城市图点/标签可读、OSM 署名完整换行（旧版被裁成 `contribut`）、索引筛选条不吸顶遮挡；桌面索引页、详情页、地图联动、缩放/复位/重播均通过，控制台 0 报错。逐页清单见第 9 节。
 
 未测：
 
-- **390 宽手机视口因当时工具限制未验**，不能标通过。此前有过「手机上首尔预览图 OSM 署名疑似贴边」的怀疑，同样未确认。
+- 早期记录的两项（390 宽手机视口、OSM 署名贴边）已在上面补测并确认修复，不再是未测项。
+- 仍未做：真机验证（iOS Safari / Android Chrome）。自动化只覆盖 Chrome headless 的 1440px 与 390px 视口。
 
 ## 2. 仓库里什么是源码、什么是生成物
 
@@ -32,7 +34,7 @@ our-footprints/                 ← 仓库根 = 站点根（GitHub Pages）
   build.py                      ← 相对路径构建，不依赖本机绝对路径
   src/
     app1.js  app2.js  app3.js  app4.js  app5.js
-    style.css  body.html        ← 与正式 index 259e127 对应的可编辑源码
+    style.css  body.html        ← 对应根目录 index.html 的可编辑源码
   index.html                    ← 生成物（正式首页）。改 src 后再 build，不要手改
   data/
     trips-brief.kimi.json       ← 已批准首页短句，build 时写入 BRIEF
@@ -77,7 +79,7 @@ OUT=/tmp/our-footprints-rebuild-index.html python3 build.py
 sha256sum /tmp/our-footprints-rebuild-index.html index.html
 # OUT 必须写在命令前面（环境变量）。写在 python3 后面会被当成参数并忽略，还会覆盖根目录 index.html。
 # 源码与 brief 未改时，两者都应是
-# 259e127bc1bfa6103d2d3923b0df4c615a73b9b1d6ac098c245007162d72ec77
+# 0a21dcf5b28d625a406dfe3542bb345e52dbc2ac3f94c06a9fe313478b11a2c6
 ```
 
 可选环境变量：
@@ -155,3 +157,96 @@ node tools/serve.js
 高地卡是 `l-d`，本来就赢了，不必把那组选择器“合并简化”掉。以后加行程专属排版，先对比 `.trip.pt.l-a` / `.trip.pt.l-b` 的特异性。
 
 竖图封面用 `trip.pt` 和详情 `.cover.split`：桌面左右分栏，不要把竖图裁成横幅。
+
+## 7. 2026-11-24 索引页与详情工具化（已构建，2026-12-02 已提交）
+
+这次把"只能从头滚到尾"改成了可检索的索引，并给每段行程补了可核查的结构信息。
+
+- **新路由 `#/trips`**：独立索引页（`renderIndex` 在 `src/app3.js`）。统计条（段数/国家/城市/照片/公里）、搜索、年份/同行/国家筛选、按时间或天数排序；筛选状态写进 hash（如 `#/trips?y=2025&who=tg&c=英国`），可直接分享。顶栏"旅行"、首页 hero 的"26 段旅行 · 打开索引"、搜索面板的"打开完整索引"都指向这里。快捷键 `/` 从任意非详情页跳到索引并聚焦搜索。
+- **筛选与滚动会被记住**：`sessionStorage['fp-index']` 存当前筛选 hash，详情页左上"← 全部旅行"回到同一筛选；从详情返回索引时恢复上次滚动位置（`idxY`）。
+- **详情页新增两块，全部由现有数据推导，不新增文案**：
+  - `.facts` 概览条：天数 / 晚数 / 城市数 / 照片数 / 公里（公里仅桌面显示）。
+  - `.tl-wrap` 行程骨架：按 `stops[].days` + `t.start` 算每站的日期区间与停留天数；`transport` 渲染成交通图标行。城市没有 days 时不显示日期，不做猜测。
+- **分享**：详情页"分享这趟旅行"，移动端走 `navigator.share`，桌面复制链接并 toast 提示（`data-share`、`shareTrip`、`toast`）。
+- **灯箱**：加拍摄行程的日期区间；地点与标题重复时不再重复显示。
+- **手机端**：索引行重排（标题左、缩略图右）；OSM 署名允许换行、不再被裁成 "contribut"；筛选条在手机上不吸顶；详情地图在小屏关闭国家名标签，减少标签堆叠。
+
+改这里时注意：`#/trips` 不再是 `y2026` 的别名（`ALIAS` 里已移除），`parse()` 里先判 `trips` 再判 `trip/`。索引页的 CSS 全部集中在 `src/style.css` 末尾的 `Index view` 段，未改动原有卡片规则。
+
+## 8. 2026-11-24 地图修复：标签、取景与韩国城市图
+
+这一轮只动地图，不改内容与信息架构。用户反馈：韩国地图标签糊成一团、巴黎/冰岛地图是一整片色块、韩国详情页只有半岛轮廓。
+
+根因有三层，按严重程度：
+
+1. **`setRoutes` 抛异常，所有详情地图其实都没跑完。** `d3-lite.min.js` 是精简构建，没有 selection 的 `.on()`；`setRoutes` 里给城市点绑事件时抛错，后面的 `view()`（取景）、路线、标签全部没执行，只剩构造函数里一次默认绘制。所以巴黎/冰岛/威尔士的"整片棕色"不是配色问题，是镜头从没设过。现改为原生 `addEventListener`（`src/app2.js`）。
+2. **`kmin=0.6` 把"拉远"指令夹回去。** `camT` 里 `k` 被 `Math.max(0.6, …)` 限制，而 `base` 又按路线 bbox 建立；单城市行程 bbox 只有一个点，基准只有 1° 左右，想显示 11° 时被夹到 0.6，等于放大 3 倍，画面自然全是一国色块。现在 `base` 直接按目标视野建立（`grow(bbox, 1.15, frameMinSpan(t))`），`k` 落在 0.7 左右，不再触发夹取。
+3. **首尔走 `koreaOutlineMap`，只画国家轮廓、没有城市。** 该分支已整体删除（`src/app4.js`），改用引擎里本来就有的 `cityDiagram`（`paintCityDiagram` / `renderCityDiagram`）：海岸线 + 汉江 + 街道网 + 金色地点点 + 标签引线。
+
+具体改动：
+
+- **`frameMinSpan(t)`**（`src/app4.js`）：单城市 11°（巴黎能看到法国与邻国）、area 行程（冰岛）13°、多城市 `max(2.4, span*1.25)`。`tripMinSpan` 同步。
+- **城市图对比度**：`paintCityDiagram` 重写，依次绘制水面、街道网（主干道略亮）、河流、海岸线；读起来像城市地图而不是黑板。原来只画水面和海岸，路网完全没画。
+- **城市标签**：`cityLabelLayout` 重写为 16 方向 × 5 距离的贪心布局，标签不再压住自己的点（自身点碰撞 +40 罚分），放不下就跳过而不是叠印；`renderCityDiagram` 只在引线超过 13px 时画线。
+- **城市点**：改为金色实心 + 深色描边，半径 4–5.4（原来只有 1.2px 描边，几乎看不见）。
+- **首尔取景**：`cityMinSpan` 改为随地点分布自适应 `max(0.08, span*1.2)`，5 个地点不再过空、10 个地点不挤。
+- **地点列表与地图联动**：列表索引与地图点索引现在一致（两处都过滤掉仁川机场），悬停/点击会高亮对应点与标签，`#dmapcap` 同步显示地点名；"重播地图镜头"会从更大范围推进到城市。
+- **国家页**：`CountryOutline` 给城市点加了名字（宽度 ≥420 才画，避免档案小图拥挤）。
+- **首页卡片**：韩国卡片左上角标签从"路线"改为"城市"；卡片取景同步用新规则。
+- 清理：删掉 `koreaOutlineMap` 与 `.korea-outline*` 样式；未使用的 `window.__dm` 调试钩子没有保留。
+
+改这里时注意：`FlatMap` 的 `base` 决定"k=1 时看到多大范围"，不要再按路线 bbox 建基准，否则 kmin 会再次把镜头夹回去。`cityDiagram` 只对首尔有效（`public/v9/seoul-osm.geo.json`），其他城市没有 OSM 数据时仍走国家/区域地图。
+
+## 9. 2026-12-02 接手状态快照（下一个 AI 先读这节）
+
+### 当前版本
+
+- 根目录 `index.html`：260487 字节，sha256 `0a21dcf5b28d625a406dfe3542bb345e52dbc2ac3f94c06a9fe313478b11a2c6`，由 `python3 build.py` 从 `src/` 生成。改 `src/` 后必须重建再提交，**不要手改 `index.html`**。
+- 本文与 AGENTS.md 不写死 commit hash：提交本身会让 hash 变化，写死必然过时。用 `git log -1` 查当前 HEAD。
+- 本次提交含第 7、8 节全部改动、更新的说明书与生成物；正常情况下 `git status` 是干净的。改动集中在 `src/app1~5.js`、`src/body.html`、`src/style.css`、`AGENTS.md`、`HANDOFF.md`、`index.html`，**未改任何数据、照片、`public/` 资源**。
+
+### 两条发布渠道，互不自动同步
+
+| 渠道 | 地址 | 更新方式 |
+|---|---|---|
+| GitHub Pages（正式站） | `https://jayzneray.github.io/our-footprints/` | `git push` 到 `main` 后 Pages 自动重建 |
+| WorkBuddy 分享链接 | `https://our-footprints-48410.app.workbuddy.host/` + sharecode | 需单独调用发布工具重新部署；它从本地目录打包上传，**不走 git** |
+
+- 推 GitHub **不会**更新 WorkBuddy 链接；重新发布 WorkBuddy 链接也**不会**改 GitHub 仓库。改完要两边都看到新效果，就得各同步一次。
+- 2026-12-02 提交时两边都已是同一份 260487 字节版本。凭证性质的 sharecode 不写进公开仓库，完整链接看发布记录或应用面板。
+- 判断线上是不是最新版：比对首页字节数 / sha256，或搜 `frameMinSpan`（新版有）、`koreaOutlineMap`（旧版专有，新版已删）。
+
+### 快速上手
+
+1. `git clone https://github.com/jayzneray/our-footprints.git`，进仓库根。
+2. `python3 build.py` → 生成 `index.html`。
+3. `node tools/serve.js`（默认 `http://127.0.0.1:8809/`；端口被占用时用 `PORT=8811 ROOT="$PWD" node tools/serve.js`）。不要用 `file://`，页面要 fetch JSON；`serve.js` 是 Node 脚本，别用 python3 跑。
+4. 校验整包语法：**分片 `src/app*.js` 单独 `node --check` 会误报**（它们同属一个 IIFE，单独看括号不完整）。要从生成页校验：
+   ```bash
+   node -e "const s=require('fs').readFileSync('index.html','utf8');const m=s.match(/<script>([\s\S]*)<\/script>/);new Function(m[1]);console.log('bundle ok')"
+   ```
+5. 改完 `src/` → `python3 build.py` → 本地验证 → 提交 `src/` 与新的 `index.html`。
+
+### 本轮已验证的页面
+
+- `#/trips` 索引页：搜索、年份 / 同行 / 国家筛选、按时间或天数排序、hash 状态、返回时保持筛选与滚动位置。
+- `#/trip/2026-seoul-mom`（10 个地点）、`#/trip/2026-korea`（5 个地点）：城市图点与标签、地点列表悬停/点击联动、缩放 / 复位 / 重播，390px 手机宽可读。
+- `2024-paris-winter`、`2024-iceland`、`2025-wales`：国家轮廓 + 路线 + 城市标签，不再是整片色块。
+- 首页韩国卡片、韩国国家页、首页首屏无回归；桌面与 390px 手机端 OSM 署名完整显示。
+- 整包语法通过，关键页面控制台 0 报错。
+
+### 技术债与维护红线
+
+- **`public/lib/d3-lite.min.js` 没有 selection `.on()`**：所有 DOM 事件必须用原生 `addEventListener`。再写 `.on('click', …)` 会让 `setRoutes` 抛错，详情地图整体不渲染（第 8 节根因 1）。
+- **`FlatMap` 的 `base` 决定 k=1 时的视野范围**：不要按路线 bbox 重建基准，`camT` 的 `kmin=0.6` 会再次把拉远镜头夹回去，变成整片色块（第 8 节根因 2）。
+- **`cityDiagram` 目前只对首尔有效**（`public/v9/seoul-osm.geo.json`）；其他城市无 OSM 数据，仍走国家 / 区域图。别把它当通用城市图用。
+- `#/trips` 不是 `y2026` 别名；`parse()` 先判 `trips` 再判 `trip/`。索引页 CSS 集中在 `src/style.css` 末尾 `Index view` 段。
+- 入口遮罩 `#veil` + `.rv` 渐显会让 headless 截图全黑。自动化截图先注入 `#veil{display:none!important}.rv{opacity:1!important;transform:none!important}`。
+- 本机 git identity 可能未配置；提交时可用 `git -c user.name=... -c user.email=... commit`，沿用仓库历史作者 `jayzneray <renzx1@163.com>`。
+
+### 明确没做（别误以为已完成）
+
+- **云服务未启用**：只做过一次 inspect（应用 `wbapp_fAWhREdWMJ0w5Ib99PswVK`，`activated: false`），没有 activate、没有接 SDK、没有真实云验证。**不要假设已有登录 / 数据库 / 云存储**。
+- **内容层原样未动**：26 段行程里 25 段的按天日记仍是 `draft: true`（约 114 天），照片说明默认关闭。这是本人真实经历，需本人提供素材才能补；不要代写旅行经历、不要自动公开草稿。
+- `USE_CAPTIONS=1` 默认关闭，仓库里没有 `data/photo-captions.draft.json`。
+- 未重构站点、未改数据结构、未新增或删减行程。要继续做产品增强，优先级建议：先补 3–5 段重要行程的公开日记与照片说明，再考虑 OG 图、年份折叠、音乐默认关等。

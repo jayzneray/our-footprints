@@ -318,8 +318,6 @@ body.is-detail .top .mark{display:none}
 .itin{padding:70px 0 40px}
 .dmap{position:sticky;top:64px;height:calc(100vh - 64px);height:calc(100svh - 64px);padding:28px 0 28px}
 .dmap .box{position:relative;width:100%;height:100%;background:#0E0C0B;border:1px solid var(--line);overflow:hidden}
-.korea-outline{position:absolute;inset:0;display:block;width:100%;height:100%;background:#0E0C0B}
-.korea-outline-shape{fill:#5A4A38;stroke:rgba(237,230,218,.28);stroke-width:1;vector-effect:non-scaling-stroke}
 .dmap svg{display:block;width:100%;height:100%}
 .dmap .cap{position:absolute;left:18px;bottom:14px;right:18px;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.22em;color:var(--muted);pointer-events:none}
 .dmap .cap b{font-weight:400;font-family:var(--serif);font-size:14px;letter-spacing:.14em;color:var(--ink)}
@@ -875,8 +873,9 @@ body.is-detail .search-toggle{display:none}
 [data-cmap] svg{display:block;width:100%;height:100%;overflow:visible}
 .cmap-path{fill:rgba(210,180,140,.35);stroke:rgba(255,253,245,.8);stroke-width:1px;vector-effect:non-scaling-stroke}
 .cmap-dots circle{fill:#f5efe0;opacity:.9;stroke:none}
+.cmap-dots text{fill:rgba(237,230,218,.82);font-size:11px;letter-spacing:.08em;font-family:var(--serif);paint-order:stroke;stroke:rgba(18,16,14,.9);stroke-width:3px;stroke-linejoin:round}
 .mp-city-leader { stroke: rgba(237,230,218,0.5); stroke-width: 1; }
-.mp-city-label { fill: #ede6da; font-family: sans-serif; text-shadow: 0 0 2px #000, 0 0 2px #000, 0 0 2px #000; pointer-events: none; }
+.mp-city-label { fill: #ede6da; font-family: var(--serif); letter-spacing: .04em; text-shadow: 0 0 2px #000, 0 0 2px #000, 0 0 2px #000; pointer-events: none; }
 .mp-city-label.cur { fill: #fff; font-weight: bold; }
 
 .travel-direction{font-family:var(--serif);font-size:14px;letter-spacing:.08em;color:var(--ink2);margin:0 auto 28px;max-width:1160px;padding:0 24px;line-height:1.7}
@@ -995,6 +994,158 @@ body.is-detail .search-toggle{display:none}
 /* DeepSeek credit layout with legibility and old-position compatibility corrections. */
 .osm-credit{top:auto;left:auto;right:4px;bottom:3px;font:11px/1.2 sans-serif;color:rgba(237,230,218,.75);display:flex;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:calc(100% - 12px);z-index:5}.osm-credit a{color:inherit;text-decoration:none;pointer-events:auto;padding:1px 3px}
 
+/* ============================================================
+   Index view (#/trips) — the working surface of the journal
+   ============================================================ */
+.is-index .search-toggle{display:none}
+.idx{padding:64px 0 0;min-height:100vh}
+.idx .iw{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.idx-h{padding:clamp(38px,5vw,64px) 0 26px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px}
+.idx-h .k{font-size:11px;letter-spacing:.32em;color:var(--muted);margin-bottom:16px}
+.idx-h h1{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(38px,4.6vw,64px);line-height:1.05;letter-spacing:.08em;color:var(--ink)}
+.idx-h .lede{margin:14px 0 0;font-size:13px;letter-spacing:.14em;color:var(--muted);line-height:1.9}
+.idx-stats{display:flex;gap:clamp(20px,3.4vw,46px);flex-wrap:wrap}
+.idx-stat b{display:block;font-family:var(--latin);font-weight:300;font-size:clamp(26px,3vw,40px);line-height:1;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+.idx-stat span{display:block;margin-top:8px;font-size:11px;letter-spacing:.2em;color:var(--muted)}
+.idx-bar{position:sticky;top:64px;z-index:30;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 0;background:rgba(18,16,14,.94);border-top:1px solid var(--line);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.idx-search{display:flex;align-items:center;gap:10px;flex:1 1 240px;min-width:200px;border-bottom:1px solid var(--line2);padding:6px 2px;transition:border-color .3s}
+.idx-search:focus-within{border-bottom-color:var(--acc)}
+.idx-search svg{width:15px;height:15px;flex:0 0 auto;color:var(--muted)}
+.idx-search input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--ink);font:inherit;font-size:13px;letter-spacing:.08em}
+.idx-search input::placeholder{color:var(--muted)}
+.idx-chips{display:flex;flex-wrap:wrap;gap:6px}
+.idx-chip{border:1px solid var(--line2);border-radius:999px;padding:6px 12px;font-size:11px;letter-spacing:.1em;color:var(--ink2);transition:border-color .3s,color .3s,background .3s}
+.idx-chip:hover{color:var(--ink);border-color:var(--acc2)}
+.idx-chip[aria-pressed="true"]{color:#12100E;background:var(--acc);border-color:var(--acc)}
+.idx-sort{display:flex;gap:4px;align-items:center}
+.idx-sort .lbl{font-size:10px;letter-spacing:.2em;color:var(--muted);margin-right:4px}
+.idx-sort button{font-size:11px;letter-spacing:.1em;color:var(--muted);padding:6px 8px;border-bottom:1px solid transparent}
+.idx-sort button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--acc)}
+.idx-clear{font-size:11px;letter-spacing:.1em;color:var(--muted);padding:6px 4px;border-bottom:1px solid transparent}
+.idx-clear:hover{color:var(--ink);border-bottom-color:var(--line2)}
+.idx-count{padding:16px 0 4px;font-size:11px;letter-spacing:.18em;color:var(--muted)}
+.idx-count b{color:var(--acc);font-weight:400}
+.idx-list{list-style:none;margin:0;padding:0 0 90px}
+.idx-yr{display:flex;align-items:center;gap:14px;padding:26px 0 10px;font-family:var(--latin);font-size:13px;letter-spacing:.24em;color:var(--muted)}
+.idx-yr::after{content:'';flex:1;height:1px;background:var(--line)}
+.idx-row{border-bottom:1px solid var(--line)}
+.idx-row>a{display:grid;grid-template-columns:86px 78px minmax(0,1fr) auto 22px;align-items:center;gap:clamp(12px,2vw,24px);padding:14px 6px;transition:background .35s var(--ease),padding .35s var(--ease)}
+.idx-row>a:hover,.idx-row>a:focus-visible{background:rgba(237,230,218,.035);padding-left:12px;padding-right:12px;outline:0}
+.idx-row:focus-within{border-bottom-color:var(--line2)}
+.idx-d{font-family:var(--latin);font-size:12px;letter-spacing:.1em;color:var(--muted);font-variant-numeric:tabular-nums}
+.idx-th{width:78px;height:52px;overflow:hidden;background:var(--bg3);position:relative}
+.idx-th .ph{position:absolute;inset:0}
+.idx-th .ph img{object-fit:cover}
+.idx-th .idxc{display:flex;align-items:center;justify-content:center;height:100%;font-size:10px;letter-spacing:.2em;color:var(--muted);border:1px solid var(--line)}
+.idx-t{font-family:var(--serif);font-size:clamp(17px,1.5vw,20px);letter-spacing:.06em;color:var(--ink);line-height:1.3}
+.idx-m{margin-top:5px;font-size:11px;letter-spacing:.11em;color:var(--muted);line-height:1.7}
+.idx-m .dot{margin:0 7px;opacity:.5}
+.idx-w{font-size:11px;letter-spacing:.1em;color:var(--dim);white-space:nowrap}
+.idx-w i{display:inline-block;width:14px;border-top:1px solid var(--solo);vertical-align:middle;margin-right:7px}
+.idx-w.tg i{border-top:1.6px solid var(--acc)}
+.idx-w.zx{color:var(--zx)}
+.idx-w.zx i{border-top-color:var(--zx)}
+.idx-go{color:var(--muted);display:flex;justify-content:flex-end}
+.idx-go svg{width:18px;height:8px}
+.idx-empty{display:none;padding:70px 0 110px;text-align:center;font-family:var(--serif);font-size:16px;letter-spacing:.16em;color:var(--muted);line-height:2.2}
+.idx-empty.on{display:block}
+.idx-all{display:inline-flex;align-items:center;gap:14px;margin:0 0 80px;font-size:12px;letter-spacing:.18em;color:var(--ink2);border-bottom:1px solid var(--line2);padding-bottom:10px;transition:color .3s,border-color .3s}
+.idx-all:hover{color:var(--ink);border-bottom-color:var(--acc)}
+.idx-all svg{width:20px;height:9px}
+@media (max-width:860px){
+ .idx{padding-top:56px}
+ .idx-bar{top:56px}
+ .idx-h{padding-top:34px}
+ .idx-row>a{grid-template-columns:minmax(0,1fr) 58px 18px;gap:12px;padding:14px 2px}
+ .idx-d{display:none}
+ .idx-th{width:58px;height:44px;grid-column:2;grid-row:1}
+ .idx-main{grid-column:1;grid-row:1}
+ .idx-w{display:none}
+ .idx-go{grid-column:3;grid-row:1}
+ .idx-t{font-size:17px}
+ .idx-m{font-size:10.5px;letter-spacing:.06em}
+ .idx-h .lede{font-size:12px}
+}
+
+/* detail: quick facts strip + share */
+.facts{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 var(--pad)}
+.facts>span{flex:1 1 0;min-width:96px;padding:18px 18px 16px;border-left:1px solid var(--line)}
+.facts>span:first-child{border-left:0;padding-left:0}
+.facts b{display:block;font-family:var(--latin);font-weight:300;font-size:clamp(22px,2.4vw,30px);line-height:1;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+.facts i{display:block;margin-top:7px;font-style:normal;font-size:10.5px;letter-spacing:.2em;color:var(--muted)}
+.shbtn{display:inline-flex;align-items:center;gap:9px;margin:0 auto 26px;padding:11px 18px;border:1px solid var(--line2);font-size:11.5px;letter-spacing:.16em;color:var(--ink2);transition:border-color .3s,color .3s}
+.shbtn:hover{border-color:var(--acc);color:var(--ink)}
+.shbtn svg{width:14px;height:14px}
+.toast{position:fixed;left:50%;bottom:30px;z-index:200;transform:translate(-50%,14px);padding:12px 20px;background:rgba(28,24,20,.97);border:1px solid var(--line2);color:var(--ink);font-size:12px;letter-spacing:.14em;opacity:0;pointer-events:none;transition:opacity .35s var(--ease),transform .45s var(--ease)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.lb .cap .d{display:block;margin-top:8px;font-size:10.5px;letter-spacing:.18em;color:var(--muted)}
+@media (max-width:860px){
+ .facts{margin:0 var(--pad)}
+ .facts>span{flex:1 1 40%;padding:14px 12px}
+ .facts>span:nth-child(3){border-left:0;padding-left:0}
+}
+.idx-main{display:block;min-width:0}
+.idx-t{display:block}
+.idx-m{display:block}
+.idx-empty button{margin-left:10px;border-bottom:1px solid var(--line2);color:var(--ink);font-size:13px;letter-spacing:.1em}
+.idx-empty button:hover{border-bottom-color:var(--acc)}
+
+/* search panel -> full index */
+.finder-all{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);width:100%;font-size:11.5px;letter-spacing:.16em;color:var(--ink2)}
+.finder-all:hover{color:var(--ink)}
+.finder-all svg{width:18px;height:8px}
+
+/* OSM attribution: never clip on narrow screens */
+@media (max-width:600px){
+ .osm-credit{left:5px;right:5px;bottom:4px;max-width:calc(100% - 10px);justify-content:flex-end}
+ .osm-credit a{font-size:10px;line-height:1.3;white-space:normal;text-align:right;overflow-wrap:anywhere}
+}
+.idx-m span{white-space:nowrap}
+.idx-m .sep{margin:0 7px;opacity:.45}
+@media (max-width:860px){
+ .idx-bar{position:static;-webkit-backdrop-filter:none;backdrop-filter:none;background:none;border-top:0}
+}
+.idx-m{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;row-gap:2px}
+.idx-m .sep{display:none}
+.idx-m span+span::before{content:'·';margin-right:10px;opacity:.4}
+.idx-sel{position:relative;display:inline-flex;align-items:center}
+.idx-sel::after{content:'▾';position:absolute;right:12px;font-size:8px;color:var(--muted);pointer-events:none}
+.idx-sel select{appearance:none;-webkit-appearance:none;border:1px solid var(--line2);border-radius:999px;background:transparent;color:var(--ink2);font:inherit;font-size:11px;letter-spacing:.1em;padding:6px 30px 6px 13px;cursor:pointer}
+.idx-sel select:hover{border-color:var(--acc2);color:var(--ink)}
+.idx-sel option{background:#171411;color:var(--ink)}
+
+/* derived trip skeleton: dates per stop + how we moved */
+.tl-wrap{margin:0 var(--pad)}
+.tl-tr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:14px 0;font-size:11px;letter-spacing:.14em;color:var(--muted);border-bottom:1px solid var(--line)}
+.tl-tr span{display:inline-flex;align-items:center;gap:7px}
+.tl-tr svg{width:14px;height:14px;stroke:var(--muted)}
+.tl-tr em{font-style:normal}
+.tl{display:flex;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:none}
+.tl::-webkit-scrollbar{display:none}
+.tl-stop{flex:0 0 auto;min-width:118px;padding:16px 22px 15px;border-left:1px solid var(--line)}
+.tl-stop:first-child{border-left:0;padding-left:0}
+.tl-d{font-size:10.5px;letter-spacing:.16em;color:var(--muted);font-variant-numeric:tabular-nums;min-height:13px}
+.tl-c{font-family:var(--serif);font-size:16px;letter-spacing:.06em;margin-top:6px;color:var(--ink)}
+.tl-n{font-size:10px;letter-spacing:.14em;color:var(--dim);margin-top:5px}
+@media (max-width:860px){
+ .tl-stop{min-width:104px;padding:13px 16px 12px}
+ .tl-c{font-size:15px}
+}
+@media (max-width:860px){.idx-m span+span::before{content:none}.idx-m{column-gap:14px}}
+.idx-bar{background:#12100E}
+.idx-row>a:hover,.idx-row>a:focus-visible{background:rgba(237,230,218,.035);outline:0}
+.idx-row>a:hover .idx-go{transform:translateX(4px)}
+.idx-go{transition:transform .4s var(--ease)}
+.idx-sel::after{font-size:9px}
+.idx-w{color:var(--muted)}
+.tl-n{color:var(--muted)}
+.facts i{color:var(--muted)}
+.hero-idx{display:inline-flex;align-items:center;gap:10px;margin-top:24px;font-size:11px;letter-spacing:.2em;color:rgba(237,230,218,.72);border-bottom:1px solid rgba(237,230,218,.24);padding-bottom:7px;transition:color .3s,border-color .3s;pointer-events:auto}
+.hero-idx:hover{color:#F3EDE3;border-bottom-color:var(--acc)}
+.hero-idx svg{width:18px;height:8px}
+@media (max-width:860px){.hero-idx{margin-top:18px;font-size:10.5px}}
+.idx-sel::after{content:'⌄';font-size:12px;top:50%;transform:translateY(-58%);right:11px;color:var(--muted)}
+
 </style>
 </head>
 <body>
@@ -1002,21 +1153,21 @@ body.is-detail .search-toggle{display:none}
 <div class="progress" id="progress"></div>
 <header class="top" id="top">
   <a class="mark" href="#/">旅行日志<i>Travel Journal</i></a>
-  <a class="back" href="#/">←&nbsp; 全部旅行</a>
+  <a class="back" href="#/trips">←&nbsp; 全部旅行</a>
   <div class="d-title" id="dtitle"></div>
   <div style="display:flex;align-items:center;gap:22px">
-    <nav class="nav" aria-label="目录"><a href="#/map" data-sec="map">足迹</a><a href="#/globe" data-sec="globe">地球</a><a href="#/trips" data-sec="trips">旅行</a><a href="#/again" data-sec="again">常去</a><a href="#/archive" data-sec="archive">国家</a></nav>
+    <nav class="nav" aria-label="目录"><a href="#/map" data-sec="map">足迹</a><a href="#/globe" data-sec="globe">地球</a><a href="#/trips">旅行</a><a href="#/again" data-sec="again">常去</a><a href="#/archive" data-sec="archive">国家</a></nav>
     <button class="search-toggle" id="searchToggle" aria-label="搜索旅行" aria-expanded="false" aria-controls="tripSearchPanel">⌕</button>
     <button class="menub" id="menub" aria-label="目录" aria-expanded="false" aria-controls="sheet"><span></span><span></span></button>
     <div class="d-nav"><a id="dprev" href="#/">‹&nbsp; <span class="lbl">上一站</span></a><a id="dnext" href="#/"><span class="lbl">下一站</span> &nbsp;›</a></div>
     <button class="music" id="music" aria-label="背景音乐" aria-pressed="false"><span class="tip">音乐</span><svg class="snd" viewBox="0 0 16 16" aria-hidden="true"><path class="spk" d="M2.5 6.2h2.6L8.6 3.4v9.2L5.1 9.8H2.5z"/><path class="w1" d="M10.8 6a2.8 2.8 0 0 1 0 4"/><path class="w2" d="M12.6 4.2a5.4 5.4 0 0 1 0 7.6"/><path class="x" d="M11 6.2l3.6 3.6M14.6 6.2L11 9.8"/></svg></button>
   </div>
 </header>
-<section class="search-panel" id="tripSearchPanel" aria-label="搜索旅行" aria-hidden="true"><div class="finder-controls"><label class="finder-search"><span class="sr-only">搜索旅行、城市或关键词</span><input id="tripSearch" type="search" placeholder="搜旅行名、城市、年份…" autocomplete="off"><span aria-hidden="true">⌕</span></label><label><span class="sr-only">按年份筛选</span><select id="tripYear"><option value="">所有年份</option></select></label><label><span class="sr-only">按同行筛选</span><select id="tripWho"><option value="">所有同行方式</option><option value="tg">兴兴嘉怡一起</option><option value="jy">嘉怡一个人</option><option value="zx">兴兴一个人</option></select></label><button type="button" id="tripClear">清除</button></div><p class="finder-count" id="finderCount" aria-live="polite"></p></section>
+<section class="search-panel" id="tripSearchPanel" aria-label="搜索旅行" aria-hidden="true"><div class="finder-controls"><label class="finder-search"><span class="sr-only">搜索旅行、城市或关键词</span><input id="tripSearch" type="search" placeholder="搜旅行名、城市、年份…" autocomplete="off"><span aria-hidden="true">⌕</span></label><label><span class="sr-only">按年份筛选</span><select id="tripYear"><option value="">所有年份</option></select></label><label><span class="sr-only">按同行筛选</span><select id="tripWho"><option value="">所有同行方式</option><option value="tg">兴兴嘉怡一起</option><option value="jy">嘉怡一个人</option><option value="zx">兴兴一个人</option></select></label><button type="button" id="tripClear">清除</button></div><p class="finder-count" id="finderCount" aria-live="polite"></p><a class="finder-all" href="#/trips">打开完整索引<svg viewBox="0 0 18 8" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><path d="M1 4h16M13.5 .8 17 4l-3.5 3.2"/></svg></a></section>
 <nav class="sheet" id="sheet" aria-label="目录">
   <a href="#/map" data-sec="map"><b>足迹</b><small class="latin">Atlas</small></a>
   <a href="#/globe" data-sec="globe"><b>地球</b><small class="latin">Globe</small></a>
-  <a href="#/trips" data-sec="trips"><b>旅行</b><small class="latin">Trips</small></a>
+  <a href="#/trips"><b>旅行</b><small class="latin">Trips</small></a>
   <a href="#/again" data-sec="again"><b>常去的地方</b><small class="latin">Again</small></a>
   <a href="#/archive" data-sec="archive"><b>国家</b><small class="latin">Countries</small></a>
 </nav>
@@ -1085,6 +1236,8 @@ var IC={
  people:'<circle cx="9" cy="8" r="2.6"/><path d="M4 19c.4-3.2 2.4-5 5-5s4.6 1.8 5 5"/><circle cx="16.5" cy="9" r="2.1"/><path d="M15.2 14.2c2.4-.3 4.3 1.3 4.8 4.3"/>',
  shuffle:'<path d="M3 7h3.5c4.5 0 5.5 10 11 10H21M3 17h3.5c1.9 0 3.1-1.6 4.1-3.6M13.5 9.6c1-1.5 2.2-2.6 4-2.6H21M18.5 4.5 21 7l-2.5 2.5M18.5 14.5 21 17l-2.5 2.5"/>',
  arrow:'<path d="M1 4h16M13.5 .8 17 4l-3.5 3.2"/>',
+ search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4 21 21"/>',
+ link:'<path d="M10 13.5a4.2 4.2 0 0 0 6 0l2.4-2.4a4.2 4.2 0 0 0-6-6l-1.2 1.2"/><path d="M14 10.5a4.2 4.2 0 0 0-6 0L5.6 12.9a4.2 4.2 0 0 0 6 6l1.2-1.2"/>',
  left:'<path d="M15 5l-7 7 7 7"/>',right:'<path d="M9 5l7 7-7 7"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>'
 };
 function icon(n,cls){var vb=n==='arrow'?'0 0 18 8':'0 0 24 24';return '<svg class="'+(cls||'')+'" viewBox="'+vb+'" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[n]+'</svg>'}
@@ -1211,12 +1364,10 @@ function loadSeoulOSM(){
 }
 function cityMinSpan(t){
  var pts = mapPts(t);
- if(!pts || !pts.length || pts.length < 2) return 0.1;
+ if(!pts || !pts.length) return 0.12;
  var b = bboxOf(pts);
- var w = b[1][0] - b[0][0];
- var h = b[1][1] - b[0][1];
- var span = Math.max(w, h);
- return span < 0.055 ? 0.055 : 0;
+ var span = Math.max(b[1][0] - b[0][0], b[1][1] - b[0][1]);
+ return Math.max(0.06, span * 1.2);
 }
 
 /* ---------- flat map engine ---------- */
@@ -1236,7 +1387,7 @@ function FlatMap(el,opt){
  this.gOver=this.svg.append('g');this.gSeaL=this.gOver.append('g');this.gCty=this.gOver.append('g');this.ctxG=this.gOver.append('g');this.gRoute=this.gOver.append('g');this.gDots=this.gOver.append('g');this.gLbl=this.gOver.append('g');
  this.resize();
 }
-var LAND_STYLE={n:['#1B1814','rgba(201,162,122,.12)'],v:['#5A4A38','rgba(237,230,218,.32)'],hl:['#6E5A44','rgba(237,230,218,.40)'],p:['#1A1714','rgba(237,230,218,.08)'],pv:['#5A4A38','rgba(237,230,218,.32)']};
+var LAND_STYLE={n:['#1B1814','rgba(201,162,122,.2)'],v:['#5A4A38','rgba(237,230,218,.32)'],hl:['#6E5A44','rgba(237,230,218,.40)'],p:['#1A1714','rgba(237,230,218,.08)'],pv:['#5A4A38','rgba(237,230,218,.32)']};
 FlatMap.prototype.resize=function(){
  var el=this.el,W=el.clientWidth||300,H=el.clientHeight||200,o=this.opt;this.W=W;this.H=H;
  this.dpr=Math.min(1.5,window.devicePixelRatio||1);this.cv.width=Math.round(W*this.dpr);this.cv.height=Math.round(H*this.dpr);this.cv.style.width=W+'px';this.cv.style.height=H+'px';
@@ -1354,7 +1505,7 @@ FlatMap.prototype.setRoutes=function(routes,stops){this.opt.routes=routes;this.o
  var self=this;this.routeEls=routes.map(function(r){var g={ghost:self.opt.ghost?self.gRoute.append('path').attr('class','mp-route ghost'):null,line:/\bleg\b/.test(r.cls)?self.gRoute.append('path').attr('class','mp-route '+r.cls):self.gRoute.append('path').attr('class','mp-route '+(r.cls||'tg')).attr('pathLength',1).style('stroke-dasharray','1 1').style('stroke-dashoffset',1)};return g});
  // unique dots by city
  var u={};this.dots=[];(stops||[]).forEach(function(s,i){var key=s.city;if(u[key]){u[key].idx.push(i);return}var d={city:s.city,ll:[s.lng,s.lat],idx:[i],cls:s.cls||'',lbl:s.label!==false};u[key]=d;self.dots.push(d)});
- this.dots.forEach(function(d){d.c=self.gDots.append('circle').attr('r',3.2).attr('class','mp-dot '+d.cls);if(self.opt.onStop){d.c.attr('tabindex',0).attr('role','button').attr('aria-label','查看 '+d.city).style('cursor','pointer').on('click',function(){self.opt.onStop(d.city,d.idx[0])}).on('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();self.opt.onStop(d.city,d.idx[0])}})}if(d.lbl)d.t=self.gLbl.append('text').attr('class','mp-lbl').text(d.city)});
+ this.dots.forEach(function(d){d.c=self.gDots.append('circle').attr('r',3.2).attr('class','mp-dot '+d.cls);if(self.opt.onStop){var nd=d.c.node();nd.setAttribute('tabindex','0');nd.setAttribute('role','button');nd.setAttribute('aria-label','查看 '+d.city);nd.style.cursor='pointer';nd.addEventListener('click',function(){self.opt.onStop(d.city,d.idx[0])});nd.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();self.opt.onStop(d.city,d.idx[0])}})}if(d.lbl)d.t=self.gLbl.append('text').attr('class','mp-lbl').text(d.city)});
  this.pulse=this.gDots.append('circle').attr('class','mp-pulse').attr('r',12).attr('display','none');
  this.ringsG=this.gDots.append('g');
  this.renderOver()};
@@ -1405,153 +1556,59 @@ FlatMap.prototype.renderOver=function(){
    boxes.push(r);self.gSeaL.append('text').attr('class','mp-sealbl').attr('x',p[0]).attr('y',p[1]).text(s.n)})}
 };
 function cityLabelLayout(dots, active, W, H) {
-  var fs = 13, activeFs = 15;
-  var M = 14;
-  var leaderMax = 55;
+  // Greedy placement over 16 directions x 5 distances, a short leader for every label that
+  // has to step away from its dot, and a hard rule: never stack two labels on top of each other.
+  var fs = 13.5, activeFs = 15.5, M = 10, pad = 4;
   if (!dots.length) return [];
-  
-  var candidates = [
-    [1, 0, 'start', 10, 0],
-    [-1, 0, 'end', -10, 0],
-    [0, -1, 'middle', 0, -11],
-    [0, 1, 'middle', 0, 19],
-    [1, -1, 'start', 7, -8],
-    [1, 1, 'start', 7, 15],
-    [-1, -1, 'end', -7, -8],
-    [-1, 1, 'end', -7, 15]
-  ];
-  
-  function rectFor(d, c) {
-    var on = d.idx.indexOf(active) >= 0;
-    var f = on ? activeFs : fs;
-    var w = textW(d.city, f, 0.08);
-    var h = f + 2;
-    
-    // Position text at exact point offset
-    var textX = d.p[0] + c[3];
-    var textY = d.p[1] + c[4];
-    
-    // Calculate box origin based on anchor
-    var x0 = c[2] === 'start' ? textX : 
-             c[2] === 'end' ? textX - w : 
-             textX - w / 2;
-    
-    // Box should be [y - h/2, y + h/2] with dominant-baseline="middle"
-    var y0 = textY - h / 2;
-    var y1 = textY + h / 2;
-    
-    return {
-      box: [x0, y0, x0 + w, y1],
-      anchor: c[2],
-      fontSize: f,
-      textX: textX,
-      textY: textY,
-      leader: [d.p, [c[2] === 'start' ? x0 : 
-                      c[2] === 'end' ? x0 + w : 
-                      textX, textY]]
-    };
+  function textLen(s, f) {
+    var w = 0;
+    for (var i = 0; i < s.length; i++) w += /[\u3000-\u9fff\uac00-\ud7af]/.test(s[i]) ? 1 : 0.56;
+    return w * f;
   }
-  
-  function leaderLength(r) {
-    if (!r.leader) return 0;
-    var a = r.leader[0], b = r.leader[1];
-    return Math.hypot(a[0] - b[0], a[1] - b[1]);
+  var dirs = [[1,0],[-1,0],[0,-1],[0,1],[1,-1],[1,1],[-1,-1],[-1,1],
+              [1,-.45],[-1,-.45],[1,.45],[-1,.45],[.35,-1],[-.35,-1],[.35,1],[-.35,1]];
+  var dists = [8, 14, 21, 30, 40];
+  function boxFor(d, f, dx, dy, dist) {
+    var w = textLen(d.city, f), h = f + 3;
+    var cx = d.p[0] + dx * (dist + 8), cy = d.p[1] + dy * (dist * 0.62 + 8);
+    var x0 = dx > 0 ? cx : dx < 0 ? cx - w : cx - w / 2;
+    var y0 = cy - h / 2;
+    return { b: [x0 - pad, y0 - pad, x0 + w + pad, y0 + h + pad], x: cx, y: cy,
+             anchor: dx > 0 ? 'start' : dx < 0 ? 'end' : 'middle',
+             lead: Math.hypot(cx - d.p[0], cy - d.p[1]) };
   }
-  
-  function inside(r) {
-    return r.box[0] >= M && r.box[2] <= W - M && 
-           r.box[1] >= M && r.box[3] <= H - M - 20;
-  }
-  
-  function boxesOverlap(b1, b2) {
-    return !(b1[2] <= b2[0] || b1[0] >= b2[2] || 
-             b1[3] <= b2[1] || b1[1] >= b2[3]);
-  }
-  
-  var placed = [];
-  var res = [];
-  
-  // Sort by priority (active first) and then by marker position
-  var sorted = dots.slice().sort(function(a, b) {
-    var ao = a.idx.indexOf(active) >= 0 ? 0 : 1;
-    var bo = b.idx.indexOf(active) >= 0 ? 0 : 1;
-    if (ao !== bo) return ao - bo;
-    return a.p[1] - b.p[1] || a.p[0] - b.p[0];
+  function hit(b, bx) { return !(b[2] <= bx[0] || b[0] >= bx[2] || b[3] <= bx[1] || b[1] >= bx[3]); }
+  var placed = [], res = [];
+  var dotBoxes = dots.map(function (d) { return [d.p[0] - 4, d.p[1] - 4, d.p[0] + 4, d.p[1] + 4]; });
+  var order = dots.slice().sort(function (a, b) {
+    var ao = a.idx.indexOf(active) >= 0 ? 0 : 1, bo = b.idx.indexOf(active) >= 0 ? 0 : 1;
+    return ao - bo || a.p[1] - b.p[1] || a.p[0] - b.p[0];
   });
-  
-  // Try multiple passes with different starting orders
-  var bestResult = [];
-  var bestPlacedCount = 0;
-  
-  for (var pass = 0; pass < 3; pass++) {
-    placed = [];
-    var currentResult = [];
-    
-    for (var i = 0; i < sorted.length; i++) {
-      var d = sorted[i];
-      var on = d.idx.indexOf(active) >= 0;
-      var best = null;
-      var bestScore = Infinity;
-      var bestOverlaps = Infinity;
-      
-      for (var j = 0; j < candidates.length; j++) {
-        var r = rectFor(d, candidates[j]);
-        var len = leaderLength(r);
-        
-        // Hard constraints
-        if (len > leaderMax) continue;
-        if (!inside(r)) continue;
-        
-        // Check overlaps
-        var overlaps = 0;
-        for (var k = 0; k < placed.length; k++) {
-          if (boxesOverlap(r.box, placed[k].box)) {
-            overlaps++;
-          }
+  order.forEach(function (d) {
+    var on = d.idx.indexOf(active) >= 0, f = on ? activeFs : fs, own = dots.indexOf(d);
+    var best = null, bs = 1e9;
+    for (var di = 0; di < dirs.length; di++) {
+      for (var li = 0; li < dists.length; li++) {
+        var c = boxFor(d, f, dirs[di][0], dirs[di][1], dists[li]);
+        var s = c.lead * 0.3;
+        if (c.b[0] < M || c.b[2] > W - M || c.b[1] < M || c.b[3] > H - M) s += 60;
+        for (var pi = 0; pi < placed.length; pi++) if (hit(c.b, placed[pi])) { s += 400; break; }
+        for (var j = 0; j < dotBoxes.length; j++) {
+          if (!hit(c.b, dotBoxes[j])) continue;
+          s += j === own ? 40 : 25; // never print over a marker, least of all its own
+          break;
         }
-        
-        // Score prioritizes no overlap, then shorter leader
-        var score = overlaps * 1000 + len;
-        
-        if (score < bestScore) {
-          bestScore = score;
-          bestOverlaps = overlaps;
-          best = r;
-        }
+        if (s < bs) { bs = s; best = c; }
       }
-      
-      if (best && bestOverlaps === 0) {
-        placed.push(best);
-        currentResult.push({
-          city: d.city,
-          idx: d.idx,
-          point: d.p,
-          x: best.textX,
-          y: best.textY,
-          anchor: best.anchor,
-          box: best.box,
-          leader: best.leader,
-          fontSize: best.fontSize,
-          active: on
-        });
-      }
+      if (bs < 1) break;
     }
-    
-    if (currentResult.length > bestPlacedCount) {
-      bestPlacedCount = currentResult.length;
-      bestResult = currentResult;
-    }
-    
-    // Rotate candidates for next pass
-    candidates.unshift(candidates.pop());
-    // Reverse sorted order for variety
-    sorted.reverse();
-  }
-  
-  // Sort final result
-  return bestResult.sort(function(a, b) {
-    var ao = a.idx.indexOf(active) >= 0 ? 0 : 1;
-    var bo = b.idx.indexOf(active) >= 0 ? 0 : 1;
+    if (!best || bs >= 400) return; // no clean spot: skip rather than print over a neighbour
+    placed.push(best.b);
+    res.push({ city: d.city, idx: d.idx, point: d.p, x: best.x, y: best.y, anchor: best.anchor,
+               box: best.b, leader: [d.p, [best.x, best.y]], fontSize: f, active: on });
+  });
+  return res.sort(function (a, b) {
+    var ao = a.active ? 0 : 1, bo = b.active ? 0 : 1;
     return ao - bo || a.box[1] - b.box[1] || a.box[0] - b.box[0];
   });
 }
@@ -1573,8 +1630,9 @@ FlatMap.prototype.renderCityDiagram = function() {
     var on = d.idx.indexOf(self.active) >= 0;
     var past = self.active >= 0 && Math.min.apply(null, d.idx) <= self.active;
     d.c.style('opacity', o.dotSet && !o.dotSet[d.city] ? 0 : 1);
-    d.c.attr('cx', p[0]).attr('cy', p[1]).attr('r', on ? 5 : (o.dotR || 3.4))
+    d.c.attr('cx', p[0]).attr('cy', p[1]).attr('r', on ? 5.4 : (o.dotR || 4))
          .attr('class', 'mp-dot ' + (on ? 'cur' : (o.progress && self.active >= 0 ? (past ? 'past' : '') : d.cls)));
+    d.c.style('fill', on ? '#E8C795' : '#C9A27A').style('stroke', '#12100E').style('stroke-width', '1.8');
     if (d.t) d.t.style('opacity', 0);
   });
   if (this.pulse) this.pulse.attr('display', 'none');
@@ -1586,13 +1644,13 @@ FlatMap.prototype.renderCityDiagram = function() {
   var layoutData = cityLabelLayout((this.dots || []).filter(function(d){ return d.t; }), this.active, W, H);
   this.cityLayout = layoutData;
   var gCity = this.gLbl.append('g').attr('class', 'mp-city-labels');
-  layoutData.forEach(function(item) {
-    gCity.append('line')
-      .attr('x1', item.leader[0][0])
-      .attr('y1', item.leader[0][1])
-      .attr('x2', item.leader[1][0])
-      .attr('y2', item.leader[1][1])
-      .attr('class', 'mp-city-leader');
+  layoutData.forEach(function (item) {
+    var ld = item.leader[0], lt = item.leader[1];
+    if (Math.hypot(lt[0] - ld[0], lt[1] - ld[1]) > 13) {
+      gCity.append('line')
+        .attr('x1', ld[0]).attr('y1', ld[1]).attr('x2', lt[0]).attr('y2', lt[1])
+        .attr('class', 'mp-city-leader');
+    }
     gCity.append('text')
       .attr('x', item.x)
       .attr('y', item.y)
@@ -1608,7 +1666,7 @@ FlatMap.prototype.paintCityDiagram = function() {
   if (!c) return;
   if (!this.cityGeo) throw new Error('paintCityDiagram: cityGeo not initialized');
   c.setTransform(1, 0, 0, 1, 0, 0);
-  c.fillStyle = '#171512';
+  c.fillStyle = '#12100E';
   c.fillRect(0, 0, this.cv.width, this.cv.height);
   var m = this.m, t0 = this.t0;
   var K = T.k * m;
@@ -1617,27 +1675,38 @@ FlatMap.prototype.paintCityDiagram = function() {
   var vx0 = -X / K, vy0 = -Y / K;
   var vx1 = (W - X) / K, vy1 = (H - Y) / K;
   c.setTransform(dpr * K, 0, 0, dpr * K, dpr * X, dpr * Y);
-  var metrics = {waterFills:0,roadStrokes:0,riverStrokes:0,coastStrokes:0,hanVisible:false,ids:[]};
-  var rows = this.cityGeo;
+  c.lineJoin = 'round';
+  c.lineCap = 'round';
+  var rows = this.cityGeo, waters = [], coasts = [], rivers = [], roads = [];
   for (var i = 0; i < rows.length; i++) {
     var r = rows[i];
     if (r.b[1][0] < vx0 || r.b[0][0] > vx1 || r.b[1][1] < vy0 || r.b[0][1] > vy1) continue;
-    if (r.kind === 'water') {
-      var name = (r.name || '').toLowerCase();
-      var isHan = /han river|hangang|한강/.test(name);
-      if (isHan || !/(river|stream|canal|drain|pond|reservoir|basin)/.test(name)) {
-        c.fillStyle = isHan ? '#403528' : '#28241e';
-        c.fill(r.p);metrics.waterFills++;if(isHan)metrics.hanVisible=true;if(r.id)metrics.ids.push(r.id);
-      }
-    } else if (r.kind === 'coast') {
-      c.strokeStyle = 'rgba(201,162,122,.28)';
-      c.lineWidth = 0.8 / K;
-      c.lineJoin = 'round';
-      c.lineCap = 'round';
-      c.stroke(r.p);metrics.coastStrokes++;
-    }
+    if (r.kind === 'water') waters.push(r);
+    else if (r.kind === 'coast') coasts.push(r);
+    else if (r.kind === 'river') rivers.push(r);
+    else if (r.kind === 'road') roads.push(r);
   }
-  this.cityPaintMetrics = metrics;
+  // water first: the Han reads a shade lighter than ponds and reservoirs
+  waters.forEach(function (r) {
+    var nm = (r.name || '').toLowerCase();
+    var han = /han river|hangang|한강/.test(nm);
+    c.fillStyle = han ? '#243440' : '#172026';
+    c.fill(r.p);
+  });
+  // a faint street mesh: enough for the city to read as a city, never loud enough to fight the labels
+  c.strokeStyle = 'rgba(237,230,218,.05)';
+  c.lineWidth = 0.6 / K;
+  roads.forEach(function (r) { if (r.highway !== 'motorway' && r.highway !== 'trunk') c.stroke(r.p); });
+  c.strokeStyle = 'rgba(237,230,218,.1)';
+  c.lineWidth = 1 / K;
+  roads.forEach(function (r) { if (r.highway === 'motorway' || r.highway === 'trunk') c.stroke(r.p); });
+  c.strokeStyle = 'rgba(124,158,174,.34)';
+  c.lineWidth = 0.85 / K;
+  rivers.forEach(function (r) { c.stroke(r.p); });
+  c.strokeStyle = 'rgba(201,162,122,.36)';
+  c.lineWidth = 0.9 / K;
+  coasts.forEach(function (r) { c.stroke(r.p); });
+  this.cityPaintMetrics = { waters: waters.length, roads: roads.length, rivers: rivers.length, coasts: coasts.length };
   this.painted = { k: T.k, x: T.x, y: T.y, t: performance.now() };
   this.cv.style.transform = '';
 };
@@ -1687,7 +1756,7 @@ function renderHome(view){
  var nc=isMob()?3:6,cols=[];for(var c=0;c<nc;c++)cols.push(MOS.filter(function(p,k){return k%nc===c}).slice(0,2));
  h+='<section class="hero hero-m" id="globe"><div class="mosaic" aria-hidden="true">'+cols.map(function(col,c){return '<div class="mc mc'+c+'">'+col.map(function(p){return img(p,{eager:true,alt:'',sizes:isMob()?'34vw':'17vw'})}).join('')+'</div>'}).join('')+'</div>'+
   '<div class="hglobe"><div class="gl-canvas" id="gl"></div></div><div class="gscrub" id="gscrub"></div>'+
-  '<div class="cap"><div class="eyebrow latin">'+yr+'</div><h1>'+chars('旅行日志',.45)+'</h1><div class="en latin">Somewhere between here and everywhere</div></div>'+
+  '<div class="cap"><div class="eyebrow latin">'+yr+'</div><h1>'+chars('旅行日志',.45)+'</h1><div class="en latin">Somewhere between here and everywhere</div><a class="hero-idx" href="#/trips">26 段旅行 · 打开索引<svg viewBox="0 0 18 8" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><path d="M1 4h16M13.5 .8 17 4l-3.5 3.2"/></svg></a></div>'+
   '<div class="gl-card" id="glcard" aria-live="polite"></div>'+
   '<div class="ghint">拖动地球，点一条线</div><a class="cue" href="#y2026" data-scroll="y2026">往下<i></i></a></section>';
  // A practical index keeps the story-led home useful when the archive grows.
@@ -1708,6 +1777,7 @@ function renderHome(view){
    n++;var L;if(!t.cover){L='l-map'+(mapFlip?' flip':'');mapFlip=!mapFlip}else{L=lay[li%lay.length];li++}
    h+=tripCard(t,n,L);k++}
   h+='</div></section>'});
+ h+='<div class="wrap"><a class="idx-all" href="#/trips">全部 '+SEQ.length+' 段旅行 · 按年份、城市、同行筛选'+ARROW+'</a></div>';
  h+=againHTML();
  h+=archiveHTML();
  h+='<section class="ending"><div class="rule"></div><h2 class="rv">下一站，未完待续</h2><p class="rv d1">'+yr+'，还在路上</p><button class="rand rv d2" data-rand>'+icon('shuffle')+'随便翻到某一天</button>'+footHTML()+'</section>';
@@ -1784,7 +1854,10 @@ CountryOutline.prototype._render = function(){
   (X ? X.cities : []).forEach(function(city){
     var s = null;
     SEQ.forEach(function(t){ t.stops.forEach(function(x){ if(x.city === city && !s) s = x; }); });
-    if(s){ var q = proj([s.lng, s.lat]); if(q) dots += '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="2.6"/>'; }
+    if(s){ var q = proj([s.lng, s.lat]);
+      if(q) dots += '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="2.6"/>' +
+        (W >= 420 ? '<text x="' + (q[0] + 7).toFixed(1) + '" y="' + (q[1] + 4).toFixed(1) + '">' + city + '</text>' : '');
+    }
   });
   el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true"><path class="cmap-path" d="' + d + '"/><g class="cmap-dots">' + dots + '</g></svg>';
   this.map = { name: this.name, f: f, projection: proj, bounds: path.bounds(f), path: d, viewport: [W, H] };
@@ -1816,7 +1889,7 @@ function tripCard(t,n,L){
  var cm=companion(t),rt=routeText(t),first=t.start.split('-');
  var vis;
  if(L.indexOf('l-map')===0){vis='<div class="vis rv"><a class="main ph" href="#/trip/'+t.id+'" style="display:block"><div class="maparts" data-map="art" data-id="'+t.id+'"></div><div class="tag">'+engMonth(t)+'</div></a></div>'}
- else vis='<div class="vis rv"><a class="main ph big" href="#/trip/'+t.id+'" style="display:block" aria-label="'+esc(t.title)+'"><div class="maparts rmap-l" data-map="big" data-id="'+t.id+'"><div class="rc">'+(t.unordered?'到访城市':'路线')+'</div></div></a></div>';
+ else vis='<div class="vis rv"><a class="main ph big" href="#/trip/'+t.id+'" style="display:block" aria-label="'+esc(t.title)+'"><div class="maparts rmap-l" data-map="big" data-id="'+t.id+'"><div class="rc">'+(t.unordered?'到访城市':isSeoulCity(t)?'城市':'路线')+'</div></div></a></div>';
  return '<article class="trip '+L+(t.portrait?' pt':' ls')+'" data-id="'+t.id+'" data-year="'+esc(t.year||'')+'" data-who="'+(cm?cm.cls:'')+'" data-search="'+esc(tripSearchText(t))+'">'+vis+
   '<div class="info rv d1"><div class="no latin">'+p2(n)+'</div><h3><a href="#/trip/'+t.id+'">'+esc(t.title)+'</a></h3>'+
   '<div class="meta"><b>'+fmtRange(t.start,t.end)+'</b> · '+t.dayCount+' 天'+(t.nights?' '+t.nights+' 晚':'')+(t.cityCount?' · '+t.cityCount+' 座城':'')+'</div>'+
@@ -1874,7 +1947,7 @@ function legStops(t){var o=[],own={},by={};t.stops.forEach(function(s){own[s.cit
 function smallSet(t){var o=[];function add(p){if(p&&o.indexOf(p)<0&&o.length<3)o.push(p)}add(t.cover);add(t.second);(t.photos||[]).forEach(function(p){if(p.w>p.h)add(p)});(t.photos||[]).forEach(add);return o}
 function thumbs(t,cls){var s=smallSet(t);return s.length?'<span class="'+cls+'">'+s.map(function(p){return img(p,{alt:'',sizes:'120px'})}).join('')+'</span>':''}
 function tripPts(t){return t.stops.map(function(s){return [s.lng,s.lat]})}
-function tripMinSpan(t){if(isSeoulCity(t))return cityMinSpan(t);if(t.stops[0]&&t.stops[0].area)return 9;var p=mapPts(t),sp=routeSpan(p);return t.cityCount<2?Math.max(2,sp):Math.max(1.2,sp*1.05)}
+function tripMinSpan(t){if(isSeoulCity(t))return cityMinSpan(t);if(t.stops[0]&&t.stops[0].area)return 13;if(t.cityCount<2)return 9;var p=mapPts(t),sp=routeSpan(p);return Math.max(2.6,sp*1.25)}
 function whenMapBoxReady(el,fn){
  if(el.clientWidth>1&&el.clientHeight>1){fn();return}
  var done=0,n=0;
@@ -1885,7 +1958,7 @@ function whenMapBoxReady(el,fn){
 function makeTripMap(el){
  var t=BYID[el.getAttribute('data-id')];if(!t||!t.stops.length)return;
  var art=el.getAttribute('data-map')==='art',big=el.getAttribute('data-map')==='big',city=isSeoulCity(t);
- var pts=mapPts(t),framePts=mapFramePts(t),koreaFrame=[[124,33],[132,39.5],[124,39.5],[132,33]],moscow=t.id==='2026-moscow-zx',rb=bboxOf(city?koreaFrame:framePts),base=grow(rb,city?1.2:moscow?(art?1.22:1.35):(art?2.2:2.4),city?cityMinSpan(t):moscow?Math.max(3,routeSpan(framePts)*.8):(art?Math.max(3,routeSpan(framePts)):Math.max(2.2,routeSpan(framePts)*.35)));
+ var pts=mapPts(t),framePts=mapFramePts(t),koreaFrame=[[124,33],[132,39.5],[124,39.5],[132,33]],moscow=t.id==='2026-moscow-zx',rb=bboxOf(city?koreaFrame:framePts),fms=frameMinSpan(t),base=grow(rb,city?1.2:moscow?(art?1.22:1.35):(art?2.2:1.35),city?cityMinSpan(t):moscow?Math.max(3,routeSpan(framePts)*.8):(art?Math.max(5,routeSpan(framePts)*1.3):fms));
  var hl={};tripCountries(t).forEach(function(c){hl[c]=1});
  el._pend=1;(city?Promise.all([loadDetail(),loadSeoulOSM()]):loadDetail()).then(function(){el._pend=0;if(!el._want||!el.isConnected)return;
   whenMapBoxReady(el,function(){if(!el._want||!el.isConnected||el._map)return;
@@ -1896,7 +1969,7 @@ function makeTripMap(el){
   m.setRoutes(rs,stops);
   m.trip=t;m.art=art;m.city=city;m.wide=base;
   if(city){m.view(koreaFrame,{pad:.16,instant:true});requestAnimationFrame(function(){if(!m.dead&&el._want&&el.isConnected)m.view(framePts,{pad:.2,minSpan:cityMinSpan(t),dur:1800,linear:true,forceMotion:true})})}
-  else m.view(art?[base[0],base[1]]:[base[0],base[1]],art?{pad:.24,instant:true}:{pad:0,instant:true});
+  else m.view(framePts,art?{pad:.24,instant:true}:{pad:.14,minSpan:fms,instant:true});
   if(!art){m.opt.lblSet={}}
   el._map=m;homeMaps.push(m);
   m._el=el;if(el.closest('.trip.act'))mapOnIdle(m);
@@ -1935,6 +2008,130 @@ function setupOverview(view){
  var io=new IntersectionObserver(function(){pick()},{rootMargin:'-45% 0px -45% 0px'});
  stepsEl.forEach(function(s){io.observe(s)});homeIO.push(io);
  function onS(){clearTimeout(setT);setT=setTimeout(pick,140)}window.addEventListener('scroll',onS,{passive:true});homeIO.push({disconnect:function(){window.removeEventListener('scroll',onS);clearTimeout(setT)}});
+}
+
+/* ---------- index view: one screen to search, filter and scan every trip ---------- */
+var IDX={q:'',y:'',who:'',c:'',sort:'date'};
+function idxReadParams(){
+ var h=location.hash||'',i=h.indexOf('?'),o={q:'',y:'',who:'',c:'',sort:'date',focus:false};
+ if(i<0)return o;var p=new URLSearchParams(h.slice(i+1));
+ o.q=p.get('q')||'';o.y=p.get('y')||'';o.who=p.get('who')||'';o.c=p.get('c')||'';o.sort=p.get('sort')==='days'?'days':'date';o.focus=p.get('focus')==='1';
+ return o}
+function idxHash(){
+ var p=[];if(IDX.q)p.push('q='+encodeURIComponent(IDX.q));if(IDX.y)p.push('y='+IDX.y);if(IDX.who)p.push('who='+IDX.who);if(IDX.c)p.push('c='+encodeURIComponent(IDX.c));if(IDX.sort!=='date')p.push('sort='+IDX.sort);
+ return '#/trips'+(p.length?'?'+p.join('&'):'')}
+function idxYear(t){var y=(t.start||'').slice(0,4);if(/^\d{4}$/.test(y))return y;if(t.year)return String(t.year);return '合集'}
+function idxText(t){
+ var parts=[t.title,t.summary,t.start,t.end,t.year,engMonth(t),(t.countries||[]).join(' '),(t.highlights||[]).join(' '),(t.stops||[]).map(function(s){return s.city+' '+(s.country||'')}).join(' ')];
+ (t.days||[]).forEach(function(d){if(!d.draft)parts.push(d.title+' '+d.text+' '+(d.city||''))});
+ (t.moments||[]).forEach(function(m){parts.push(m.city||'')});
+ return parts.filter(Boolean).join(' ').toLocaleLowerCase()}
+function idxMeta(t){
+ var bits=[];
+ if(t.kind==='trip')bits.push(fmtRange(t.start,t.end));
+ else if(t.start)bits.push(t.start+' — '+(t.end||''));
+ if(t.kind==='trip')bits.push(t.dayCount+' 天');
+ else if(t.moments)bits.push(t.moments.length+' 个片段');
+ else if(t.visits)bits.push(t.visits.length+' 次');
+ if(t.cityCount)bits.push(t.cityCount+' 座城');
+ var cs=tripCountries(t);if(cs.length&&cs.length<=2)bits.push(cs.join('、'));
+ if(t.days&&t.days.filter(function(d){return !d.draft}).length)bits.push('有日记');
+ return bits}
+function idxRow(t){
+ var cm=companion(t),date=t.kind==='trip'&&t.start?t.start.slice(5).replace('-','.'):(idxYear(t)==='合集'?'—':idxYear(t));
+ return '<li class="idx-row" data-id="'+esc(t.id)+'" data-y="'+esc(idxYear(t))+'" data-who="'+(cm?cm.cls:'')+'" data-s="'+esc(idxText(t))+'">'+
+  '<a href="#/trip/'+encodeURIComponent(t.id)+'">'+
+   '<span class="idx-d">'+esc(date)+'</span>'+
+   '<span class="idx-th">'+(t.cover?img(t.cover,{alt:'',sizes:'80px'}):'<span class="idxc">'+esc(idxYear(t)==='合集'?'合集':'地图')+'</span>')+'</span>'+
+   '<span class="idx-main"><span class="idx-t">'+esc(t.title)+'</span><span class="idx-m">'+idxMeta(t).map(function(b){return '<span>'+esc(b)+'</span>'}).join('<span class="sep">·</span>')+'</span></span>'+
+   (cm?'<span class="idx-w '+cm.cls+'"><i></i>'+esc(cm.txt)+'</span>':'<span class="idx-w"></span>')+
+   '<span class="idx-go">'+ARROW+'</span>'+
+  '</a></li>'}
+function renderIndex(view){
+ IDX=idxReadParams();
+ var S=stats(),N=SEQ.length,years=[],cc={};
+ SEQ.forEach(function(t){tripCountries(t).forEach(function(c){cc[c]=(cc[c]||0)+1})});
+ var clist=Object.keys(cc).sort(function(a,b){return cc[b]-cc[a]||(a<b?-1:1)});
+ SEQ.forEach(function(t){var y=idxYear(t);if(years.indexOf(y)<0)years.push(y)});
+ years.sort(function(a,b){return a==='合集'?1:b==='合集'?-1:(a<b?1:-1)});
+ var yl=idxReadParams().y;
+ var h='<section class="idx"><div class="iw">';
+ h+='<header class="idx-h"><div><div class="k latin">Travel Index</div><h1>全部旅行</h1>'+
+  '<p class="lede">一段一行。按年份、同行方式或关键词找，点开就是完整记录。</p></div>'+
+  '<div class="idx-stats">'+
+   '<div class="idx-stat"><b>'+S.trips+'</b><span>段旅行</span></div>'+
+   '<div class="idx-stat"><b>'+S.countries+'</b><span>个国家</span></div>'+
+   '<div class="idx-stat"><b>'+S.cities+'</b><span>座城市</span></div>'+
+   '<div class="idx-stat"><b>'+ALLPH.length+'</b><span>张照片</span></div>'+
+   '<div class="idx-stat"><b>'+fmtNum(S.km)+'</b><span>公里</span></div>'+
+  '</div></header>';
+ h+='<div class="idx-bar">'+
+  '<label class="idx-search">'+icon('search')+'<span class="sr">搜索行程、城市或年份</span><input id="idxQ" type="search" autocomplete="off" placeholder="搜行程、城市、国家、日记…"></label>'+
+  '<div class="idx-chips" id="idxYears" role="group" aria-label="按年份筛选">'+
+   '<button type="button" class="idx-chip" data-v="" aria-pressed="'+(yl?'false':'true')+'">全部</button>'+
+   years.map(function(y){return '<button type="button" class="idx-chip" data-v="'+esc(y)+'" aria-pressed="'+(yl===y?'true':'false')+'">'+esc(y==='合集'?'常驻':y)+'</button>'}).join('')+
+  '</div>'+
+  '<div class="idx-chips" id="idxWho" role="group" aria-label="按同行方式筛选">'+
+   '<button type="button" class="idx-chip" data-v="" aria-pressed="'+(IDX.who?'false':'true')+'">全部同行</button>'+
+   '<button type="button" class="idx-chip" data-v="tg" aria-pressed="'+(IDX.who==='tg'?'true':'false')+'">一起</button>'+
+   '<button type="button" class="idx-chip" data-v="solo" aria-pressed="'+(IDX.who==='solo'?'true':'false')+'">嘉怡一个人</button>'+
+   '<button type="button" class="idx-chip" data-v="zx" aria-pressed="'+(IDX.who==='zx'?'true':'false')+'">兴兴一个人</button>'+
+  '</div>'+
+  '<span class="idx-sel"><select id="idxCountry" aria-label="按国家筛选"><option value="">所有国家</option>'+clist.map(function(c){return '<option value="'+esc(c)+'"'+(IDX.c===c?' selected':'')+'>'+esc(c)+'（'+cc[c]+'）</option>'}).join('')+'</select></span>'+'<div class="idx-sort"><span class="lbl">排序</span><button type="button" data-sort="date" aria-pressed="'+(IDX.sort==='date'?'true':'false')+'">时间</button><button type="button" data-sort="days" aria-pressed="'+(IDX.sort==='days'?'true':'false')+'">天数</button></div>'+
+  '<button type="button" class="idx-clear" id="idxClear">清除</button>'+
+ '</div>';
+ h+='<p class="idx-count" id="idxCount" aria-live="polite"></p>';
+ h+='<ol class="idx-list" id="idxList">'+SEQ.map(idxRow).join('')+'</ol>';
+ h+='<div class="idx-empty" id="idxEmpty">没有找到匹配的旅行。<button type="button" id="idxReset">清除筛选</button></div>';
+ h+='</div></section>';
+ view.innerHTML=h;markLoaded(view);
+ wireIndex(view,N);
+}
+function wireIndex(view,N){
+ var q=$('#idxQ',view),list=$('#idxList',view),count=$('#idxCount',view),empty=$('#idxEmpty',view);
+ if(q)q.value=IDX.q;
+ function setPressed(box,val){$$('.idx-chip',box).forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-v')===val))})}
+ function apply(){
+  var qq=IDX.q.trim().toLocaleLowerCase(),rows=$$('.idx-row',list),shown=0;
+  rows.forEach(function(r){
+   var ok=(!qq||r.getAttribute('data-s').indexOf(qq)>-1)&&(!IDX.y||r.getAttribute('data-y')===IDX.y)&&(!IDX.who||r.getAttribute('data-who')===IDX.who)&&(!IDX.c||(BYID[r.getAttribute('data-id')]&&tripCountries(BYID[r.getAttribute('data-id')]).indexOf(IDX.c)>-1));
+   r.hidden=!ok;if(ok)shown++;
+  });
+  $$('.idx-yr',list).forEach(function(x){x.remove()});
+  var vis=rows.filter(function(r){return !r.hidden});
+  if(IDX.sort==='days')vis.sort(function(a,b){return (+(BYID[b.getAttribute('data-id')]||{}).dayCount||0)-(+(BYID[a.getAttribute('data-id')]||{}).dayCount||0)});
+  vis.forEach(function(r){list.appendChild(r)});
+  if(IDX.sort==='date'){
+   var last=null;
+   $$('.idx-row',list).forEach(function(r){
+    if(r.hidden)return;var y=r.getAttribute('data-y');
+    if(y!==last){last=y;var li=document.createElement('li');li.className='idx-yr';li.textContent=(y==='合集'?'常驻 · 合集':y);list.insertBefore(li,r)}
+   });
+  }
+  count.innerHTML='显示 <b>'+shown+'</b> / 共 '+N+' 段'+(qq||IDX.y||IDX.who||IDX.c?' · 已筛选':' · 全部');
+  empty.classList.toggle('on',!shown);
+  try{history.replaceState(null,'',location.pathname+location.search+idxHash());sessionStorage.setItem('fp-index',idxHash())}catch(e){}
+ }
+ if(q){
+  q.addEventListener('input',function(){IDX.q=q.value;apply()});
+  q.addEventListener('keydown',function(e){if(e.key==='Escape'){q.value='';IDX.q='';apply();q.blur()}});
+ }
+ var yb=$('#idxYears',view),wb=$('#idxWho',view),cs=$('#idxCountry',view);
+ if(cs)cs.addEventListener('change',function(){IDX.c=cs.value;apply()});
+ if(yb)yb.addEventListener('click',function(e){var b=e.target.closest('.idx-chip');if(!b)return;IDX.y=b.getAttribute('data-v');setPressed(yb,IDX.y);apply()});
+ if(wb)wb.addEventListener('click',function(e){var b=e.target.closest('.idx-chip');if(!b)return;IDX.who=b.getAttribute('data-v');setPressed(wb,IDX.who);apply()});
+ $$('.idx-sort button',view).forEach(function(b){b.addEventListener('click',function(){
+  IDX.sort=b.getAttribute('data-sort');
+  $$('.idx-sort button',view).forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
+  apply()})});
+ function reset(){IDX.q='';IDX.y='';IDX.who='';IDX.c='';IDX.sort='date';if(q)q.value='';if($('#idxCountry',view))$('#idxCountry',view).value='';
+  setPressed(yb,'');setPressed(wb,'');
+  $$('.idx-sort button',view).forEach(function(x){x.setAttribute('aria-pressed',String(x.getAttribute('data-sort')==='date'))});
+  apply();if(q)q.focus()}
+ var cl=$('#idxClear',view);if(cl)cl.addEventListener('click',reset);
+ var rs=$('#idxReset',view);if(rs)rs.addEventListener('click',reset);
+ apply();
+ if(IDX.focus&&q){setTimeout(function(){q.focus();q.select()},60)}
 }
 
 /* ---------- detail ---------- */
@@ -1984,10 +2181,12 @@ function renderDetail(view,id){
  h+='<section class="cover'+(t.cover?'':' nophoto')+(split?' split':'')+'">'+(t.cover?'<div class="kb">'+img(t.cover,{eager:true,alt:title,sizes:split?'(max-width:860px) 100vw, 50vw':'100vw',big:true})+'</div>':'<div class="mapcover" id="mapcover"></div>')+
   '<div class="c"><div><div class="k">'+esc(k)+'</div><h1>'+esc(title)+'</h1>'+(line?'<div class="s">'+esc(line)+'</div>':'')+'</div>'+
   (cm?'<div class="whom '+cm.cls+'"><i></i>'+cm.txt+(dateS?' · '+dateS:'')+'</div>':(dateS?'<div class="whom">'+dateS+'</div>':''))+'</div></section>';
+ if(t.kind==='trip'&&t.dayCount){h+='<div class="facts">'+fact(t.dayCount,'天')+fact(t.nights||0,'晚')+fact(t.cityCount||0,'座城')+fact(t.photos.length,'张照片')+(!isMob()&&t.km?fact(fmtNum(t.km),'公里'):'')+'</div>'}
+ if(t.kind==='trip')h+=timelineHTML(t);
  // places + map
  var places=[],seoul=isSeoulCity(t);
  if(isE)t.visits.forEach(function(v,j){places.push({nm:fmtRange(v.start,v.end),sub:visitWho(v),stop:0,visit:j,link:v.trip})});
- else if(seoul)seoulPois(t).forEach(function(s,j){places.push({nm:s.city,sub:'',stop:j})});
+ else if(seoul)seoulPois(t).filter(function(s){return s.city!=='仁川机场'}).forEach(function(s,j){places.push({nm:s.city,sub:'',stop:j})});
  else if(!isC){var seen={};t.stops.forEach(function(s,j){var key=s.city;if(seen[key]!=null)return;seen[key]=j;places.push({nm:s.city,sub:isC?(s.province||''):(s.area?'':(s.country&&t.countries.length>1?s.country:'')),stop:j})})}
  var start=!isE&&!isC&&!isU&&t.stops.length>2&&t.stops[0].city===t.stops[t.stops.length-1].city?t.stops[0].city:'';
  h+='<nav class="trip-quicknav" aria-label="本次旅行导航"><button type="button" data-trip-target="trip-map">地图</button>'+(days.length?'<button type="button" data-trip-target="trip-days">行程</button>':'')+'<button type="button" data-trip-target="trip-photos">照片</button><button type="button" data-replay-map>重播地图镜头</button></nav>';
@@ -2022,75 +2221,104 @@ function renderDetail(view,id){
  if(rest.length){h+='<section class="tp-ph" id="trip-photos"><div class="sec-k">照片 · '+rest.length+'</div>'+groups.map(function(g){var head=groups.length>1&&g.nm?'<h3 data-place="'+esc(g.nm)+'">'+esc(g.nm)+'</h3>':(groups.length>1&&g.cn?'<h3 data-country="'+esc(g.cn)+'">'+esc(g.cn)+'</h3>':'');return '<div class="tp-g">'+head+pgHTML(g.ps,ctx)+'</div>'}).join('')+'</section>'}
  else if(days.length)h=h.replace('<section class="itin" id="trip-days">','<section class="itin" id="trip-days"><span id="trip-photos" class="trip-anchor"></span>');
  else h+='<span id="trip-photos" class="trip-anchor"></span>';
- h+='<section class="dfoot"><div class="k">继续看</div><div class="nx">'+nxHTML(prev,'上一站',false)+nxHTML(next,'下一站',true)+'</div><div class="keys">键盘 <kbd>←</kbd><kbd>→</kbd> 切换旅行，<kbd>Esc</kbd> 回到全部</div>'+
+ h+='<section class="dfoot"><div class="k">继续看</div><div class="nx">'+nxHTML(prev,'上一站',false)+nxHTML(next,'下一站',true)+'</div><button class="shbtn" type="button" data-share="'+esc(title)+'">'+icon('link')+'分享这趟旅行</button><div class="keys">键盘 <kbd>←</kbd><kbd>→</kbd> 切换旅行，<kbd>Esc</kbd> 回到全部</div>'+
   '<div style="text-align:center"><button class="rand" data-rand>'+icon('shuffle')+'随便翻一段旅行</button></div>'+footHTML()+'</section>';
  view.innerHTML=h;markLoaded(view);
  $('#dtitle').textContent=title;
+ var bk=$('.back');if(bk){var lh='#/trips';try{lh=sessionStorage.getItem('fp-index')||'#/trips'}catch(e){}bk.setAttribute('href',lh)}
  $('#dprev').setAttribute('href','#/trip/'+prev.id);$('#dprev .lbl').textContent=prev.title;
  $('#dnext').setAttribute('href','#/trip/'+next.id);$('#dnext .lbl').textContent=next.title;
  reveal(view);
- wireLightboxThumbs(view,function(el){focusPhotoPlace(el);openLB(ctx.map(function(p){return {p:p,a:title,b:(CAPS&&CAPS[p.src.replace(/^public\//,'')])||p.place}}),+el.getAttribute('data-lbi'))},true);
+ wireLightboxThumbs(view,function(el){focusPhotoPlace(el);openLB(ctx.map(function(p){return {p:p,a:title,b:(CAPS&&CAPS[p.src.replace(/^public\//,'')])||(p.place&&title.indexOf(p.place)<0?p.place:''),d:dateS}}),+el.getAttribute('data-lbi'))},true);
  setupDetailMap(t,view);
 }
+function stopRange(t,s){
+ var ds=(s.days||[]).filter(function(x){return x>0});if(!ds.length||!t.start||!t.start.length||t.start.length<8)return '';
+ var a=ds[0],b=ds[ds.length-1],da=D(t.start);da.setDate(da.getDate()+a-1);
+ var db=D(t.start);db.setDate(db.getDate()+b-1);
+ function iso(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())}
+ return fmtRange(iso(da),iso(db))}
+function timelineHTML(t){
+ var st=(t.stops||[]).filter(function(x){return !x.area});if(!st.length)return '';
+ var tr=(t.transport||[]).filter(Boolean);
+ var h='<div class="tl-wrap">';
+ if(tr.length)h+='<div class="tl-tr">'+tr.map(function(x){return '<span>'+icon(transIcon(x))+'<em>'+esc(x)+'</em></span>'}).join('')+'</div>';
+ h+='<div class="tl">'+st.map(function(s){
+  var r=stopRange(t,s),n=(s.days||[]).filter(function(x){return x>0}).length;
+  return '<div class="tl-stop"><div class="tl-d">'+esc(r||'')+'</div><div class="tl-c">'+esc(s.city)+'</div>'+(n?'<div class="tl-n">'+n+' 天</div>':'')+'</div>'}).join('')+'</div></div>';
+ return h}
+function fact(v,l){return '<span><b>'+v+'</b><i>'+l+'</i></span>'}
 function tripLine(t){return t.summary||''}
 function routeSpan(p){var b=bboxOf(p);return Math.max(b[1][0]-b[0][0],b[1][1]-b[0][1])}
 function visitWho(v){if(v.who&&WHO[v.who])return WHO[v.who];var n=v.note||'';if(/政兴|兴兴/.test(n))return '兴兴一个人';return '嘉怡一个人'}
 function nxHTML(t,lab,r){var ttl=t.title;var sub=t.visits?'4 次到访':t.moments?'伦敦 · 埃克塞特':t.id==='china-diary'?t.summary:fmtRange(t.start,t.end)+' · '+routeText(t).join(t.unordered?' · ':' — ');
  return '<a href="#/trip/'+t.id+'" class="'+(r?'r':'')+'">'+(t.cover?img(t.cover,{alt:ttl,sizes:'(max-width:860px) 100vw, 50vw'}):'<div class="maparts" data-map="art" data-id="'+t.id+'"></div>')+'<div class="t"><small>'+lab+'</small><b>'+esc(ttl)+'</b><em>'+esc(sub)+'</em></div></a>'}
 var detailMapGen=0;
-function koreaOutlineMap(box){
- var feature=(DETAIL&&DETAIL.features||[]).filter(function(f){return f.properties&&f.properties.name==='韩国'})[0]||null;
- var svg=d3.select(box).append('svg').attr('class','korea-outline').attr('aria-label','韩国地图');
- var g=svg.append('g'),shape=g.append('path').attr('class','korea-outline-shape');
- var W=0,H=0,scale=1,raf=0;
- function transform(){g.attr('transform','translate('+(W/2)+' '+(H/2)+') scale('+scale+') translate('+(-W/2)+' '+(-H/2)+')')}
- function resize(){W=box.clientWidth||300;H=box.clientHeight||300;svg.attr('viewBox','0 0 '+W+' '+H).attr('width',W).attr('height',H);
-  if(feature){var p=d3.geoMercator().fitExtent([[W*.08,H*.04],[W*.92,H*.96]],feature);shape.attr('d',d3.geoPath(p)(feature))}transform()}
- function animate(){cancelAnimationFrame(raf);scale=.84;transform();var t0=performance.now(),from=scale,dur=RM?0:1500;function step(now){var p=dur?Math.min(1,(now-t0)/dur):1,e=1-Math.pow(1-p,3);scale=from+(1-from)*e;transform();if(p<1)raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step)}
- resize();
- return {el:box,opt:{stops:[],countryLabels:false,cityDiagram:false},segP:[],fitAll:null,rings:0,resize:resize,destroy:function(){cancelAnimationFrame(raf);svg.remove()},setRoutes:function(){},setActive:function(){},zoomBy:function(f){scale=Math.max(.7,Math.min(3.5,scale*f));transform()},view:function(pts,o){if(o&&o.instant)return;animate()}};
+// how wide the camera should be when a trip has no route to frame: one city needs a region around it,
+// an "area" trip (Iceland) needs sea around the island, everything else frames its own route.
+function frameMinSpan(t){
+ if(isSeoulCity(t))return cityMinSpan(t);
+ var a=t.stops&&t.stops[0]&&t.stops[0].area;
+ if(a)return 13;
+ if(t.cityCount<2)return 11;
+ return Math.max(2.4,routeSpan(mapPts(t))*1.25);
 }
 function setupDetailMap(t,view){
  if(dMap){try{dMap.destroy()}catch(e){}dMap=null}
- var box=$('#dmapbox',view);if(!box)return;var isC=t.id==='china-diary',isE=!!t.visits,seoul=isSeoulCity(t),moscow=t.id==='2026-moscow-zx',focusPts=mapFocusPts(t),gen=++detailMapGen;
- var pois=seoul?seoulPois(t):null;
- var pts=mapPts(t),framePts=mapFramePts(t),koreaFrame=[[122.4,31.5],[133.5,41.2],[122.4,41.2],[133.5,31.5]],koreaStart=[[118,28],[138,46],[118,46],[138,28]],hl={};tripCountries(t).forEach(function(c){if(c)hl[c]=1});if(isC)t.stops.forEach(function(s){hl[s.province]=1});
+ var box=$('#dmapbox',view);if(!box)return;
+ var isC=t.id==='china-diary',isE=!!t.visits,seoul=isSeoulCity(t),moscow=t.id==='2026-moscow-zx',focusPts=mapFocusPts(t),gen=++detailMapGen;
+ var pois=seoul?seoulPois(t).filter(function(s){return s.city!=='仁川机场'}):null;
+ var pts=mapPts(t),framePts=mapFramePts(t),hl={};tripCountries(t).forEach(function(c){if(c)hl[c]=1});if(isC)t.stops.forEach(function(s){hl[s.province]=1});
  var area=t.stops.length===1&&t.stops[0].area;
- var base=grow(bboxOf(seoul?koreaFrame:framePts),isC?22:area?14:seoul?1.25:t.id==='2026-moscow-zx'?1.35:1.55,isC?38:area?20:seoul?cityMinSpan(t):Math.max(1.2,routeSpan(framePts)*.2));
- var p=isC?Promise.all([loadDetailHi(),loadChina()]):loadDetailHi();
- p.then(function(){
+ var prepare=isC?Promise.all([loadDetailHi(),loadChina()]):seoul?Promise.all([loadDetailHi(),loadSeoulOSM().catch(function(){return null})]):loadDetailHi();
+ prepare.then(function(){
   if(gen!==detailMapGen||!document.body.contains(box))return;
-  dMap=seoul?koreaOutlineMap(box):new FlatMap(box,{base:base,highlight:hl,overlay:null,cityDiagram:false,cityOSM:null,china:isC,kmax:60,lblSize:13.5,ctyAreaMin:isC?900:1800,seaK:.9,dotR:area?0:3.6,progress:false,ghost:false,capH:34,ctxCities:false,countryLabels:true,onStop:function(city,idx){dMap.setActive(idx);$('#dmapcap').textContent=city;var target=$('.tp-g h3[data-place="'+city.replace(/"/g,'\\"')+'"]',view)||$$('.itin-d',view).filter(function(day){return (day.textContent||'').indexOf(city)>=0})[0];if(target)target.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})},ctxAvoid:function(W,H){return [W-56,0,W,136]}});
-  var routes=(isC||!!t.moments||area||seoul)?[]:legRoutes(t).concat(tripRoutes(t,t.lc||'tg'));
+  // A Seoul trip is drawn as a street-level city diagram (coast + Han river + street mesh), not as a
+  // country silhouette: the labelled places are what the trip is actually about.
+  var osmOK=!!(seoul&&SEOUL_OSM);
+  var cityPts=osmOK?pois.map(function(s){return [s.lng,s.lat]}):null;
+  // The projection is fitted to the frame we actually want to see, not to the raw route bbox: otherwise
+  // a one-city trip (Paris) gets a 1-degree base and the kmin clamp zooms it straight into a solid fill.
+  var bMin=isC?40:area?13:isE?7:moscow?Math.max(1.2,routeSpan(framePts)*.8):frameMinSpan(t);
+  var base=osmOK?grow(bboxOf(cityPts),1.35,cityMinSpan(t)):grow(bboxOf(framePts),1.15,bMin);
+  dMap=new FlatMap(box,{base:base,highlight:hl,overlay:null,cityDiagram:osmOK,cityOSM:osmOK?SEOUL_OSM:null,china:isC,kmax:osmOK?80:60,lblSize:13.5,ctyAreaMin:isC?900:1800,seaK:.9,dotR:area?0:(osmOK?4.2:3.6),progress:false,ghost:false,capH:34,ctxCities:false,countryLabels:!isMob()&&!osmOK,onStop:function(city,idx){dMap.setActive(idx);$('#dmapcap').textContent=city;var target=$('.tp-g h3[data-place="'+city.replace(/"/g,'\\"')+'"]',view)||$$('.itin-d',view).filter(function(day){return (day.textContent||'').indexOf(city)>=0})[0];if(target)target.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})},ctxAvoid:function(W,H){return [W-56,0,W,136]}});
+  var routes=(isC||!!t.moments||area||osmOK)?[]:legRoutes(t).concat(tripRoutes(t,t.lc||'tg'));
   if(t.moments)routes=[{pts:tripPts(t),cls:'tg',bend:.1}];
-  var stops=area||seoul?[]:pois?pois.concat(legStops(t).filter(function(s){return !pois.some(function(x){return x.city===s.city})})):t.stops.map(function(s){return {city:s.city,lat:s.lat,lng:s.lng}}).concat(legStops(t));
-  dMap.setRoutes(routes,seoul?[]:stops);
-  var cap0=seoul?'韩国':area?t.countries.join('、'):isE?'4 次':t.cityCount+' 座城';
-  var fitAll={pad:seoul?[.12,.12,.12,.12]:isMob()?[.14,.1,.16,.1]:[.12,.12,.16,.12],minSpan:isC?40:area?9:isE?7:seoul?0:Math.max(1.2,routeSpan(pts)*1.08)};
+  var stops=osmOK?pois.map(function(s){return {city:s.city,lat:s.lat,lng:s.lng}}):(area?[]:t.stops.map(function(s){return {city:s.city,lat:s.lat,lng:s.lng}}).concat(legStops(t)));
+  dMap.setRoutes(routes,stops);
+  var cap0=area?t.countries.join('、'):isE?'4 次':t.cityCount+' 座城';
+  var fitPts=osmOK?cityPts:framePts;
+  var fitPad=isMob()?[.14,.1,.16,.1]:[.12,.12,.16,.12];
+  var minS=isC?40:isE?7:moscow?Math.max(1.2,routeSpan(pts)*1.08):osmOK?cityMinSpan(t):frameMinSpan(t);
+  var fitAll={pad:fitPad,minSpan:minS};
   dMap.fitAll=fitAll;
-  if(seoul){
-   dMap.opt.countryLabels=false;
-   dMap.view(koreaFrame,{pad:fitAll.pad,instant:true});
-   var seoulMove=function(){if(!dMap||gen!==detailMapGen)return;dMap.view(koreaFrame,{pad:fitAll.pad,minSpan:0,dur:RM?0:1500,linear:true});$('#dmapcap').textContent='韩国'};
-  }else if(moscow){
+  if(moscow){
    dMap.view(framePts,{pad:fitAll.pad,minSpan:fitAll.minSpan,instant:true});
    requestAnimationFrame(function(){if(!dMap||gen!==detailMapGen)return;dMap.view(focusPts,{pad:[.18,.18,.2,.18],dur:1050,linear:true})});
-  }else dMap.view(framePts,{pad:fitAll.pad,minSpan:fitAll.minSpan,instant:true});
+  }else dMap.view(fitPts,{pad:fitAll.pad,minSpan:fitAll.minSpan,instant:true});
   setTimeout(function(){if(!dMap||gen!==detailMapGen)return;for(var i=0;i<dMap.segP.length;i++)dMap.animateSeg(i,1,800,250+i*420)},250);
-  $('#dmapcap').textContent=seoul?'韩国':cap0;
-  $$('.zoom button',box).forEach(function(b){b.addEventListener('click',function(){var z=b.getAttribute('data-z');if(z==='in')dMap.zoomBy(1.7);else if(z==='out')dMap.zoomBy(1/1.7);else{dMap.setActive(-1);if(seoul){dMap.opt.countryLabels=false;dMap.setRoutes([],[]);dMap.view(koreaFrame,{pad:fitAll.pad,dur:900,linear:true})}else dMap.view(framePts,{pad:fitAll.pad,minSpan:fitAll.minSpan,dur:900})}})});
-  var replay=$('[data-replay-map]',view);if(replay)replay.addEventListener('click',function(){if(seoul){dMap.opt.countryLabels=false;dMap.setRoutes([],[]);dMap.view(koreaStart,{pad:.12,instant:true});$('#dmapcap').textContent='韩国';requestAnimationFrame(seoulMove)}else if(moscow){dMap.view(framePts,{pad:fitAll.pad,minSpan:fitAll.minSpan,instant:true});requestAnimationFrame(function(){dMap.view(focusPts,{pad:[.18,.18,.2,.18],dur:1050,linear:true})})}else dMap.view(framePts,{pad:fitAll.pad,minSpan:fitAll.minSpan,dur:900})});
+  $('#dmapcap').textContent=osmOK?'首尔':cap0;
+  var fitView=function(dur){
+   if(osmOK)dMap.view(cityPts,{pad:fitPad,minSpan:minS,dur:dur});
+   else if(moscow){dMap.view(framePts,{pad:fitAll.pad,minSpan:fitAll.minSpan,instant:true});requestAnimationFrame(function(){if(dMap&&gen===detailMapGen)dMap.view(focusPts,{pad:[.18,.18,.2,.18],dur:1050,linear:true})})}
+   else dMap.view(fitPts,{pad:fitAll.pad,minSpan:fitAll.minSpan,dur:dur});
+  };
+  $$('.zoom button',box).forEach(function(b){b.addEventListener('click',function(){var z=b.getAttribute('data-z');if(z==='in')dMap.zoomBy(1.7);else if(z==='out')dMap.zoomBy(1/1.7);else{dMap.setActive(-1);fitView(900)}})});
+  var replay=$('[data-replay-map]',view);if(replay)replay.addEventListener('click',function(){
+   dMap.setActive(-1);$('#dmapcap').textContent=osmOK?'首尔':cap0;
+   if(osmOK){dMap.view(grow(bboxOf(cityPts),2.8,0),{pad:fitPad,instant:true});requestAnimationFrame(function(){if(dMap&&gen===detailMapGen)dMap.view(cityPts,{pad:fitPad,minSpan:minS,dur:RM?0:1400})})}
+   else fitView(900)});
   $$('.day-map-link',view).forEach(function(b){b.addEventListener('click',function(){var day=b.closest('.itin-d');focusDayOnMap(day,true)})});
-  var mc=$('#mapcover',view);if(mc){var m2=new FlatMap(mc,{base:grow(bboxOf(pts),isC?22:area?14:seoul?1.4:1.8,isC?38:area?20:seoul?cityMinSpan(t):Math.max(1.6,routeSpan(pts)*.25)),highlight:hl,overlay:null,cityDiagram:false,cityOSM:null,kmax:seoul?80:30,lblSize:15,ctyAreaMin:3000,seaK:1,dotR:area?0:4,pulse:false,ghost:false,ctxCities:false,countryLabels:!seoul});m2.setRoutes(area?[]:seoul?[]:legRoutes(t).concat(tripRoutes(t,t.lc||'tg')),stops);m2.view(pts,{pad:isMob()?[.18,.12,.42,.12]:[.14,.1,.36,.42],minSpan:isC?40:area?9:seoul?cityMinSpan(t):2,instant:true});for(var i=0;i<m2.segP.length;i++)m2.animateSeg(i,1,1000,500+i*700)}
+  var mc=$('#mapcover',view);if(mc){var m2=new FlatMap(mc,{base:osmOK?grow(bboxOf(cityPts),1.35,cityMinSpan(t)):grow(bboxOf(pts),isC?22:area?14:1.8,isC?38:area?20:Math.max(1.6,routeSpan(pts)*.25)),highlight:hl,overlay:null,cityDiagram:osmOK,cityOSM:osmOK?SEOUL_OSM:null,kmax:osmOK?80:30,lblSize:15,ctyAreaMin:3000,seaK:1,dotR:area?0:(osmOK?4.2:4),pulse:false,ghost:false,ctxCities:false,countryLabels:!osmOK});m2.setRoutes(osmOK?[]:(area?[]:legRoutes(t).concat(tripRoutes(t,t.lc||'tg'))),osmOK?stops:(area?[]:stops));m2.view(osmOK?cityPts:pts,{pad:isMob()?[.18,.12,.42,.12]:[.14,.1,.36,.42],minSpan:isC?40:area?13:osmOK?cityMinSpan(t):frameMinSpan(t),instant:true});for(var i=0;i<m2.segP.length;i++)m2.animateSeg(i,1,1000,500+i*700)}
   $$('.nx [data-map]',view).forEach(function(el){makeTripMap(el)});
   // hovering or focusing a place lights it on the map; leaving returns to the whole route
   var on=-1,outT=0;
-  function lightUp(el){if(seoul)return;clearTimeout(outT);var si=+el.getAttribute('data-stop');if(si===on)return;on=si;$$('.st-c',view).forEach(function(c){c.classList.toggle('on',c===el)});
+  function lightUp(el){clearTimeout(outT);var si=+el.getAttribute('data-stop');if(si===on)return;on=si;$$('.st-c',view).forEach(function(c){c.classList.toggle('on',c===el)});
    if(isE){dMap.rings=+el.getAttribute('data-visit')+1;$('#dmapcap').textContent='第 '+dMap.rings+' 次';dMap.setActive(0);return}
-   if(area)return;var s=pois?pois[si]:t.stops[si];$('#dmapcap').textContent=s?s.city:'';dMap.setActive(si);
-   if(seoul){var origIdx=+el.getAttribute('data-stop');var filteredIdx=pois.filter(function(s){return s.city!=='仁川机场'}).findIndex(function(s){return s.city===pois[origIdx].city});dMap.setActive(filteredIdx);return}
-   if(!isMob()&&!moscow){var ll=s?[s.lng,s.lat]:null,near=ll?[ll]:[pts[si]||pts[0]];if(!seoul){if(si>0)near.push(pts[si-1]);if(si<pts.length-1)near.push(pts[si+1])}dMap.view(near,{pad:.22,minSpan:isC?4:seoul?.18:Math.max(routeSpan(near),2),dur:900})}}
-  function reset(){outT=setTimeout(function(){if(!dMap||gen!==detailMapGen)return;on=-1;$$('.st-c',view).forEach(function(c){c.classList.remove('on')});dMap.setActive(-1);dMap.rings=0;$('#dmapcap').textContent=cap0;var dest=moscow?focusPts:framePts;dMap.view(dest,{pad:moscow?[.18,.18,.2,.18]:fitAll.pad,minSpan:moscow?0:fitAll.minSpan,dur:900,linear:moscow})},260)}
+   if(osmOK){var p=pois[si];$('#dmapcap').textContent=p?p.city:'首尔';dMap.setActive(si);return}
+   if(area)return;var s=t.stops[si];$('#dmapcap').textContent=s?s.city:'';dMap.setActive(si);
+   if(!isMob()&&!moscow){var ll=s?[s.lng,s.lat]:null,near=ll?[ll]:[pts[si]||pts[0]];if(si>0)near.push(pts[si-1]);if(si<pts.length-1)near.push(pts[si+1]);dMap.view(near,{pad:.22,minSpan:isC?4:Math.max(routeSpan(near),2),dur:900})}}
+  function reset(){outT=setTimeout(function(){if(!dMap||gen!==detailMapGen)return;on=-1;$$('.st-c',view).forEach(function(c){c.classList.remove('on')});dMap.setActive(-1);dMap.rings=0;$('#dmapcap').textContent=osmOK?'首尔':cap0;var dest=osmOK?cityPts:moscow?focusPts:framePts;dMap.view(dest,{pad:moscow?[.18,.18,.2,.18]:fitAll.pad,minSpan:osmOK?minS:moscow?0:fitAll.minSpan,dur:900,linear:moscow})},260)}
   $$('.st-c',view).forEach(function(c){c.addEventListener('mouseenter',function(){lightUp(c)});c.addEventListener('focus',function(){lightUp(c)});c.addEventListener('click',function(e){if(e.target.closest('a'))return;lightUp(c)});c.addEventListener('mouseleave',reset);c.addEventListener('blur',reset)});
   // hovering a photo group heading lights its place too
   $$('.tp-g h3[data-place]',view).forEach(function(hd){var names=(pois||t.stops).map(function(s){return s.city});var j=names.indexOf(hd.getAttribute('data-place'));if(j<0)return;var c=$('.st-c[data-stop="'+j+'"]',view);if(!c)return;hd.addEventListener('mouseenter',function(){lightUp(c)});hd.addEventListener('mouseleave',reset)});
@@ -2111,9 +2339,10 @@ function renderCountry(view,name){
   '</div>'+footHTML()+'</section>';
  view.innerHTML=h;markLoaded(view);reveal(view);
  $('#dtitle').textContent=name;
+ var bk2=$('.back');if(bk2){var lh2='#/trips';try{lh2=sessionStorage.getItem('fp-index')||'#/trips'}catch(e){}bk2.setAttribute('href',lh2)}
  $('#dprev').setAttribute('href','#/country/'+encodeURIComponent(prev));$('#dprev .lbl').textContent=prev;
  $('#dnext').setAttribute('href','#/country/'+encodeURIComponent(next));$('#dnext .lbl').textContent=next;
- wireLightboxThumbs(view,function(el){openLB(g.ph.map(function(p){var t=g.trips.filter(function(x){return x.photos.indexOf(p)>=0})[0];return {p:p,a:t?t.title:name,b:p.place}}),+el.getAttribute('data-lbi'))},false);
+ wireLightboxThumbs(view,function(el){openLB(g.ph.map(function(p){var t=g.trips.filter(function(x){return x.photos.indexOf(p)>=0})[0];return {p:p,a:t?t.title:name,b:p.place,d:yearsTxt(g)}}),+el.getAttribute('data-lbi'))},false);
  var box=$('#cmap',view),stops=[],seen={};
  g.trips.forEach(function(t){t.stops.forEach(function(s){var c=s.country||(t.countries.length===1?t.countries[0]:'');if(name==='中国'&&t.id==='china-diary')c='中国';if(c===name&&!seen[s.city]){seen[s.city]=1;stops.push(s)}})});
  var gen=++detailMapGen;
@@ -2375,7 +2604,7 @@ var LB={list:[],i:0};
 function openLB(list,i){LB.list=list;LB.i=i||0;var lb=$('#lb');lb.classList.add('open');document.documentElement.style.overflow='hidden';showLB();duck(true)}
 function closeLB(){$('#lb').classList.remove('open');document.documentElement.style.overflow='';duck(false)}
 function showLB(){var it=LB.list[LB.i];if(!it)return;var im=$('#lb img');im.classList.remove('ld');var n=new Image();n.onload=function(){im.src=n.src;im.alt=it.b||'';requestAnimationFrame(function(){im.classList.add('ld')})};n.src=it.p.src;
- $('#lb .cap').innerHTML='<b>'+esc(it.a||'')+'</b>'+esc(it.b||'')+'<span>'+(LB.i+1)+' / '+LB.list.length+'</span>';
+ $('#lb .cap').innerHTML='<b>'+esc(it.a||'')+'</b>'+esc(it.b||'')+'<span>'+(LB.i+1)+' / '+LB.list.length+'</span>'+(it.d?'<span class="d">'+esc(it.d)+'</span>':'');
  [LB.i+1,LB.i-1].forEach(function(j){var x=LB.list[(j+LB.list.length)%LB.list.length];if(x){var q=new Image();q.src=x.p.src}})}
 function lbStep(d){if(!LB.list.length)return;LB.i=(LB.i+d+LB.list.length)%LB.list.length;showLB()}
 function initLB(){var lb=$('#lb');$('.x',lb).onclick=closeLB;$('.pv',lb).onclick=function(e){e.stopPropagation();lbStep(-1)};$('.nv',lb).onclick=function(e){e.stopPropagation();lbStep(1)};
@@ -2412,15 +2641,15 @@ function tryStart(){if(MU.on||MU.trying)return;var a=ensureAudio();MU.trying=tru
  var ok=function(){MU.trying=false;MU.on=true;MU.want=false;disarm();fadeTo(musicTarget(),2000);updMusic()};
  if(p&&p.then)p.then(ok,function(){MU.trying=false;try{a.pause()}catch(_){}});else ok()}
 /* ---------- router ---------- */
-var homeY=0,curRoute=null,navJump=false,lastTripKey='fp-last-trip-v1',resumeAfterRoute=null,progressSaveTimer=0;
+var homeY=0,idxY=0,curRoute=null,navJump=false,lastTripKey='fp-last-trip-v1',resumeAfterRoute=null,progressSaveTimer=0;
 function readTripProgress(){try{return JSON.parse(localStorage.getItem(lastTripKey)||'null')}catch(e){return null}}
 function saveTripProgress(){if(!curRoute||curRoute.v!=='trip'||scrollY<80)return;var r={id:curRoute.id,y:Math.round(scrollY),label:'继续这段旅行'};
  var cards=$$('.itin-d');for(var i=0;i<cards.length;i++){if(cards[i].getBoundingClientRect().top<innerHeight*.55){var cue=cards[i].querySelector('h3')||cards[i].querySelector('.itin-k');r.label=cue?cue.textContent:'继续这段旅行'}}
  try{localStorage.setItem(lastTripKey,JSON.stringify(r))}catch(e){}
 }
 function refreshResume(){var b=$('#resumeJourney');if(!b)return;var p=readTripProgress(),t=p&&BYID[p.id];b.hidden=!(t&&curRoute&&curRoute.v==='home');if(t)b.textContent='继续上次 · '+t.title+(p.label&&p.label!=='继续这段旅行'?' · '+p.label:'')}
-var ALIAS={trips:'y2026',again:'again',places:'again',archive:'archive',countries:'archive',globe:'globe',earth:'globe',map:'globe',intro:'globe'};
-function parse(){var h=location.hash.replace(/^#\/?/,'');var m=h.match(/^trip\/([^\/]+)(?:\/(\d+))?/);if(m){var tid=decodeURIComponent(m[1]);if(tid==='china')tid='china-diary';return {v:'trip',id:tid,day:m[2]?+m[2]:0}}
+var ALIAS={again:'again',places:'again',archive:'archive',countries:'archive',globe:'globe',earth:'globe',map:'globe',intro:'globe'};
+function parse(){var h=location.hash.replace(/^#\/?/,'');if(/^trips(\?|$)/.test(h))return {v:'trips'};var m=h.match(/^trip\/([^\/]+)(?:\/(\d+))?/);if(m){var tid=decodeURIComponent(m[1]);if(tid==='china')tid='china-diary';return {v:'trip',id:tid,day:m[2]?+m[2]:0}}
  var c=h.match(/^country\/(.+)$/);if(c){var nm;try{nm=decodeURIComponent(c[1])}catch(e){nm=c[1]}return {v:'country',id:nm}}
  if(/^china/.test(h)||/^trip\/china(\/|$)/.test(h))return {v:'trip',id:'china-diary'};var an=h&&!/^trip\//.test(h)?h:'';if(an&&ALIAS[an])an=ALIAS[an];return {v:'home',anchor:an}}
 function cleanup(){routeGen++;if($('#lb').classList.contains('open'))closeLB();homeIO.forEach(function(o){o.disconnect()});homeIO=[];dIO.forEach(function(o){o.disconnect()});dIO=[];
@@ -2439,13 +2668,16 @@ function route(first){
  var r=fixRoute(parse()),view=$('#view');
  if(curRoute&&curRoute.v==='home'&&r.v==='home'&&!r.anchor&&!location.hash.replace(/^#\/?/,'')){window.scrollTo(0,0)}
  if(curRoute&&curRoute.v==='home'&&r.v!=='home')homeY=scrollY;
+ if(curRoute&&curRoute.v==='trips'&&r.v!=='trips')idxY=scrollY;
  if(curRoute&&r.v==='home'&&curRoute.v==='home'){if(r.anchor)scrollToId(r.anchor);return}
  var jump=navJump;navJump=false;
  var go=function(){cleanup();
-  document.body.classList.toggle('is-detail',r.v!=='home');
+  document.body.classList.toggle('is-detail',r.v!=='home'&&r.v!=='trips');
+  document.body.classList.toggle('is-index',r.v==='trips');
   try{
    if(r.v==='trip'){renderDetail(view,r.id);window.scrollTo(0,0);document.title=(BYID[r.id]?BYID[r.id].title+' · ':'')+'旅行日志'}
    else if(r.v==='country'){renderCountry(view,r.id);window.scrollTo(0,0);document.title=r.id+' · 旅行日志'}
+   else if(r.v==='trips'){renderIndex(view);document.title='全部旅行 · 旅行日志';window.scrollTo(0,curRoute&&(curRoute.v==='trip'||curRoute.v==='country')?idxY:0)}
    else{renderHome(view);document.title='旅行日志';
     if(r.anchor&&!document.getElementById(r.anchor)){cleanup();view.innerHTML=missHTML();document.body.classList.add('is-detail');window.scrollTo(0,0)}
     else if(r.anchor&&(jump||!curRoute||curRoute.v==='home'||!homeY)){var an=r.anchor;requestAnimationFrame(function(){scrollToId(an,true)})}
@@ -2480,10 +2712,24 @@ function onScroll(){
   $('#progress').style.transform='scaleX('+(H>0?y/H:0)+')';
   var top=$('#top');top.classList.toggle('solid',y>innerHeight*0.6||(document.body.classList.contains('is-detail')&&y>innerHeight*0.5));
   top.classList.toggle('show-title',document.body.classList.contains('is-detail')&&y>innerHeight*0.7);
-  if(!document.body.classList.contains('is-detail')){var secs=['globe','map','y2026','y2025','y2024','again','archive'],on='';secs.forEach(function(s){var el=document.getElementById(s);if(el&&el.getBoundingClientRect().top<innerHeight*.5)on=s});$$('.nav a').forEach(function(a){var k=a.getAttribute('data-sec');a.classList.toggle('on',k===on||(k==='trips'&&/^y/.test(on)))})}
+  if(document.body.classList.contains('is-index')){$$('.nav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#/trips')})}
+  if(!document.body.classList.contains('is-detail')&&!document.body.classList.contains('is-index')){var secs=['globe','map','y2026','y2025','y2024','again','archive'],on='';secs.forEach(function(s){var el=document.getElementById(s);if(el&&el.getBoundingClientRect().top<innerHeight*.5)on=s});$$('.nav a').forEach(function(a){var k=a.getAttribute('data-sec');a.classList.toggle('on',k===on||(k==='trips'&&/^y/.test(on)))})}
   if(curRoute&&curRoute.v==='trip'){clearTimeout(progressSaveTimer);progressSaveTimer=setTimeout(saveTripProgress,450)}
  });
 }
+
+
+/* ---------- toast & share ---------- */
+var toastT=0;
+function toast(msg){var el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.className='toast';document.body.appendChild(el)}el.textContent=msg;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){el.classList.remove('on')},2400)}
+function shareTrip(btn){
+ var url=location.href,title=(btn&&btn.getAttribute('data-share'))||document.title;
+ try{if(navigator.share&&isMob()){navigator.share({title:title,text:title,url:url}).catch(function(){});return}}catch(e){}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){toast('链接已复制，可以发给家人了')},function(){toast('复制失败，地址栏里的链接也可以直接分享')})}
+ else toast('复制浏览器地址栏即可分享')
+}
+function focusIndexSearch(){var q=document.getElementById('idxQ');if(q){q.focus();q.select();return true}return false}
+function initShare(){document.addEventListener('click',function(e){var b=e.target.closest('[data-share]');if(!b)return;e.preventDefault();shareTrip(b)})}
 
 /* ---------- init ---------- */
 function init(){
@@ -2491,12 +2737,13 @@ function init(){
  var q=new URLSearchParams(location.search),storyURL=q.get('story')||'data/trips-story.json';
  Promise.all([J('public/data/trips.json'),J('public/data/places.json'),J(storyURL).catch(function(){return {trips:[]}}),J('public/v9/world.topo.json').then(function(t){return topojson.feature(t,t.objects.c)}),null]).then(function(r){
   WORLD=prepGeo(r[3]);build(r[0],r[1],r[2]);
-  initLB();initMusic();
+  initLB();initMusic();initShare();
   window.addEventListener('hashchange',function(){try{route(false)}catch(err){console.error(err);$('#view').innerHTML=errHTML()}});
   window.addEventListener('error',function(e){console.error('[fp]',e.message)});
   window.addEventListener('scroll',onScroll,{passive:true});
   var scrC=0,de=document.documentElement;window.addEventListener('scroll',function(){if(!scrC)de.classList.add('scr');clearTimeout(scrC);scrC=setTimeout(function(){scrC=0;de.classList.remove('scr')},160)},{passive:true});
   var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){[ovMap,dMap].concat(homeMaps).forEach(function(m){if(m&&m.el.clientWidth)m.resize()});if(globeCtl)globeCtl.resize()},200)});
+  var tsEl=$('#tripSearch');if(tsEl)tsEl.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();var v=tsEl.value.trim();location.hash='#/trips'+(v?'?q='+encodeURIComponent(v):'')}});
   document.addEventListener('click',function(e){var st=e.target.closest('#searchToggle');if(st){e.preventDefault();var panel=$('#tripSearchPanel'),open=st.getAttribute('aria-expanded')==='true';st.setAttribute('aria-expanded',String(!open));panel.classList.toggle('open',!open);panel.setAttribute('aria-hidden',String(open));if(!open)$('#tripSearch').focus();return}var r=e.target.closest('[data-rand]');if(r){e.preventDefault();randomDay();return}var s=e.target.closest('[data-scroll]');if(s){e.preventDefault();scrollToId(s.getAttribute('data-scroll'))}
    var tripTarget=e.target.closest('[data-trip-target]');if(tripTarget){e.preventDefault();var anchor=$('#'+tripTarget.getAttribute('data-trip-target'));if(anchor)anchor.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});return}
    var resume=e.target.closest('#resumeJourney');if(resume){e.preventDefault();var p=readTripProgress();if(p&&BYID[p.id]){if(curRoute&&curRoute.v==='trip'&&curRoute.id===p.id)window.scrollTo({top:p.y,behavior:RM?'auto':'smooth'});else{resumeAfterRoute=p;location.hash='#/trip/'+p.id}}return}
@@ -2505,6 +2752,8 @@ function init(){
    if($('#sheet').classList.contains('open')&&!e.target.closest('#sheet'))closeSheet()});
   document.addEventListener('keydown',function(e){if(e.metaKey||e.ctrlKey||e.altKey)return;var lb=$('#lb').classList.contains('open');if(e.key==='Escape'&&$('#sheet').classList.contains('open')){closeSheet();return}
    if(lb){if(e.key==='Escape')closeLB();else if(e.key==='ArrowRight')lbStep(1);else if(e.key==='ArrowLeft')lbStep(-1);return}
+   var typing=e.target&&e.target.closest&&e.target.closest('input,textarea,select');
+   if(e.key==='/'&&!typing&&!document.body.classList.contains('is-detail')){e.preventDefault();if(curRoute&&curRoute.v==='trips')focusIndexSearch();else location.hash='#/trips?focus=1';return}
    if(document.body.classList.contains('is-detail')){if(e.key==='Escape'){location.hash='#/'}else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var nx=$(e.key==='ArrowRight'?'#dnext':'#dprev');if(nx)location.hash=nx.getAttribute('href')}}});
   try{route(true)}catch(err){console.error(err);$('#view').innerHTML=errHTML()}
   setTimeout(function(){$('#veil').classList.add('gone')},60);
