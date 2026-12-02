@@ -52,6 +52,8 @@ var IC={
  people:'<circle cx="9" cy="8" r="2.6"/><path d="M4 19c.4-3.2 2.4-5 5-5s4.6 1.8 5 5"/><circle cx="16.5" cy="9" r="2.1"/><path d="M15.2 14.2c2.4-.3 4.3 1.3 4.8 4.3"/>',
  shuffle:'<path d="M3 7h3.5c4.5 0 5.5 10 11 10H21M3 17h3.5c1.9 0 3.1-1.6 4.1-3.6M13.5 9.6c1-1.5 2.2-2.6 4-2.6H21M18.5 4.5 21 7l-2.5 2.5M18.5 14.5 21 17l-2.5 2.5"/>',
  arrow:'<path d="M1 4h16M13.5 .8 17 4l-3.5 3.2"/>',
+ search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4 21 21"/>',
+ link:'<path d="M10 13.5a4.2 4.2 0 0 0 6 0l2.4-2.4a4.2 4.2 0 0 0-6-6l-1.2 1.2"/><path d="M14 10.5a4.2 4.2 0 0 0-6 0L5.6 12.9a4.2 4.2 0 0 0 6 6l1.2-1.2"/>',
  left:'<path d="M15 5l-7 7 7 7"/>',right:'<path d="M9 5l7 7-7 7"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>'
 };
 function icon(n,cls){var vb=n==='arrow'?'0 0 18 8':'0 0 24 24';return '<svg class="'+(cls||'')+'" viewBox="'+vb+'" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[n]+'</svg>'}
@@ -178,10 +180,8 @@ function loadSeoulOSM(){
 }
 function cityMinSpan(t){
  var pts = mapPts(t);
- if(!pts || !pts.length || pts.length < 2) return 0.1;
+ if(!pts || !pts.length) return 0.12;
  var b = bboxOf(pts);
- var w = b[1][0] - b[0][0];
- var h = b[1][1] - b[0][1];
- var span = Math.max(w, h);
- return span < 0.055 ? 0.055 : 0;
+ var span = Math.max(b[1][0] - b[0][0], b[1][1] - b[0][1]);
+ return Math.max(0.06, span * 1.2);
 }

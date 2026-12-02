@@ -15,7 +15,7 @@ function FlatMap(el,opt){
  this.gOver=this.svg.append('g');this.gSeaL=this.gOver.append('g');this.gCty=this.gOver.append('g');this.ctxG=this.gOver.append('g');this.gRoute=this.gOver.append('g');this.gDots=this.gOver.append('g');this.gLbl=this.gOver.append('g');
  this.resize();
 }
-var LAND_STYLE={n:['#1B1814','rgba(201,162,122,.12)'],v:['#5A4A38','rgba(237,230,218,.32)'],hl:['#6E5A44','rgba(237,230,218,.40)'],p:['#1A1714','rgba(237,230,218,.08)'],pv:['#5A4A38','rgba(237,230,218,.32)']};
+var LAND_STYLE={n:['#1B1814','rgba(201,162,122,.2)'],v:['#5A4A38','rgba(237,230,218,.32)'],hl:['#6E5A44','rgba(237,230,218,.40)'],p:['#1A1714','rgba(237,230,218,.08)'],pv:['#5A4A38','rgba(237,230,218,.32)']};
 FlatMap.prototype.resize=function(){
  var el=this.el,W=el.clientWidth||300,H=el.clientHeight||200,o=this.opt;this.W=W;this.H=H;
  this.dpr=Math.min(1.5,window.devicePixelRatio||1);this.cv.width=Math.round(W*this.dpr);this.cv.height=Math.round(H*this.dpr);this.cv.style.width=W+'px';this.cv.style.height=H+'px';
@@ -133,7 +133,7 @@ FlatMap.prototype.setRoutes=function(routes,stops){this.opt.routes=routes;this.o
  var self=this;this.routeEls=routes.map(function(r){var g={ghost:self.opt.ghost?self.gRoute.append('path').attr('class','mp-route ghost'):null,line:/\bleg\b/.test(r.cls)?self.gRoute.append('path').attr('class','mp-route '+r.cls):self.gRoute.append('path').attr('class','mp-route '+(r.cls||'tg')).attr('pathLength',1).style('stroke-dasharray','1 1').style('stroke-dashoffset',1)};return g});
  // unique dots by city
  var u={};this.dots=[];(stops||[]).forEach(function(s,i){var key=s.city;if(u[key]){u[key].idx.push(i);return}var d={city:s.city,ll:[s.lng,s.lat],idx:[i],cls:s.cls||'',lbl:s.label!==false};u[key]=d;self.dots.push(d)});
- this.dots.forEach(function(d){d.c=self.gDots.append('circle').attr('r',3.2).attr('class','mp-dot '+d.cls);if(self.opt.onStop){d.c.attr('tabindex',0).attr('role','button').attr('aria-label','查看 '+d.city).style('cursor','pointer').on('click',function(){self.opt.onStop(d.city,d.idx[0])}).on('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();self.opt.onStop(d.city,d.idx[0])}})}if(d.lbl)d.t=self.gLbl.append('text').attr('class','mp-lbl').text(d.city)});
+ this.dots.forEach(function(d){d.c=self.gDots.append('circle').attr('r',3.2).attr('class','mp-dot '+d.cls);if(self.opt.onStop){var nd=d.c.node();nd.setAttribute('tabindex','0');nd.setAttribute('role','button');nd.setAttribute('aria-label','查看 '+d.city);nd.style.cursor='pointer';nd.addEventListener('click',function(){self.opt.onStop(d.city,d.idx[0])});nd.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();self.opt.onStop(d.city,d.idx[0])}})}if(d.lbl)d.t=self.gLbl.append('text').attr('class','mp-lbl').text(d.city)});
  this.pulse=this.gDots.append('circle').attr('class','mp-pulse').attr('r',12).attr('display','none');
  this.ringsG=this.gDots.append('g');
  this.renderOver()};
@@ -184,153 +184,59 @@ FlatMap.prototype.renderOver=function(){
    boxes.push(r);self.gSeaL.append('text').attr('class','mp-sealbl').attr('x',p[0]).attr('y',p[1]).text(s.n)})}
 };
 function cityLabelLayout(dots, active, W, H) {
-  var fs = 13, activeFs = 15;
-  var M = 14;
-  var leaderMax = 55;
+  // Greedy placement over 16 directions x 5 distances, a short leader for every label that
+  // has to step away from its dot, and a hard rule: never stack two labels on top of each other.
+  var fs = 13.5, activeFs = 15.5, M = 10, pad = 4;
   if (!dots.length) return [];
-  
-  var candidates = [
-    [1, 0, 'start', 10, 0],
-    [-1, 0, 'end', -10, 0],
-    [0, -1, 'middle', 0, -11],
-    [0, 1, 'middle', 0, 19],
-    [1, -1, 'start', 7, -8],
-    [1, 1, 'start', 7, 15],
-    [-1, -1, 'end', -7, -8],
-    [-1, 1, 'end', -7, 15]
-  ];
-  
-  function rectFor(d, c) {
-    var on = d.idx.indexOf(active) >= 0;
-    var f = on ? activeFs : fs;
-    var w = textW(d.city, f, 0.08);
-    var h = f + 2;
-    
-    // Position text at exact point offset
-    var textX = d.p[0] + c[3];
-    var textY = d.p[1] + c[4];
-    
-    // Calculate box origin based on anchor
-    var x0 = c[2] === 'start' ? textX : 
-             c[2] === 'end' ? textX - w : 
-             textX - w / 2;
-    
-    // Box should be [y - h/2, y + h/2] with dominant-baseline="middle"
-    var y0 = textY - h / 2;
-    var y1 = textY + h / 2;
-    
-    return {
-      box: [x0, y0, x0 + w, y1],
-      anchor: c[2],
-      fontSize: f,
-      textX: textX,
-      textY: textY,
-      leader: [d.p, [c[2] === 'start' ? x0 : 
-                      c[2] === 'end' ? x0 + w : 
-                      textX, textY]]
-    };
+  function textLen(s, f) {
+    var w = 0;
+    for (var i = 0; i < s.length; i++) w += /[\u3000-\u9fff\uac00-\ud7af]/.test(s[i]) ? 1 : 0.56;
+    return w * f;
   }
-  
-  function leaderLength(r) {
-    if (!r.leader) return 0;
-    var a = r.leader[0], b = r.leader[1];
-    return Math.hypot(a[0] - b[0], a[1] - b[1]);
+  var dirs = [[1,0],[-1,0],[0,-1],[0,1],[1,-1],[1,1],[-1,-1],[-1,1],
+              [1,-.45],[-1,-.45],[1,.45],[-1,.45],[.35,-1],[-.35,-1],[.35,1],[-.35,1]];
+  var dists = [8, 14, 21, 30, 40];
+  function boxFor(d, f, dx, dy, dist) {
+    var w = textLen(d.city, f), h = f + 3;
+    var cx = d.p[0] + dx * (dist + 8), cy = d.p[1] + dy * (dist * 0.62 + 8);
+    var x0 = dx > 0 ? cx : dx < 0 ? cx - w : cx - w / 2;
+    var y0 = cy - h / 2;
+    return { b: [x0 - pad, y0 - pad, x0 + w + pad, y0 + h + pad], x: cx, y: cy,
+             anchor: dx > 0 ? 'start' : dx < 0 ? 'end' : 'middle',
+             lead: Math.hypot(cx - d.p[0], cy - d.p[1]) };
   }
-  
-  function inside(r) {
-    return r.box[0] >= M && r.box[2] <= W - M && 
-           r.box[1] >= M && r.box[3] <= H - M - 20;
-  }
-  
-  function boxesOverlap(b1, b2) {
-    return !(b1[2] <= b2[0] || b1[0] >= b2[2] || 
-             b1[3] <= b2[1] || b1[1] >= b2[3]);
-  }
-  
-  var placed = [];
-  var res = [];
-  
-  // Sort by priority (active first) and then by marker position
-  var sorted = dots.slice().sort(function(a, b) {
-    var ao = a.idx.indexOf(active) >= 0 ? 0 : 1;
-    var bo = b.idx.indexOf(active) >= 0 ? 0 : 1;
-    if (ao !== bo) return ao - bo;
-    return a.p[1] - b.p[1] || a.p[0] - b.p[0];
+  function hit(b, bx) { return !(b[2] <= bx[0] || b[0] >= bx[2] || b[3] <= bx[1] || b[1] >= bx[3]); }
+  var placed = [], res = [];
+  var dotBoxes = dots.map(function (d) { return [d.p[0] - 4, d.p[1] - 4, d.p[0] + 4, d.p[1] + 4]; });
+  var order = dots.slice().sort(function (a, b) {
+    var ao = a.idx.indexOf(active) >= 0 ? 0 : 1, bo = b.idx.indexOf(active) >= 0 ? 0 : 1;
+    return ao - bo || a.p[1] - b.p[1] || a.p[0] - b.p[0];
   });
-  
-  // Try multiple passes with different starting orders
-  var bestResult = [];
-  var bestPlacedCount = 0;
-  
-  for (var pass = 0; pass < 3; pass++) {
-    placed = [];
-    var currentResult = [];
-    
-    for (var i = 0; i < sorted.length; i++) {
-      var d = sorted[i];
-      var on = d.idx.indexOf(active) >= 0;
-      var best = null;
-      var bestScore = Infinity;
-      var bestOverlaps = Infinity;
-      
-      for (var j = 0; j < candidates.length; j++) {
-        var r = rectFor(d, candidates[j]);
-        var len = leaderLength(r);
-        
-        // Hard constraints
-        if (len > leaderMax) continue;
-        if (!inside(r)) continue;
-        
-        // Check overlaps
-        var overlaps = 0;
-        for (var k = 0; k < placed.length; k++) {
-          if (boxesOverlap(r.box, placed[k].box)) {
-            overlaps++;
-          }
+  order.forEach(function (d) {
+    var on = d.idx.indexOf(active) >= 0, f = on ? activeFs : fs, own = dots.indexOf(d);
+    var best = null, bs = 1e9;
+    for (var di = 0; di < dirs.length; di++) {
+      for (var li = 0; li < dists.length; li++) {
+        var c = boxFor(d, f, dirs[di][0], dirs[di][1], dists[li]);
+        var s = c.lead * 0.3;
+        if (c.b[0] < M || c.b[2] > W - M || c.b[1] < M || c.b[3] > H - M) s += 60;
+        for (var pi = 0; pi < placed.length; pi++) if (hit(c.b, placed[pi])) { s += 400; break; }
+        for (var j = 0; j < dotBoxes.length; j++) {
+          if (!hit(c.b, dotBoxes[j])) continue;
+          s += j === own ? 40 : 25; // never print over a marker, least of all its own
+          break;
         }
-        
-        // Score prioritizes no overlap, then shorter leader
-        var score = overlaps * 1000 + len;
-        
-        if (score < bestScore) {
-          bestScore = score;
-          bestOverlaps = overlaps;
-          best = r;
-        }
+        if (s < bs) { bs = s; best = c; }
       }
-      
-      if (best && bestOverlaps === 0) {
-        placed.push(best);
-        currentResult.push({
-          city: d.city,
-          idx: d.idx,
-          point: d.p,
-          x: best.textX,
-          y: best.textY,
-          anchor: best.anchor,
-          box: best.box,
-          leader: best.leader,
-          fontSize: best.fontSize,
-          active: on
-        });
-      }
+      if (bs < 1) break;
     }
-    
-    if (currentResult.length > bestPlacedCount) {
-      bestPlacedCount = currentResult.length;
-      bestResult = currentResult;
-    }
-    
-    // Rotate candidates for next pass
-    candidates.unshift(candidates.pop());
-    // Reverse sorted order for variety
-    sorted.reverse();
-  }
-  
-  // Sort final result
-  return bestResult.sort(function(a, b) {
-    var ao = a.idx.indexOf(active) >= 0 ? 0 : 1;
-    var bo = b.idx.indexOf(active) >= 0 ? 0 : 1;
+    if (!best || bs >= 400) return; // no clean spot: skip rather than print over a neighbour
+    placed.push(best.b);
+    res.push({ city: d.city, idx: d.idx, point: d.p, x: best.x, y: best.y, anchor: best.anchor,
+               box: best.b, leader: [d.p, [best.x, best.y]], fontSize: f, active: on });
+  });
+  return res.sort(function (a, b) {
+    var ao = a.active ? 0 : 1, bo = b.active ? 0 : 1;
     return ao - bo || a.box[1] - b.box[1] || a.box[0] - b.box[0];
   });
 }
@@ -352,8 +258,9 @@ FlatMap.prototype.renderCityDiagram = function() {
     var on = d.idx.indexOf(self.active) >= 0;
     var past = self.active >= 0 && Math.min.apply(null, d.idx) <= self.active;
     d.c.style('opacity', o.dotSet && !o.dotSet[d.city] ? 0 : 1);
-    d.c.attr('cx', p[0]).attr('cy', p[1]).attr('r', on ? 5 : (o.dotR || 3.4))
+    d.c.attr('cx', p[0]).attr('cy', p[1]).attr('r', on ? 5.4 : (o.dotR || 4))
          .attr('class', 'mp-dot ' + (on ? 'cur' : (o.progress && self.active >= 0 ? (past ? 'past' : '') : d.cls)));
+    d.c.style('fill', on ? '#E8C795' : '#C9A27A').style('stroke', '#12100E').style('stroke-width', '1.8');
     if (d.t) d.t.style('opacity', 0);
   });
   if (this.pulse) this.pulse.attr('display', 'none');
@@ -365,13 +272,13 @@ FlatMap.prototype.renderCityDiagram = function() {
   var layoutData = cityLabelLayout((this.dots || []).filter(function(d){ return d.t; }), this.active, W, H);
   this.cityLayout = layoutData;
   var gCity = this.gLbl.append('g').attr('class', 'mp-city-labels');
-  layoutData.forEach(function(item) {
-    gCity.append('line')
-      .attr('x1', item.leader[0][0])
-      .attr('y1', item.leader[0][1])
-      .attr('x2', item.leader[1][0])
-      .attr('y2', item.leader[1][1])
-      .attr('class', 'mp-city-leader');
+  layoutData.forEach(function (item) {
+    var ld = item.leader[0], lt = item.leader[1];
+    if (Math.hypot(lt[0] - ld[0], lt[1] - ld[1]) > 13) {
+      gCity.append('line')
+        .attr('x1', ld[0]).attr('y1', ld[1]).attr('x2', lt[0]).attr('y2', lt[1])
+        .attr('class', 'mp-city-leader');
+    }
     gCity.append('text')
       .attr('x', item.x)
       .attr('y', item.y)
@@ -387,7 +294,7 @@ FlatMap.prototype.paintCityDiagram = function() {
   if (!c) return;
   if (!this.cityGeo) throw new Error('paintCityDiagram: cityGeo not initialized');
   c.setTransform(1, 0, 0, 1, 0, 0);
-  c.fillStyle = '#171512';
+  c.fillStyle = '#12100E';
   c.fillRect(0, 0, this.cv.width, this.cv.height);
   var m = this.m, t0 = this.t0;
   var K = T.k * m;
@@ -396,27 +303,38 @@ FlatMap.prototype.paintCityDiagram = function() {
   var vx0 = -X / K, vy0 = -Y / K;
   var vx1 = (W - X) / K, vy1 = (H - Y) / K;
   c.setTransform(dpr * K, 0, 0, dpr * K, dpr * X, dpr * Y);
-  var metrics = {waterFills:0,roadStrokes:0,riverStrokes:0,coastStrokes:0,hanVisible:false,ids:[]};
-  var rows = this.cityGeo;
+  c.lineJoin = 'round';
+  c.lineCap = 'round';
+  var rows = this.cityGeo, waters = [], coasts = [], rivers = [], roads = [];
   for (var i = 0; i < rows.length; i++) {
     var r = rows[i];
     if (r.b[1][0] < vx0 || r.b[0][0] > vx1 || r.b[1][1] < vy0 || r.b[0][1] > vy1) continue;
-    if (r.kind === 'water') {
-      var name = (r.name || '').toLowerCase();
-      var isHan = /han river|hangang|한강/.test(name);
-      if (isHan || !/(river|stream|canal|drain|pond|reservoir|basin)/.test(name)) {
-        c.fillStyle = isHan ? '#403528' : '#28241e';
-        c.fill(r.p);metrics.waterFills++;if(isHan)metrics.hanVisible=true;if(r.id)metrics.ids.push(r.id);
-      }
-    } else if (r.kind === 'coast') {
-      c.strokeStyle = 'rgba(201,162,122,.28)';
-      c.lineWidth = 0.8 / K;
-      c.lineJoin = 'round';
-      c.lineCap = 'round';
-      c.stroke(r.p);metrics.coastStrokes++;
-    }
+    if (r.kind === 'water') waters.push(r);
+    else if (r.kind === 'coast') coasts.push(r);
+    else if (r.kind === 'river') rivers.push(r);
+    else if (r.kind === 'road') roads.push(r);
   }
-  this.cityPaintMetrics = metrics;
+  // water first: the Han reads a shade lighter than ponds and reservoirs
+  waters.forEach(function (r) {
+    var nm = (r.name || '').toLowerCase();
+    var han = /han river|hangang|한강/.test(nm);
+    c.fillStyle = han ? '#243440' : '#172026';
+    c.fill(r.p);
+  });
+  // a faint street mesh: enough for the city to read as a city, never loud enough to fight the labels
+  c.strokeStyle = 'rgba(237,230,218,.05)';
+  c.lineWidth = 0.6 / K;
+  roads.forEach(function (r) { if (r.highway !== 'motorway' && r.highway !== 'trunk') c.stroke(r.p); });
+  c.strokeStyle = 'rgba(237,230,218,.1)';
+  c.lineWidth = 1 / K;
+  roads.forEach(function (r) { if (r.highway === 'motorway' || r.highway === 'trunk') c.stroke(r.p); });
+  c.strokeStyle = 'rgba(124,158,174,.34)';
+  c.lineWidth = 0.85 / K;
+  rivers.forEach(function (r) { c.stroke(r.p); });
+  c.strokeStyle = 'rgba(201,162,122,.36)';
+  c.lineWidth = 0.9 / K;
+  coasts.forEach(function (r) { c.stroke(r.p); });
+  this.cityPaintMetrics = { waters: waters.length, roads: roads.length, rivers: rivers.length, coasts: coasts.length };
   this.painted = { k: T.k, x: T.x, y: T.y, t: performance.now() };
   this.cv.style.transform = '';
 };

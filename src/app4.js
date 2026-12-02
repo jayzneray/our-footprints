@@ -45,10 +45,12 @@ function renderDetail(view,id){
  h+='<section class="cover'+(t.cover?'':' nophoto')+(split?' split':'')+'">'+(t.cover?'<div class="kb">'+img(t.cover,{eager:true,alt:title,sizes:split?'(max-width:860px) 100vw, 50vw':'100vw',big:true})+'</div>':'<div class="mapcover" id="mapcover"></div>')+
   '<div class="c"><div><div class="k">'+esc(k)+'</div><h1>'+esc(title)+'</h1>'+(line?'<div class="s">'+esc(line)+'</div>':'')+'</div>'+
   (cm?'<div class="whom '+cm.cls+'"><i></i>'+cm.txt+(dateS?' · '+dateS:'')+'</div>':(dateS?'<div class="whom">'+dateS+'</div>':''))+'</div></section>';
+ if(t.kind==='trip'&&t.dayCount){h+='<div class="facts">'+fact(t.dayCount,'天')+fact(t.nights||0,'晚')+fact(t.cityCount||0,'座城')+fact(t.photos.length,'张照片')+(!isMob()&&t.km?fact(fmtNum(t.km),'公里'):'')+'</div>'}
+ if(t.kind==='trip')h+=timelineHTML(t);
  // places + map
  var places=[],seoul=isSeoulCity(t);
  if(isE)t.visits.forEach(function(v,j){places.push({nm:fmtRange(v.start,v.end),sub:visitWho(v),stop:0,visit:j,link:v.trip})});
- else if(seoul)seoulPois(t).forEach(function(s,j){places.push({nm:s.city,sub:'',stop:j})});
+ else if(seoul)seoulPois(t).filter(function(s){return s.city!=='仁川机场'}).forEach(function(s,j){places.push({nm:s.city,sub:'',stop:j})});
  else if(!isC){var seen={};t.stops.forEach(function(s,j){var key=s.city;if(seen[key]!=null)return;seen[key]=j;places.push({nm:s.city,sub:isC?(s.province||''):(s.area?'':(s.country&&t.countries.length>1?s.country:'')),stop:j})})}
  var start=!isE&&!isC&&!isU&&t.stops.length>2&&t.stops[0].city===t.stops[t.stops.length-1].city?t.stops[0].city:'';
  h+='<nav class="trip-quicknav" aria-label="本次旅行导航"><button type="button" data-trip-target="trip-map">地图</button>'+(days.length?'<button type="button" data-trip-target="trip-days">行程</button>':'')+'<button type="button" data-trip-target="trip-photos">照片</button><button type="button" data-replay-map>重播地图镜头</button></nav>';
@@ -83,75 +85,104 @@ function renderDetail(view,id){
  if(rest.length){h+='<section class="tp-ph" id="trip-photos"><div class="sec-k">照片 · '+rest.length+'</div>'+groups.map(function(g){var head=groups.length>1&&g.nm?'<h3 data-place="'+esc(g.nm)+'">'+esc(g.nm)+'</h3>':(groups.length>1&&g.cn?'<h3 data-country="'+esc(g.cn)+'">'+esc(g.cn)+'</h3>':'');return '<div class="tp-g">'+head+pgHTML(g.ps,ctx)+'</div>'}).join('')+'</section>'}
  else if(days.length)h=h.replace('<section class="itin" id="trip-days">','<section class="itin" id="trip-days"><span id="trip-photos" class="trip-anchor"></span>');
  else h+='<span id="trip-photos" class="trip-anchor"></span>';
- h+='<section class="dfoot"><div class="k">继续看</div><div class="nx">'+nxHTML(prev,'上一站',false)+nxHTML(next,'下一站',true)+'</div><div class="keys">键盘 <kbd>←</kbd><kbd>→</kbd> 切换旅行，<kbd>Esc</kbd> 回到全部</div>'+
+ h+='<section class="dfoot"><div class="k">继续看</div><div class="nx">'+nxHTML(prev,'上一站',false)+nxHTML(next,'下一站',true)+'</div><button class="shbtn" type="button" data-share="'+esc(title)+'">'+icon('link')+'分享这趟旅行</button><div class="keys">键盘 <kbd>←</kbd><kbd>→</kbd> 切换旅行，<kbd>Esc</kbd> 回到全部</div>'+
   '<div style="text-align:center"><button class="rand" data-rand>'+icon('shuffle')+'随便翻一段旅行</button></div>'+footHTML()+'</section>';
  view.innerHTML=h;markLoaded(view);
  $('#dtitle').textContent=title;
+ var bk=$('.back');if(bk){var lh='#/trips';try{lh=sessionStorage.getItem('fp-index')||'#/trips'}catch(e){}bk.setAttribute('href',lh)}
  $('#dprev').setAttribute('href','#/trip/'+prev.id);$('#dprev .lbl').textContent=prev.title;
  $('#dnext').setAttribute('href','#/trip/'+next.id);$('#dnext .lbl').textContent=next.title;
  reveal(view);
- wireLightboxThumbs(view,function(el){focusPhotoPlace(el);openLB(ctx.map(function(p){return {p:p,a:title,b:(CAPS&&CAPS[p.src.replace(/^public\//,'')])||p.place}}),+el.getAttribute('data-lbi'))},true);
+ wireLightboxThumbs(view,function(el){focusPhotoPlace(el);openLB(ctx.map(function(p){return {p:p,a:title,b:(CAPS&&CAPS[p.src.replace(/^public\//,'')])||(p.place&&title.indexOf(p.place)<0?p.place:''),d:dateS}}),+el.getAttribute('data-lbi'))},true);
  setupDetailMap(t,view);
 }
+function stopRange(t,s){
+ var ds=(s.days||[]).filter(function(x){return x>0});if(!ds.length||!t.start||!t.start.length||t.start.length<8)return '';
+ var a=ds[0],b=ds[ds.length-1],da=D(t.start);da.setDate(da.getDate()+a-1);
+ var db=D(t.start);db.setDate(db.getDate()+b-1);
+ function iso(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())}
+ return fmtRange(iso(da),iso(db))}
+function timelineHTML(t){
+ var st=(t.stops||[]).filter(function(x){return !x.area});if(!st.length)return '';
+ var tr=(t.transport||[]).filter(Boolean);
+ var h='<div class="tl-wrap">';
+ if(tr.length)h+='<div class="tl-tr">'+tr.map(function(x){return '<span>'+icon(transIcon(x))+'<em>'+esc(x)+'</em></span>'}).join('')+'</div>';
+ h+='<div class="tl">'+st.map(function(s){
+  var r=stopRange(t,s),n=(s.days||[]).filter(function(x){return x>0}).length;
+  return '<div class="tl-stop"><div class="tl-d">'+esc(r||'')+'</div><div class="tl-c">'+esc(s.city)+'</div>'+(n?'<div class="tl-n">'+n+' 天</div>':'')+'</div>'}).join('')+'</div></div>';
+ return h}
+function fact(v,l){return '<span><b>'+v+'</b><i>'+l+'</i></span>'}
 function tripLine(t){return t.summary||''}
 function routeSpan(p){var b=bboxOf(p);return Math.max(b[1][0]-b[0][0],b[1][1]-b[0][1])}
 function visitWho(v){if(v.who&&WHO[v.who])return WHO[v.who];var n=v.note||'';if(/政兴|兴兴/.test(n))return '兴兴一个人';return '嘉怡一个人'}
 function nxHTML(t,lab,r){var ttl=t.title;var sub=t.visits?'4 次到访':t.moments?'伦敦 · 埃克塞特':t.id==='china-diary'?t.summary:fmtRange(t.start,t.end)+' · '+routeText(t).join(t.unordered?' · ':' — ');
  return '<a href="#/trip/'+t.id+'" class="'+(r?'r':'')+'">'+(t.cover?img(t.cover,{alt:ttl,sizes:'(max-width:860px) 100vw, 50vw'}):'<div class="maparts" data-map="art" data-id="'+t.id+'"></div>')+'<div class="t"><small>'+lab+'</small><b>'+esc(ttl)+'</b><em>'+esc(sub)+'</em></div></a>'}
 var detailMapGen=0;
-function koreaOutlineMap(box){
- var feature=(DETAIL&&DETAIL.features||[]).filter(function(f){return f.properties&&f.properties.name==='韩国'})[0]||null;
- var svg=d3.select(box).append('svg').attr('class','korea-outline').attr('aria-label','韩国地图');
- var g=svg.append('g'),shape=g.append('path').attr('class','korea-outline-shape');
- var W=0,H=0,scale=1,raf=0;
- function transform(){g.attr('transform','translate('+(W/2)+' '+(H/2)+') scale('+scale+') translate('+(-W/2)+' '+(-H/2)+')')}
- function resize(){W=box.clientWidth||300;H=box.clientHeight||300;svg.attr('viewBox','0 0 '+W+' '+H).attr('width',W).attr('height',H);
-  if(feature){var p=d3.geoMercator().fitExtent([[W*.08,H*.04],[W*.92,H*.96]],feature);shape.attr('d',d3.geoPath(p)(feature))}transform()}
- function animate(){cancelAnimationFrame(raf);scale=.84;transform();var t0=performance.now(),from=scale,dur=RM?0:1500;function step(now){var p=dur?Math.min(1,(now-t0)/dur):1,e=1-Math.pow(1-p,3);scale=from+(1-from)*e;transform();if(p<1)raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step)}
- resize();
- return {el:box,opt:{stops:[],countryLabels:false,cityDiagram:false},segP:[],fitAll:null,rings:0,resize:resize,destroy:function(){cancelAnimationFrame(raf);svg.remove()},setRoutes:function(){},setActive:function(){},zoomBy:function(f){scale=Math.max(.7,Math.min(3.5,scale*f));transform()},view:function(pts,o){if(o&&o.instant)return;animate()}};
+// how wide the camera should be when a trip has no route to frame: one city needs a region around it,
+// an "area" trip (Iceland) needs sea around the island, everything else frames its own route.
+function frameMinSpan(t){
+ if(isSeoulCity(t))return cityMinSpan(t);
+ var a=t.stops&&t.stops[0]&&t.stops[0].area;
+ if(a)return 13;
+ if(t.cityCount<2)return 11;
+ return Math.max(2.4,routeSpan(mapPts(t))*1.25);
 }
 function setupDetailMap(t,view){
  if(dMap){try{dMap.destroy()}catch(e){}dMap=null}
- var box=$('#dmapbox',view);if(!box)return;var isC=t.id==='china-diary',isE=!!t.visits,seoul=isSeoulCity(t),moscow=t.id==='2026-moscow-zx',focusPts=mapFocusPts(t),gen=++detailMapGen;
- var pois=seoul?seoulPois(t):null;
- var pts=mapPts(t),framePts=mapFramePts(t),koreaFrame=[[122.4,31.5],[133.5,41.2],[122.4,41.2],[133.5,31.5]],koreaStart=[[118,28],[138,46],[118,46],[138,28]],hl={};tripCountries(t).forEach(function(c){if(c)hl[c]=1});if(isC)t.stops.forEach(function(s){hl[s.province]=1});
+ var box=$('#dmapbox',view);if(!box)return;
+ var isC=t.id==='china-diary',isE=!!t.visits,seoul=isSeoulCity(t),moscow=t.id==='2026-moscow-zx',focusPts=mapFocusPts(t),gen=++detailMapGen;
+ var pois=seoul?seoulPois(t).filter(function(s){return s.city!=='仁川机场'}):null;
+ var pts=mapPts(t),framePts=mapFramePts(t),hl={};tripCountries(t).forEach(function(c){if(c)hl[c]=1});if(isC)t.stops.forEach(function(s){hl[s.province]=1});
  var area=t.stops.length===1&&t.stops[0].area;
- var base=grow(bboxOf(seoul?koreaFrame:framePts),isC?22:area?14:seoul?1.25:t.id==='2026-moscow-zx'?1.35:1.55,isC?38:area?20:seoul?cityMinSpan(t):Math.max(1.2,routeSpan(framePts)*.2));
- var p=isC?Promise.all([loadDetailHi(),loadChina()]):loadDetailHi();
- p.then(function(){
+ var prepare=isC?Promise.all([loadDetailHi(),loadChina()]):seoul?Promise.all([loadDetailHi(),loadSeoulOSM().catch(function(){return null})]):loadDetailHi();
+ prepare.then(function(){
   if(gen!==detailMapGen||!document.body.contains(box))return;
-  dMap=seoul?koreaOutlineMap(box):new FlatMap(box,{base:base,highlight:hl,overlay:null,cityDiagram:false,cityOSM:null,china:isC,kmax:60,lblSize:13.5,ctyAreaMin:isC?900:1800,seaK:.9,dotR:area?0:3.6,progress:false,ghost:false,capH:34,ctxCities:false,countryLabels:true,onStop:function(city,idx){dMap.setActive(idx);$('#dmapcap').textContent=city;var target=$('.tp-g h3[data-place="'+city.replace(/"/g,'\\"')+'"]',view)||$$('.itin-d',view).filter(function(day){return (day.textContent||'').indexOf(city)>=0})[0];if(target)target.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})},ctxAvoid:function(W,H){return [W-56,0,W,136]}});
-  var routes=(isC||!!t.moments||area||seoul)?[]:legRoutes(t).concat(tripRoutes(t,t.lc||'tg'));
+  // A Seoul trip is drawn as a street-level city diagram (coast + Han river + street mesh), not as a
+  // country silhouette: the labelled places are what the trip is actually about.
+  var osmOK=!!(seoul&&SEOUL_OSM);
+  var cityPts=osmOK?pois.map(function(s){return [s.lng,s.lat]}):null;
+  // The projection is fitted to the frame we actually want to see, not to the raw route bbox: otherwise
+  // a one-city trip (Paris) gets a 1-degree base and the kmin clamp zooms it straight into a solid fill.
+  var bMin=isC?40:area?13:isE?7:moscow?Math.max(1.2,routeSpan(framePts)*.8):frameMinSpan(t);
+  var base=osmOK?grow(bboxOf(cityPts),1.35,cityMinSpan(t)):grow(bboxOf(framePts),1.15,bMin);
+  dMap=new FlatMap(box,{base:base,highlight:hl,overlay:null,cityDiagram:osmOK,cityOSM:osmOK?SEOUL_OSM:null,china:isC,kmax:osmOK?80:60,lblSize:13.5,ctyAreaMin:isC?900:1800,seaK:.9,dotR:area?0:(osmOK?4.2:3.6),progress:false,ghost:false,capH:34,ctxCities:false,countryLabels:!isMob()&&!osmOK,onStop:function(city,idx){dMap.setActive(idx);$('#dmapcap').textContent=city;var target=$('.tp-g h3[data-place="'+city.replace(/"/g,'\\"')+'"]',view)||$$('.itin-d',view).filter(function(day){return (day.textContent||'').indexOf(city)>=0})[0];if(target)target.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})},ctxAvoid:function(W,H){return [W-56,0,W,136]}});
+  var routes=(isC||!!t.moments||area||osmOK)?[]:legRoutes(t).concat(tripRoutes(t,t.lc||'tg'));
   if(t.moments)routes=[{pts:tripPts(t),cls:'tg',bend:.1}];
-  var stops=area||seoul?[]:pois?pois.concat(legStops(t).filter(function(s){return !pois.some(function(x){return x.city===s.city})})):t.stops.map(function(s){return {city:s.city,lat:s.lat,lng:s.lng}}).concat(legStops(t));
-  dMap.setRoutes(routes,seoul?[]:stops);
-  var cap0=seoul?'韩国':area?t.countries.join('、'):isE?'4 次':t.cityCount+' 座城';
-  var fitAll={pad:seoul?[.12,.12,.12,.12]:isMob()?[.14,.1,.16,.1]:[.12,.12,.16,.12],minSpan:isC?40:area?9:isE?7:seoul?0:Math.max(1.2,routeSpan(pts)*1.08)};
+  var stops=osmOK?pois.map(function(s){return {city:s.city,lat:s.lat,lng:s.lng}}):(area?[]:t.stops.map(function(s){return {city:s.city,lat:s.lat,lng:s.lng}}).concat(legStops(t)));
+  dMap.setRoutes(routes,stops);
+  var cap0=area?t.countries.join('、'):isE?'4 次':t.cityCount+' 座城';
+  var fitPts=osmOK?cityPts:framePts;
+  var fitPad=isMob()?[.14,.1,.16,.1]:[.12,.12,.16,.12];
+  var minS=isC?40:isE?7:moscow?Math.max(1.2,routeSpan(pts)*1.08):osmOK?cityMinSpan(t):frameMinSpan(t);
+  var fitAll={pad:fitPad,minSpan:minS};
   dMap.fitAll=fitAll;
-  if(seoul){
-   dMap.opt.countryLabels=false;
-   dMap.view(koreaFrame,{pad:fitAll.pad,instant:true});
-   var seoulMove=function(){if(!dMap||gen!==detailMapGen)return;dMap.view(koreaFrame,{pad:fitAll.pad,minSpan:0,dur:RM?0:1500,linear:true});$('#dmapcap').textContent='韩国'};
-  }else if(moscow){
+  if(moscow){
    dMap.view(framePts,{pad:fitAll.pad,minSpan:fitAll.minSpan,instant:true});
    requestAnimationFrame(function(){if(!dMap||gen!==detailMapGen)return;dMap.view(focusPts,{pad:[.18,.18,.2,.18],dur:1050,linear:true})});
-  }else dMap.view(framePts,{pad:fitAll.pad,minSpan:fitAll.minSpan,instant:true});
+  }else dMap.view(fitPts,{pad:fitAll.pad,minSpan:fitAll.minSpan,instant:true});
   setTimeout(function(){if(!dMap||gen!==detailMapGen)return;for(var i=0;i<dMap.segP.length;i++)dMap.animateSeg(i,1,800,250+i*420)},250);
-  $('#dmapcap').textContent=seoul?'韩国':cap0;
-  $$('.zoom button',box).forEach(function(b){b.addEventListener('click',function(){var z=b.getAttribute('data-z');if(z==='in')dMap.zoomBy(1.7);else if(z==='out')dMap.zoomBy(1/1.7);else{dMap.setActive(-1);if(seoul){dMap.opt.countryLabels=false;dMap.setRoutes([],[]);dMap.view(koreaFrame,{pad:fitAll.pad,dur:900,linear:true})}else dMap.view(framePts,{pad:fitAll.pad,minSpan:fitAll.minSpan,dur:900})}})});
-  var replay=$('[data-replay-map]',view);if(replay)replay.addEventListener('click',function(){if(seoul){dMap.opt.countryLabels=false;dMap.setRoutes([],[]);dMap.view(koreaStart,{pad:.12,instant:true});$('#dmapcap').textContent='韩国';requestAnimationFrame(seoulMove)}else if(moscow){dMap.view(framePts,{pad:fitAll.pad,minSpan:fitAll.minSpan,instant:true});requestAnimationFrame(function(){dMap.view(focusPts,{pad:[.18,.18,.2,.18],dur:1050,linear:true})})}else dMap.view(framePts,{pad:fitAll.pad,minSpan:fitAll.minSpan,dur:900})});
+  $('#dmapcap').textContent=osmOK?'首尔':cap0;
+  var fitView=function(dur){
+   if(osmOK)dMap.view(cityPts,{pad:fitPad,minSpan:minS,dur:dur});
+   else if(moscow){dMap.view(framePts,{pad:fitAll.pad,minSpan:fitAll.minSpan,instant:true});requestAnimationFrame(function(){if(dMap&&gen===detailMapGen)dMap.view(focusPts,{pad:[.18,.18,.2,.18],dur:1050,linear:true})})}
+   else dMap.view(fitPts,{pad:fitAll.pad,minSpan:fitAll.minSpan,dur:dur});
+  };
+  $$('.zoom button',box).forEach(function(b){b.addEventListener('click',function(){var z=b.getAttribute('data-z');if(z==='in')dMap.zoomBy(1.7);else if(z==='out')dMap.zoomBy(1/1.7);else{dMap.setActive(-1);fitView(900)}})});
+  var replay=$('[data-replay-map]',view);if(replay)replay.addEventListener('click',function(){
+   dMap.setActive(-1);$('#dmapcap').textContent=osmOK?'首尔':cap0;
+   if(osmOK){dMap.view(grow(bboxOf(cityPts),2.8,0),{pad:fitPad,instant:true});requestAnimationFrame(function(){if(dMap&&gen===detailMapGen)dMap.view(cityPts,{pad:fitPad,minSpan:minS,dur:RM?0:1400})})}
+   else fitView(900)});
   $$('.day-map-link',view).forEach(function(b){b.addEventListener('click',function(){var day=b.closest('.itin-d');focusDayOnMap(day,true)})});
-  var mc=$('#mapcover',view);if(mc){var m2=new FlatMap(mc,{base:grow(bboxOf(pts),isC?22:area?14:seoul?1.4:1.8,isC?38:area?20:seoul?cityMinSpan(t):Math.max(1.6,routeSpan(pts)*.25)),highlight:hl,overlay:null,cityDiagram:false,cityOSM:null,kmax:seoul?80:30,lblSize:15,ctyAreaMin:3000,seaK:1,dotR:area?0:4,pulse:false,ghost:false,ctxCities:false,countryLabels:!seoul});m2.setRoutes(area?[]:seoul?[]:legRoutes(t).concat(tripRoutes(t,t.lc||'tg')),stops);m2.view(pts,{pad:isMob()?[.18,.12,.42,.12]:[.14,.1,.36,.42],minSpan:isC?40:area?9:seoul?cityMinSpan(t):2,instant:true});for(var i=0;i<m2.segP.length;i++)m2.animateSeg(i,1,1000,500+i*700)}
+  var mc=$('#mapcover',view);if(mc){var m2=new FlatMap(mc,{base:osmOK?grow(bboxOf(cityPts),1.35,cityMinSpan(t)):grow(bboxOf(pts),isC?22:area?14:1.8,isC?38:area?20:Math.max(1.6,routeSpan(pts)*.25)),highlight:hl,overlay:null,cityDiagram:osmOK,cityOSM:osmOK?SEOUL_OSM:null,kmax:osmOK?80:30,lblSize:15,ctyAreaMin:3000,seaK:1,dotR:area?0:(osmOK?4.2:4),pulse:false,ghost:false,ctxCities:false,countryLabels:!osmOK});m2.setRoutes(osmOK?[]:(area?[]:legRoutes(t).concat(tripRoutes(t,t.lc||'tg'))),osmOK?stops:(area?[]:stops));m2.view(osmOK?cityPts:pts,{pad:isMob()?[.18,.12,.42,.12]:[.14,.1,.36,.42],minSpan:isC?40:area?13:osmOK?cityMinSpan(t):frameMinSpan(t),instant:true});for(var i=0;i<m2.segP.length;i++)m2.animateSeg(i,1,1000,500+i*700)}
   $$('.nx [data-map]',view).forEach(function(el){makeTripMap(el)});
   // hovering or focusing a place lights it on the map; leaving returns to the whole route
   var on=-1,outT=0;
-  function lightUp(el){if(seoul)return;clearTimeout(outT);var si=+el.getAttribute('data-stop');if(si===on)return;on=si;$$('.st-c',view).forEach(function(c){c.classList.toggle('on',c===el)});
+  function lightUp(el){clearTimeout(outT);var si=+el.getAttribute('data-stop');if(si===on)return;on=si;$$('.st-c',view).forEach(function(c){c.classList.toggle('on',c===el)});
    if(isE){dMap.rings=+el.getAttribute('data-visit')+1;$('#dmapcap').textContent='第 '+dMap.rings+' 次';dMap.setActive(0);return}
-   if(area)return;var s=pois?pois[si]:t.stops[si];$('#dmapcap').textContent=s?s.city:'';dMap.setActive(si);
-   if(seoul){var origIdx=+el.getAttribute('data-stop');var filteredIdx=pois.filter(function(s){return s.city!=='仁川机场'}).findIndex(function(s){return s.city===pois[origIdx].city});dMap.setActive(filteredIdx);return}
-   if(!isMob()&&!moscow){var ll=s?[s.lng,s.lat]:null,near=ll?[ll]:[pts[si]||pts[0]];if(!seoul){if(si>0)near.push(pts[si-1]);if(si<pts.length-1)near.push(pts[si+1])}dMap.view(near,{pad:.22,minSpan:isC?4:seoul?.18:Math.max(routeSpan(near),2),dur:900})}}
-  function reset(){outT=setTimeout(function(){if(!dMap||gen!==detailMapGen)return;on=-1;$$('.st-c',view).forEach(function(c){c.classList.remove('on')});dMap.setActive(-1);dMap.rings=0;$('#dmapcap').textContent=cap0;var dest=moscow?focusPts:framePts;dMap.view(dest,{pad:moscow?[.18,.18,.2,.18]:fitAll.pad,minSpan:moscow?0:fitAll.minSpan,dur:900,linear:moscow})},260)}
+   if(osmOK){var p=pois[si];$('#dmapcap').textContent=p?p.city:'首尔';dMap.setActive(si);return}
+   if(area)return;var s=t.stops[si];$('#dmapcap').textContent=s?s.city:'';dMap.setActive(si);
+   if(!isMob()&&!moscow){var ll=s?[s.lng,s.lat]:null,near=ll?[ll]:[pts[si]||pts[0]];if(si>0)near.push(pts[si-1]);if(si<pts.length-1)near.push(pts[si+1]);dMap.view(near,{pad:.22,minSpan:isC?4:Math.max(routeSpan(near),2),dur:900})}}
+  function reset(){outT=setTimeout(function(){if(!dMap||gen!==detailMapGen)return;on=-1;$$('.st-c',view).forEach(function(c){c.classList.remove('on')});dMap.setActive(-1);dMap.rings=0;$('#dmapcap').textContent=osmOK?'首尔':cap0;var dest=osmOK?cityPts:moscow?focusPts:framePts;dMap.view(dest,{pad:moscow?[.18,.18,.2,.18]:fitAll.pad,minSpan:osmOK?minS:moscow?0:fitAll.minSpan,dur:900,linear:moscow})},260)}
   $$('.st-c',view).forEach(function(c){c.addEventListener('mouseenter',function(){lightUp(c)});c.addEventListener('focus',function(){lightUp(c)});c.addEventListener('click',function(e){if(e.target.closest('a'))return;lightUp(c)});c.addEventListener('mouseleave',reset);c.addEventListener('blur',reset)});
   // hovering a photo group heading lights its place too
   $$('.tp-g h3[data-place]',view).forEach(function(hd){var names=(pois||t.stops).map(function(s){return s.city});var j=names.indexOf(hd.getAttribute('data-place'));if(j<0)return;var c=$('.st-c[data-stop="'+j+'"]',view);if(!c)return;hd.addEventListener('mouseenter',function(){lightUp(c)});hd.addEventListener('mouseleave',reset)});
@@ -172,9 +203,10 @@ function renderCountry(view,name){
   '</div>'+footHTML()+'</section>';
  view.innerHTML=h;markLoaded(view);reveal(view);
  $('#dtitle').textContent=name;
+ var bk2=$('.back');if(bk2){var lh2='#/trips';try{lh2=sessionStorage.getItem('fp-index')||'#/trips'}catch(e){}bk2.setAttribute('href',lh2)}
  $('#dprev').setAttribute('href','#/country/'+encodeURIComponent(prev));$('#dprev .lbl').textContent=prev;
  $('#dnext').setAttribute('href','#/country/'+encodeURIComponent(next));$('#dnext .lbl').textContent=next;
- wireLightboxThumbs(view,function(el){openLB(g.ph.map(function(p){var t=g.trips.filter(function(x){return x.photos.indexOf(p)>=0})[0];return {p:p,a:t?t.title:name,b:p.place}}),+el.getAttribute('data-lbi'))},false);
+ wireLightboxThumbs(view,function(el){openLB(g.ph.map(function(p){var t=g.trips.filter(function(x){return x.photos.indexOf(p)>=0})[0];return {p:p,a:t?t.title:name,b:p.place,d:yearsTxt(g)}}),+el.getAttribute('data-lbi'))},false);
  var box=$('#cmap',view),stops=[],seen={};
  g.trips.forEach(function(t){t.stops.forEach(function(s){var c=s.country||(t.countries.length===1?t.countries[0]:'');if(name==='中国'&&t.id==='china-diary')c='中国';if(c===name&&!seen[s.city]){seen[s.city]=1;stops.push(s)}})});
  var gen=++detailMapGen;
