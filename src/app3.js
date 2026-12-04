@@ -84,9 +84,9 @@ function countryTilePhoto(g,c){if(c==='泰国')return null;var ph=null;(g.trips|
 function countryIndex(){
  var by={},order=[];function add(c,t){if(!by[c]){by[c]={c:c,ph:[],trips:[],cities:[],years:{}};order.push(c)}var g=by[c];if(t&&g.trips.indexOf(t)<0){g.trips.push(t);var y=(t.start||'').slice(0,4);if(/^\d{4}$/.test(y))g.years[y]=1;if(t.visits)t.visits.forEach(function(v){g.years[v.start.slice(0,4)]=1})}}
  SEQ.forEach(function(t){
-  t.stops.forEach(function(s){var c=s.country||(t.id==='china-diary'?'中国':(t.countries.length===1?t.countries[0]:''));if(!c)return;add(c,t);if(by[c].cities.indexOf(s.city)<0)by[c].cities.push(s.city)});
-  t.countries.forEach(function(c){add(c,t)});
-  t.photos.forEach(function(p){var c=p.country;if(!c)return;add(c,t);if(by[c].ph.indexOf(p)<0)by[c].ph.push(p)})});
+  t.stops.forEach(function(s,i){if(s.country==='中国'&&!chinaCountryStop(t,s,i))return;var c=s.country||(t.id==='china-diary'?'中国':(t.countries.length===1?t.countries[0]:''));if(!c)return;add(c,t);if(by[c].cities.indexOf(s.city)<0)by[c].cities.push(s.city)});
+  t.countries.forEach(function(c){if(c==='中国'&&t.id!=='china-diary')return;add(c,t)});
+  t.photos.forEach(function(p){var c=p.country;if(!c||(c==='中国'&&t.id!=='china-diary'))return;add(c,t);if(by[c].ph.indexOf(p)<0)by[c].ph.push(p)})});
  LOOSE.forEach(function(p){var c=p.country;if(!c)return;add(c,null);if(by[c].ph.indexOf(p)<0)by[c].ph.push(p)});
  if(by['中国']){var diary=BYID['china-diary'];by['中国'].trips=diary?[diary]:[];by['中国'].cities=chinaPlaces().map(function(s){return s.city});by['中国'].ph=diary?diary.photos.slice():[];by['中国'].years={}}
  return {by:by,order:order}}
