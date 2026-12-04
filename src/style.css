@@ -1313,8 +1313,8 @@ html.sheet-open,html.sheet-open body{overflow:hidden}
 .mobile-dock{display:none}
 .sheet-record{width:100%;text-align:left;color:inherit;border:0;background:none;font:inherit;cursor:pointer}
 .sheet-record b,.sheet-record small{display:block}
-.hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:28px}
-.hero-actions .hero-idx{margin-top:0}
+.hero-actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;width:100%;max-width:920px;margin:28px auto 0;padding:0 var(--pad);box-sizing:border-box;pointer-events:auto}
+.hero-actions .hero-idx{margin-top:0;max-width:100%}
 .hero-actions>button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border:1px solid rgba(237,230,218,.4);border-radius:999px;color:var(--ink);font-size:12px;letter-spacing:.12em;background:rgba(18,16,14,.28);backdrop-filter:blur(8px);transition:background .2s,border-color .2s}
 .hero-actions>button:hover{background:rgba(237,230,218,.1);border-color:var(--ink2)}
 .hero-actions>button svg{width:16px;height:16px}

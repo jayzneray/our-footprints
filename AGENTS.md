@@ -4,11 +4,11 @@
 
 - 仓库：https://github.com/jayzneray/our-footprints
 - 正式站（GitHub Pages）：https://jayzneray.github.io/our-footprints/
-- 正式首页 = 仓库根 `index.html`（生成物，由 `src/` 经 `python3 build.py` 生成）。当前构建：文件 386367 字节，sha256 `4158dc1005744061e679dd2524aed69dedd5e9c69cada7e80d0dfbf4da61b166`（`python3 build.py` 打印字符数 378314）。后续修改以实际构建输出为准。
+- 正式首页 = 仓库根 `index.html`（生成物，由 `src/` 经 `python3 build.py` 生成）。2026-12-04 收尾构建：文件 385674 字节，sha256 `f693b811add3e124933784274d50039ad970c93ec78b01e6c52f1311741de89e`（`python3 build.py` 打印字符数 378066）。后续修改以实际构建输出为准。
 - 本文件不写死 commit hash：提交本身会改变 hash，写死必然过时。用 `git log -1` 查当前 HEAD。
 - **还有第二个发布渠道**：WorkBuddy 分享链接（`https://our-footprints-48410.app.workbuddy.host/`，带 sharecode），它从本地目录打包上传、**不走 git**。推 GitHub 不会更新它，反之亦然，见 HANDOFF.md 第 9 节。
 
-更完整的路径、数据位置和已测/未测见 [HANDOFF.md](HANDOFF.md)。**接手前先读第 9 节「接手状态快照」；改小程序、统一相册或云同步时还必须读第 11 节。**
+更完整的路径、数据位置和已测/未测见 [HANDOFF.md](HANDOFF.md)。**接手前先读第 9 节「接手状态快照」；改小程序、统一相册或云同步时还必须读第 11 节；日常修改、发布状态和给下一个 AI 的接手指令第 12 节。**
 
 ## 源码与生成物
 

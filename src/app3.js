@@ -35,7 +35,7 @@ function renderHome(view){
   '<div class="ghint">拖动地球，点一条线</div><a class="cue" href="#homeHub" data-scroll="homeHub">我的手账<i></i></a></section>';
  h+='<section class="home-hub" id="homeHub">'+homeHubHTML()+'</section>';
  // The editorial archive remains intact on desktop; on a phone it opens on demand instead of forcing forty screens.
- h+='<details class="home-story" id="homeStory" open><summary><span>旅行编年</span><b>'+journeyLine().text+' · 按年份展开</b><i></i></summary><div class="home-story-body">';
+ h+='<details class="home-story" id="homeStory" open><summary><span>旅行编年</span><b>'+journeyLine().text+'</b><i></i></summary><div class="home-story-body">';
  var real=SEQ.filter(function(t){return t.kind==='trip'}),years={};real.forEach(function(t){(years[t.year]=years[t.year]||[]).push(t)});
  var n=0,lay=['l-a','l-c','l-b','l-d'],li=0,mapFlip=false,metDone=false;
  Object.keys(years).sort().reverse().forEach(function(y){

@@ -1335,8 +1335,8 @@ html.sheet-open,html.sheet-open body{overflow:hidden}
 .mobile-dock{display:none}
 .sheet-record{width:100%;text-align:left;color:inherit;border:0;background:none;font:inherit;cursor:pointer}
 .sheet-record b,.sheet-record small{display:block}
-.hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:28px}
-.hero-actions .hero-idx{margin-top:0}
+.hero-actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;width:100%;max-width:920px;margin:28px auto 0;padding:0 var(--pad);box-sizing:border-box;pointer-events:auto}
+.hero-actions .hero-idx{margin-top:0;max-width:100%}
 .hero-actions>button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border:1px solid rgba(237,230,218,.4);border-radius:999px;color:var(--ink);font-size:12px;letter-spacing:.12em;background:rgba(18,16,14,.28);backdrop-filter:blur(8px);transition:background .2s,border-color .2s}
 .hero-actions>button:hover{background:rgba(237,230,218,.1);border-color:var(--ink2)}
 .hero-actions>button svg{width:16px;height:16px}
@@ -2443,7 +2443,7 @@ function renderHome(view){
   '<div class="ghint">拖动地球，点一条线</div><a class="cue" href="#homeHub" data-scroll="homeHub">我的手账<i></i></a></section>';
  h+='<section class="home-hub" id="homeHub">'+homeHubHTML()+'</section>';
  // The editorial archive remains intact on desktop; on a phone it opens on demand instead of forcing forty screens.
- h+='<details class="home-story" id="homeStory" open><summary><span>旅行编年</span><b>'+journeyLine().text+' · 按年份展开</b><i></i></summary><div class="home-story-body">';
+ h+='<details class="home-story" id="homeStory" open><summary><span>旅行编年</span><b>'+journeyLine().text+'</b><i></i></summary><div class="home-story-body">';
  var real=SEQ.filter(function(t){return t.kind==='trip'}),years={};real.forEach(function(t){(years[t.year]=years[t.year]||[]).push(t)});
  var n=0,lay=['l-a','l-c','l-b','l-d'],li=0,mapFlip=false,metDone=false;
  Object.keys(years).sort().reverse().forEach(function(y){
@@ -3559,14 +3559,14 @@ function noteTrip(n){return n&&n.tripId&&BYID[n.tripId]?BYID[n.tripId]:null}
 function noteExcerpt(n,limit){var s=(n.text||'').replace(/\s+/g,' ').trim();return s.length>(limit||100)?s.slice(0,limit||100)+'…':s}
 function homeHubHTML(){
  var notes=sortedNotes(),favs=readFavs(),latest=notes[0],progress=readTripProgress(),last=progress&&BYID[progress.id];
- var h='<div class="hub-head"><div><div class="sec-k">Your travel space</div><h2>不只回看，也随时记下。</h2><p>找一个地方，留下一句话。下回打开，从这里继续。</p></div><button class="hub-record" type="button" data-note-new>'+icon('plus')+'<span>记一笔</span><small>文字与照片，只存本机</small></button></div>';
+ var h='<div class="hub-head"><div><h2>旅行手账</h2></div><button class="hub-record" type="button" data-note-new>'+icon('plus')+'<span>记一笔</span><small>文字与照片，只存本机</small></button></div>';
  h+='<div class="hub-grid"><section class="hub-panel hub-notes"><div class="hub-panel-h"><span>我的手记</span><a href="#/notes">全部 '+notes.length+' 条'+ARROW+'</a></div>';
  if(latest)h+='<button class="hub-latest" type="button" data-note-edit="'+esc(latest.id)+'"><span class="hub-date">'+esc(fmtRange(latest.date,latest.date))+(latest.place?' · '+esc(latest.place):'')+'</span><strong>'+esc(noteExcerpt(latest,86)||'未命名片段')+'</strong><span class="hub-edit">继续写'+ARROW+'</span></button>';
- else h+='<div class="hub-empty"><p>第一条手记，不需要是一篇完整日记。</p><button type="button" data-note-new>从现在的一句话开始'+ARROW+'</button></div>';
- h+='</section><section class="hub-panel"><div class="hub-panel-h"><span>快速回去</span><span>'+favs.length+' 段收藏</span></div><div class="hub-links">';
+ else h+='<div class="hub-empty"><button type="button" data-note-new>写第一条手记'+ARROW+'</button></div>';
+ h+='</section><section class="hub-panel"><div class="hub-panel-h"><span>继续旅行</span><span>'+favs.length+' 段收藏</span></div><div class="hub-links">';
  if(last)h+='<a href="#/trip/'+esc(last.id)+'"><span>继续阅读</span><b>'+esc(last.title)+'</b>'+ARROW+'</a>';
  var ft=favs.slice(0,2);ft.forEach(function(t){h+='<a href="#/trip/'+esc(t)+'"><span>已收藏</span><b>'+esc(BYID[t].title)+'</b>'+ARROW+'</a>'});
- if(!last&&!favs.length)h+='<div class="hub-empty"><p>读过的行程会出现在这里；点一下书签，就能留下想反复看的旅行。</p><a href="#/trips">去找一段旅行'+ARROW+'</a></div>';
+ if(!last&&!favs.length)h+='<div class="hub-empty"><a href="#/trips">探索旅行'+ARROW+'</a></div>';
  h+='<a href="#/map"><span>按地点</span><b>打开足迹地图</b>'+ARROW+'</a></div></section></div>';
  return h
 }
@@ -3579,12 +3579,12 @@ function noteCardHTML(n){
 }
 function renderNotebook(view){
  var notes=sortedNotes(),favs=readFavs();
- var h='<section class="notebook"><div class="iw"><header class="nb-head"><div><div class="k latin">My notebook</div><h1>我的手记</h1><p>不为发表，先把那一刻留下来。内容只保存在当前浏览器，不会上传。</p></div><button type="button" class="nb-new" data-note-new>'+icon('plus')+'记一笔</button></header>';
+ var h='<section class="notebook"><div class="iw"><header class="nb-head"><div><h1>我的手记</h1><p>仅保存在当前浏览器。</p></div><button type="button" class="nb-new" data-note-new>'+icon('plus')+'记一笔</button></header>';
  h+='<div class="nb-tools"><label class="nb-search">'+icon('search')+'<span class="sr">搜索我的手记</span><input id="noteSearch" type="search" placeholder="搜地点、内容或关联旅行…" autocomplete="off"></label><div class="nb-backup"><button type="button" data-note-export="md" '+(notes.length?'':'disabled')+'>'+icon('download')+'导出文字</button><button type="button" data-note-export="json" '+(notes.length?'':'disabled')+'>'+icon('download')+'完整备份</button><button type="button" data-note-import>'+icon('upload')+'导入备份</button></div></div>';
  if(favs.length)h+='<section class="nb-favs"><div class="sec-k">收藏的旅行</div><div>'+favs.map(function(id){var t=BYID[id];return '<a href="#/trip/'+esc(id)+'"><span>'+esc(t.title)+'</span><small>'+esc(fmtRange(t.start,t.end))+'</small>'+ARROW+'</a>'}).join('')+'</div></section>';
- h+='<div class="nb-summary"><span id="noteCount">'+notes.length+' 条手记</span><span>建议定期下载“完整备份”，其中包含照片。</span></div>';
- h+='<div class="notes-list" id="notesList">'+notes.map(noteCardHTML).join('')+'</div><div class="nb-none" id="notesEmpty" '+(notes.length?'hidden':'')+'><span class="nb-none-mark">'+icon('note')+'</span><h2>第一段记忆，从一句话开始。</h2><p>不用选模板，也不用补齐整天。一个地点、一个瞬间，就是一条。</p><button type="button" data-note-new>'+icon('plus')+'写第一条手记</button></div><div class="nb-no-result" id="noteNoResult" hidden>没有匹配的手记，换个关键词试试。</div>';
- h+='<div class="nb-data-note"><b>关于你的数据</b><p>手记、收藏和阅读进度都仅存于这台设备的当前浏览器。清除浏览器数据会删除它们；换设备前请先导出完整备份，再在新设备导入。</p></div></div></section>';
+ h+='<div class="nb-summary"><span id="noteCount">'+notes.length+' 条手记</span><span>完整备份包含照片</span></div>';
+ h+='<div class="notes-list" id="notesList">'+notes.map(noteCardHTML).join('')+'</div><div class="nb-none" id="notesEmpty" '+(notes.length?'hidden':'')+'><span class="nb-none-mark">'+icon('note')+'</span><h2>记下这一刻</h2><button type="button" data-note-new>'+icon('plus')+'写第一条手记</button></div><div class="nb-no-result" id="noteNoResult" hidden>没有匹配的手记，换个关键词试试。</div>';
+ h+='</div></section>';
  view.innerHTML=h;
  var q=$('#noteSearch',view);if(q)q.addEventListener('input',function(){var s=q.value.trim().toLocaleLowerCase(),shown=0;$$('.note-card',view).forEach(function(c){var ok=!s||c.getAttribute('data-note-search').indexOf(s)>-1;c.hidden=!ok;if(ok)shown++});$('#noteCount').textContent=s?'找到 '+shown+' 条':'共 '+notes.length+' 条';$('#noteNoResult').hidden=shown>0||!notes.length});
  refreshNoteImages(view)
