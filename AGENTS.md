@@ -1,76 +1,244 @@
-# 留标（our-footprints）— 接手须知
+# 留标（our-footprints）· 维护总纲 / AI 接手入口
 
-嘉怡和政兴的旅行记录工具，品牌为“留标”。静态单页官网 + 原生微信小程序，GitHub Pages。
+> **本文件是唯一权威现状与修改规则。任何 AI 或人在改动前先读这里。**
+> `HANDOFF.md` 是逐轮历史过程归档，里面的版本状态、标签命名、测试命令、发布进度**已被后续轮次覆盖**，不要当作现状引用。
+> 状态一律用命令现查，不凭聊天摘要或文档里的旧数字推断（见 §7、§9）。
 
-- 仓库：https://github.com/jayzneray/our-footprints
-- 正式站（GitHub Pages）：https://jayzneray.github.io/our-footprints/
-- 正式首页 = 仓库根 `index.html`（生成物，由 `src/` 经 `python3 build.py` 生成）。2026-12-04 最终构建：382739 字节，sha256 `857ffa6e0967f335f00bb5aa3a107e9c685438bbad0c3ff96967a304523f4544`（构建打印字符数 375508）。后续以实际构建输出为准。
-- 本文件不写死 commit hash：提交本身会改变 hash，写死必然过时。用 `git log -1` 查当前 HEAD。
-- **还有第二个发布渠道**：WorkBuddy 分享链接（`https://our-footprints-48410.app.workbuddy.host/`，带 sharecode），它从本地目录打包上传、**不走 git**。推 GitHub 不会更新它，反之亦然，见 HANDOFF.md 第 9 节。
+## 0. 一句话与文档地图
 
-更完整的路径、数据位置和已测/未测见 [HANDOFF.md](HANDOFF.md)。**当前接手状态、真实验收范围和 WorkBuddy 待办统一先读第 13 节；第 9—12 节为历史过程。改小程序、统一相册或云同步时还必须读第 11 节的数据与部署规则。**
+**留标 = 兴兴和嘉怡的旅行相册与故事。一段旅行一页，按时间看，也能按地点回看。**
+品牌名「留标」，AppID `wx8c2b08a9b79b642a`。三块东西：静态官网（GitHub Pages）、原生微信小程序、可选的云同步（未联通）。
 
-## 源码与生成物
+| 文件 | 角色 | 权威性 |
+|---|---|---|
+| `AGENTS.md`（本文件） | 唯一权威现状 + 对接全景 + 修改 SOP + 验证 + 红线 + 接手指令 | **权威，先读** |
+| `HANDOFF.md` | 逐轮历史过程、验收记录、排查留档（§1–§13） | 归档，**勿当现状** |
+| `README.md` | 面向人的项目简介 | 指向本文件 |
+| `miniprogram/README.md` | 小程序功能、本机数据键、云同步启用步骤 | 专项说明，状态以本文件为准 |
+| `HOW-TO-ADD-A-TRIP.md` | 加一段新旅行的操作手册 | 操作手册 |
+| `tools/README.md` | 字体子集与本地预览工具 | 工具说明 |
 
-可编辑源码是 `src/`，**不是** 根目录 `index.html`。
+## 1. 系统对接全景（全部的对接）
 
-| 路径（仓库相对） | 角色 |
-|---|---|
-| `src/app1.js` … `src/app5.js`、`src/style.css`、`src/body.html` | 唯一 UI 源码（对应上述正式 index） |
-| `build.py` | 唯一构建入口，把源码和已批准短文案打进 `index.html` |
-| `index.html` | **生成物**。改完源码后重新 build，不要手改这份大文件 |
-| `public/data/trips.json`、`public/data/places.json` | 运行时行程 / 地点 / 照片索引 |
-| `data/trips-story.json` | 运行时加载的行程正文、路线、按天日记 |
-| `data/trips-brief.kimi.json` | 已批准首页短句，build 时写入 JS 里的 `BRIEF` |
-| `public/photos/`、`public/v9/`、`public/lib/`、`public/fonts/` | 已公开的照片、地图、库、字体 |
-| `preview/` | 旧预览快照，不是正式站，不要当源码改 |
+| 系统 / 产物 | 地址或标识 | 数据来自 | 更新方式 | 现状 |
+|---|---|---|---|---|
+| Git 仓库 | `github.com/jayzneray/our-footprints`（`main`） | 本地源码 | `git push origin main`（凭据已托管，见下） | 已同步，工作区干净 |
+| GitHub Pages 正式站 | `https://jayzneray.github.io/our-footprints/` | `main` 根路径 | 推送后自动构建；`.nojekyll` 跳过 Jekyll | **新版已上线** |
+| 官网首页 | 根 `index.html`（**生成物**） | `src/` + `public/data/*.json` + `data/trips-brief.kimi.json` | `python3 build.py` | 与线上 sha256 一致 |
+| 小程序公开目录 | `miniprogram/data/catalog.js`（**生成物**） | 同批公开数据 | `python3 tools/generate_miniprogram_catalog.py` | 942 条远程照片 URL |
+| 小程序运行时照片 | `jayzneray.github.io/.../public/photos/*` | 官网已公开照片 | 远程加载，**需联网**；失败显示「留标」占位 | 未打包进小程序 |
+| 小程序本机数据 | `wx.storage`（`our-footprints.content.v2` 等） | 用户编辑 / 备份导入 | 设备内独立保存 | 与官网不自动互通 |
+| 云同步（可选） | `cloudfunctions/footprints` + `cloudbase_auth` | 云端数据库 | 需开通云开发、部署云函数、填 `envId` | **未联通**，`envId` 为空 |
+| 微信开发者工具 | `/Applications/wechatwebdevtools.app/Contents/MacOS/cli` | `miniprogram/` | `cli upload` 传开发版 | 1.2.1 开发版已上传 |
+| 微信公众平台 | 小程序账号 `wx8c2b08a9b79b642a` | — | 名称/备案/认证/审核/发布，需本人扫码或短信 | 未审核、未上架 |
+| WorkBuddy 分享链接 | `https://our-footprints-48410.app.workbuddy.host/` | 本地目录打包 | **独立渠道，不走 git**，需单独重新发布 | 未同步新版；直接访问返回 403 |
+| 凭据 | macOS 系统钥匙串 | — | 条目「github.com / 留标项目 / WorkBuddy 托管」+ `git credential`（`osxkeychain`）中的长期 PAT | 已配置，直接 `git push` 即可 |
 
-已废弃：`real_v92.py`（以及各种一次性 `photos_v92*.py`）。不要运行，也不要再从它们生成数据。
+**数据链路（改数据时照这条走，别只改一头）：**
 
-## 日常怎么改
-
-在仓库根目录：
-
-```bash
-python3 build.py
-node tools/serve.js          # 默认 http://127.0.0.1:8809/ ，站点根即本仓库。这是 Node 脚本，不要用 python3 跑。
+```
+public/data/trips.json ─┐
+public/data/places.json ─┼──→ build.py ──→ index.html ──→ git push ──→ GitHub Pages 正式站
+data/trips-brief.kimi.json ┘        │
+                                    └──→ generate_miniprogram_catalog.py ──→ miniprogram/data/catalog.js
+data/trips-story.json ───→ 官网运行时 fetch（行程正文、按天日记）
+public/photos/*  ───────→ 官网展示 + 小程序远程图片 URL（同一份照片）
 ```
 
-改界面或样式：编辑 `src/`，再 `python3 build.py`。
-改行程结构、国家、照片归属：编辑 `public/data/trips.json`、`public/data/places.json`（必要时改 `data/trips-story.json` 的已发布字段）。
-改首页一句话 / 已批准标题：编辑 `data/trips-brief.kimi.json` 再 build。威尔士 `2025-wales` 的 `line` 必须整句保留，build 不会裁切这一条。
-照片目录和 webp 变体已在 `public/photos/`，不要把私人原图提交进仓库，也不要把原图发给模型。
+> 官网与小程序的**公开基线来自同一批数据**。改了 `public/data/*.json` 或 brief，两边都要重新生成，否则内容会分叉。
+> 小程序里用户自己新增/编辑的旅行、随记、上传照片是**设备本地数据**，不在这条链路里，也不自动回写官网。
 
-可选环境变量：`USE_BRIEF=0` 不打入短句；`USE_CAPTIONS=1` 会打入字幕草稿——**默认不要开**，未批准文案不得上线。`SITE_ROOT`、`OUT` 仅在源码目录与站点目录暂时分开时使用。
+## 2. 源码 vs 生成物（硬规则）
 
-新增中文如果出现缺字，才需要可选脚本 `python3 tools/font-subset.py`（依赖 fonttools / 本机 Noto Serif CJK，会改 `src/style.css` 的 unicode-range 并重写 `public/v9/fonts/serif-sc*.woff2`），然后再 build。没有缺字就不要重跑字体。仓库里旧的 `tools/build-font-subset.py` 输出的是另一套 `public/fonts/noto-serif-sc-500-subset.woff`，当前页面不用它。
+| 路径 | 角色 |
+|---|---|
+| `src/app1.js`…`app5.js`、`src/body.html`、`src/style.css`、`src/manager.css`、`src/sync.js` | 官网**唯一 UI 源码**（`app1`–`app5` + `sync.js` 由 `build.py` 拼成同一个 IIFE） |
+| `build.py` | 官网唯一构建入口 |
+| `public/data/trips.json`、`places.json`、`world-countries.json`、`china-provinces.json` | 官网运行时数据 |
+| `data/trips-story.json`、`data/trips-brief.kimi.json` | 行程正文 / 已批准首页短句 |
+| `index.html` | **生成物**，禁止手改 |
+| `miniprogram/data/catalog.js` | **生成物**，禁止手改；用生成脚本 |
+| `miniprogram/pages/**`、`utils/**`、`app.*` | 小程序原生 WXML/WXSS/JS 源码，可直接改 |
+| `preview/` | 旧预览快照，**不是源码** |
+| `deliverables/`（在**任务根目录**，不在本仓库内） | 二维码、源码包、上传记录、bundle 等交付物 |
 
-## 硬约束（不要“顺便改掉”）
+## 3. 当前产品结构（最终状态，非历史）
 
-- **人物只有三句文案**：`嘉怡一个人` / `兴兴一个人` / `兴兴嘉怡一起`。`trips.json` 的 `who` 字段（`jy` `zx` `tg` `sis` `fam` `friend` `mom` `zxbiz` `zxwork`）只映射到这三句，不要新增第四种说法。
-- **首页行程倒序**：先按 `start` 从新到旧，最后才是 `uk-years`、`china-diary`。
-- **转机不算游览**：`legs` 里的出发 / 中转 / 到达 / 回家只画在地图上，不计入 `cityCount`、不当成游览城市。莫斯科、雅加达保持现有去程/回程标注，不要改成“返程游览”或去掉中转。
-- **国家用完整轮廓**：详情页 / 国家页用 `public/v9/detail-hi.topo.json`，不要改回过度简化的层。
-- **伊比利亚 `2024-iberia-may`**：26 张图，巴塞罗那 7、托萨德马尔 7、里斯本 12；目录是 `iberia-t56-barcelona` / `iberia-t56-tossa` / `iberia-t56-lisbon`。旧目录 `iberia24` 即使还在 `public/photos/` 里也已不再引用，不要用回去。
-- **首尔**：清楚地点标记 + 真实汉江 / OSM；不要画回密集路网线团。机场独立展示，真实航班腿保留。仁川机场不算市内游览点。
-- **阿加迪尔转折段**原文必须是：`2024 年 12 月 22 日，我们的第一次出行。`（在 `src/app3.js`，不是 brief 里那句）。
-- `data/trips-story.json` 里 `draft: true` 的日子不要展示（详情页已过滤）。不要把字幕/故事草稿打进正式 build。
-- 竖图封面不要强裁成横幅（`trip.pt`、`.cover.split`）。苏格兰两张首页卡（`2024-scotland-dec-zx`、`2024-highlands-zx`）是「标题和照片在上、宽地图在下」，照片不是窄条。改这两卡或通用 `.trip.pt.l-b` 时先看 `HANDOFF.md` 里的 CSS 特异性说明，否则地图会再次变成 0 高。
+**官网**：顶部只有「旅行 / 足迹 / 随记」，手机底栏三格；打开根地址直接进旅行目录（三列大图卡片、照片为主），筛选默认折叠；已去掉「记一笔」「管理」常驻按钮、继续阅读浮层、加载遮罩、装饰英文、重复入口。世界地图保留（可点国家跳转，实际有用）。`renderHome()` 等旧代码仍在 bundle 但正常路由不进入，**不要恢复旧大首页**。
 
-## 先不要做的事
+**小程序**：底部三标签 **旅行 / 足迹 / 随记**。
+- 三页 `disableScroll: true` + 外层 `scroll-view scroll-y`，`utils/tabSwipe.js` 横滑切相邻标签、两端不滑出空白、纵向滚动不误触；统一 `.page-head` / `.page-head-main` / `.head-action`。
+- 「旅行」页头右上圆形「＋」、一行统计小字、搜索＋筛选面板、**单列大图卡片**（420rpx 封面 + 日期/标题/一句话/元信息），收藏浮在照片右上。
+- 「足迹」分 **国际旅行 / 国内旅行**：国际按国家 → 该国旅行与照片；国内按**省份 → 城市 → 照片**。无原生 `<map>` 组件，路线用文字呈现。
+- 「随记」只放还没整理成旅行的一句话 + 一张照片。
+- 备份、云同步、恢复原版收在「设置」页，不占主标签。
+- 相册/相机调用已接 `utils/privacy.js` 的 `wx.onNeedPrivacyAuthorization` + `open-type="agreePrivacyAuthorization"` 弹窗，`project.config.json` 开了 `usePrivacyCheck`。
+- 原站与新增旅行共用 `pages/trip/editor.*` 统一相册，新旧照片都能上传、删除、排序、换封面；没有独立「补充照片」模块。
 
-- 不要只改生成后的 `index.html` 就当交稿。
-- 不要重构站点、不要扩大功能范围，除非用户明确要求。
-- 不要把 `preview/` 和正式根目录搞混。
-- 不要提交私人原片、凭证、缓存、QA 截图包。
+## 4. 全部改动清单（2026-12-04 → 12-05）
 
-## 小程序与双端同步
+提交序列（用 `git log --oneline 976c07a..HEAD` 现查）：`dc09323` → `0a34609` → `19623a9` → `0f68830` → `9c467c3` → `261e33e` → `e68c81f`。
 
-- `miniprogram/` 是原生 WXML / WXSS / JavaScript 小程序；保留 `project.config.json` 中的 AppID `wx8c2b08a9b79b642a`，不要提交 `project.private.config.json`。
-- `cloudfunctions/footprints/` 负责旅行记录、照片上传和管理密码校验；`cloudfunctions/cloudbase_auth/` 用于官网网页云连接。
-- 小程序公开目录 `miniprogram/data/catalog.js` 是生成物。原站公开数据变化后运行 `python3 tools/generate_miniprogram_catalog.py`，不要手工编辑这份大文件，也不要打入草稿。
-- 原站和新增旅行统一走 `miniprogram/pages/trip/editor.*` 与 `miniprogram/utils/content.js`。新旧照片必须继续共用同一相册，支持上传、删除、排序和换封面，不要恢复成独立“补充照片”。
-- 官网管理代码在 `src/sync.js` 和 `src/manager.css`，由 `build.py` 打入首页；小程序云连接在 `miniprogram/utils/cloud.js`。
-- `public/data/sync-config.json` 的 `envId` 当前为空。管理密码只能来自云函数环境变量 `FOOTPRINTS_MANAGER_KEY`，不要写进任何源码或提交真实密码。
-- 修改后运行 `node tests/store.test.js`、`node tests/catalog.test.js`、`node tests/page-flow.test.js`（工作目录为 `miniprogram/`），再编译和做真实微信界面验收。Node 测试通过不等于真实上传保存或云端同步通过。
-- 完整命令、数据迁移规则、部署方法和当前验收缺口见 `HANDOFF.md` 第 11 节及 `miniprogram/README.md`。
+- **命名统一**：品牌定「留标」；网页 title、分享文案、IDE `projectname`、测试日志一致；「全球足迹/国内日记」→「国际旅行/国内旅行」；「记录」标签 →「随记」；删除「慢慢走遍大好河山」装饰 summary 和各国英文装饰。
+- **小程序主体验**：旅行页由「统计数字 + 筛选 chip + 小缩略图文字列表」重做为**单列大图卡片**，与官网「照片为主」统一；随记页从混杂工具页纯化为「一句话 + 一张照片」；足迹页改照片卡片、国家/省份分级；详情页「上传照片／编辑／分享」三个并排实心按钮收为「编辑／分享」两个轻量文字按钮，并删掉统计数字条。
+- **交互修复**：三页锁滚动、横滑切标签、页头/按钮/字号统一、修掉 686rpx 固定宽度；去掉原生地图；照片加载失败显示「留标」品牌占位。
+- **合规**：接入相册/相机隐私授权弹窗；`usePrivacyCheck: true`。
+- **官网做减法**：首页大图卡片、筛选默认折叠、修掉 `display:contents` 控件重叠、去掉重复按钮与装饰英文、底栏三格、去掉 `world.topo.json` 无用 preload 和加载遮罩。
+- **数据链路**：`data/trips-brief.kimi.json` 与 `tools/generate_miniprogram_catalog.py` 的 `china-diary` 标题改「国内旅行」，重新生成 `catalog.js`。
+- **交付**：上传 1.2.0、1.2.1 开发版；`git push` 推上 7 个提交（含二进制 `marker.png` 与完整历史）；官网 Pages 新版上线；凭据托管进钥匙串；`HANDOFF.md` 增补 13.7–13.10 交接记录。
+
+## 5. 标准作业流程（以后怎么改）
+
+**5.1 改官网界面 / 样式**
+```bash
+# 只改 src/ 下的文件，绝不手改 index.html
+python3 build.py
+```
+
+**5.2 改首页短句 / 数据**
+编辑 `data/trips-brief.kimi.json` 或 `public/data/*.json` 后：
+```bash
+python3 build.py                                   # 官网
+python3 tools/generate_miniprogram_catalog.py       # 小程序公开目录，同批数据必须同步
+```
+
+**5.3 加一段新旅行**
+按 `HOW-TO-ADD-A-TRIP.md` 操作（放照片 → `places.json` → `trips.json`），然后同样跑 5.2 的两条生成命令。
+> 注意：`build_photos.py` **已不存在**，不要引用；本地预览用 `node tools/serve.js`（默认 `http://127.0.0.1:8809/`），字体子集用 `tools/font-subset.py`。详见 `tools/README.md`。
+
+**5.4 改小程序页面 / 样式**
+直接编辑 `miniprogram/pages/**`、`utils/**`、`app.*`。新增 WXML 事件绑定必须有对应 JS 方法（§6 会校验）。改完跑 §6 全套验证。
+
+**5.5 上传小程序开发版**
+```bash
+CLI=/Applications/wechatwebdevtools.app/Contents/MacOS/cli
+"$CLI" islogin
+"$CLI" upload --project "<仓库绝对路径>/miniprogram" -v 1.2.2 -d "改动说明"
+```
+> `--project` 指向含 `project.config.json` 的 `miniprogram/` 目录；**不要带 `-i`**（指向不存在的文件会报 `code 17/19`）。上传 = 开发版，不等于审核或上架。
+
+**5.6 本地预览官网**
+```bash
+node tools/serve.js          # Node 脚本，不要用 python3 跑；页面要 fetch JSON，不能用 file://
+```
+
+**5.7 提交与推送**
+```bash
+git add -A && git commit -m "留标：……" && git push origin main
+```
+凭据已在 macOS 钥匙串（`credential.helper=osxkeychain`），**直接推即可，无需登录**。推送后 Pages 自动重建；若连续推送出现 `Page build failed`（`duration: 0`），用 API 请求一次干净重构建：
+```bash
+curl -X POST -H "Authorization: Bearer <PAT>" \
+  https://api.github.com/repos/jayzneray/our-footprints/pages/builds
+```
+
+**5.8 提交审核 / 发布**
+只能在微信公众平台操作，且需管理员扫码、备案核验等前置条件（§9），AI 无法代做。
+
+## 6. 验证清单（每次改完必须跑，可直接复制）
+
+```bash
+R=<仓库绝对路径>
+
+# 1) 官网构建可复现：前后 sha256 必须一致
+B=$(shasum -a 256 "$R/index.html" | cut -d' ' -f1)
+(cd "$R" && python3 build.py >/dev/null)
+A=$(shasum -a 256 "$R/index.html" | cut -d' ' -f1)
+[ "$B" = "$A" ] && echo "BUILD_REPRODUCIBLE_OK $A" || echo "INDEX_CHANGED"
+
+# 2) 小程序 8 组测试
+(cd "$R" && node --test miniprogram/tests/*.test.js 2>&1 | tail -8)
+
+# 3) 全部小程序 JS 语法
+find "$R/miniprogram" -name '*.js' -not -path '*/node_modules/*' -print0 | xargs -0 -n1 node --check && echo "JS_SYNTAX_OK"
+
+# 4) WXML 事件绑定 → JS 方法（应全部有对应实现）
+python3 - <<'PY'
+import re
+from pathlib import Path
+root=Path("<仓库绝对路径>/miniprogram/pages")
+problems=[];checked=0
+for wxml in sorted(root.rglob("*.wxml")):
+    js=wxml.with_suffix(".js")
+    if not js.exists(): problems.append(f"NO_JS {wxml}"); continue
+    src=js.read_text(encoding="utf-8"); text=wxml.read_text(encoding="utf-8")
+    for m in re.finditer(r'\b(?:bind|catch):?[A-Za-z]+\s*=\s*"([A-Za-z_$][\w$]*)"',text):
+        n=m.group(1); checked+=1
+        if not re.search(r'\b'+re.escape(n)+r'\s*[(:]',src): problems.append(f"{wxml.name} -> {n}")
+print(f"{checked} bindings:", "OK" if not problems else problems)
+PY
+
+# 5) 线上官网与本地一致
+curl -s https://jayzneray.github.io/our-footprints/ | shasum -a 256
+shasum -a 256 "$R/index.html"
+```
+
+官网整包 JS 语法校验（**不要单独 `node --check src/app1.js`**，分片同属一个 IIFE，单独检查会误报 `Unexpected end of input`）：
+```bash
+node -e "const s=require('fs').readFileSync('index.html','utf8');const m=s.match(/<script>([\s\S]*)<\/script>/);new Function(m[1]);console.log('bundle ok')"
+```
+
+## 7. 当前状态（唯一真相，用命令现查）
+
+- **代码**：小程序与官网改动全部落地；`git status -sb` 干净，本地 = 远程。
+- **官网**：线上新版已上线，线上 `index.html` 与本地 sha256 一致。
+- **小程序**：1.2.1 开发版已上传（304431 字节），**未提交审核、未上架**。线上无发布版本。
+- **GitHub**：推送完成，凭据已托管，本环境可直接 `git push`。
+- **云同步**：未联通。`public/data/sync-config.json` 的 `envId` 为空，云函数未部署，此前 `cloud env list` 返回 `ret: 1000`。
+- **第二条渠道**：WorkBuddy 分享链接独立、未同步新版，需单独重新发布。
+- **公众平台**：名称仍是「兴兴嘉怡旅行日志」/简称「旅行日志」，改「留标」需管理员微信扫码；备案已通过平台初审、待工信部短信核验；微信认证审核中；UGC 场景声明与隐私保护指引待平台侧配置。
+
+> **不要把本地保存、预览二维码、上传开发版、`git commit`、`git push` 说成云端同步、审核通过或上架。**
+
+## 8. 硬约束 / 红线
+
+**内容（不要「顺便改掉」）**
+- 人物只有三句文案：`嘉怡一个人` / `兴兴一个人` / `兴兴嘉怡一起`；`who` 字段只映射到这三句，不新增第四种。
+- 首页行程倒序：按 `start` 从新到旧，最后才是 `uk-years`、`china-diary`。
+- 转机不算游览：`legs` 的中转只画地图，不计入 `cityCount`；莫斯科、雅加达保持去程/回程标注。
+- 国家用完整轮廓 `public/v9/detail-hi.topo.json`，不要改回简化层。
+- 伊比利亚 `2024-iberia-may`：26 张图（巴塞罗那 7 / 托萨德马尔 7 / 里斯本 12），目录 `iberia-t56-*`，不要用回 `iberia24`。
+- 首尔：清楚地点标记 + 真实汉江/OSM，不画密集路网线团；仁川机场不算市内游览点。
+- 阿加迪尔转折段原文必须是「2024 年 12 月 22 日，我们的第一次出行。」（在 `src/app3.js`）。
+- `data/trips-story.json` 里 `draft: true` 的日子不展示；字幕/故事草稿不进正式 build（默认 `USE_CAPTIONS` 关闭，不要开）。
+- 竖图封面不强裁横幅；苏格兰两卡是「标题和照片在上、宽地图在下」，改通用 `.trip.pt.l-b` 前先看 `HANDOFF.md` 的 CSS 特异性说明。
+
+**结构**
+- 不手改 `index.html` / `miniprogram/data/catalog.js` 这两个生成物。
+- 不恢复旧大首页、不把大图卡片退回文字表格、不恢复独立「补充照片」模块、不恢复原生地图组件。
+- 不重构站点、不扩大功能范围，除非用户明确要求。
+- **不提交**：密码 / AppSecret / 私钥 / `project.private.config.json`（已被 `.gitignore` 忽略）/ IDE 存储 / QA 截图 / 私人原片。`preview/` 是旧快照，不是源码。
+
+**流程**
+- 先复现再修改；改完跑 §6 全套验证；Node 测试通过 ≠ 真机或云端同步通过。
+- 状态用命令查（`git log -1`、`git status -sb`、`shasum`、Pages API、公众平台页面），不写死 commit hash 或构建字节数——提交本身会改变它们。
+- 外部阻塞明确列出，**不要循环重试**（见 §9）。
+
+## 9. 仍需本人完成（外部依赖，AI 做不了）
+
+1. **管理员扫码改名**：公众平台 → 账号设置 → 基本设置，名称/简称改「留标」，介绍同步。
+2. **工信部备案短信核验**：有时限，主体负责人短信 24 小时内核验。
+3. **补齐平台合规**：UGC／用户生成内容场景声明、隐私保护指引平台侧配置、名称搜索受限原因核实（不要编造原因）。
+4. **微信认证审核**：跟进审核结果，驳回则按平台真实意见补资料。
+5. **联通云开发**：解决 `ret: 1000`，创建环境、部署两个云函数、设 `FOOTPRINTS_MANAGER_KEY` 环境变量（只放云端，不进源码）、填 `public/data/sync-config.json` 的 `envId` 并重新 build、配置网页鉴权；然后用测试旅行做小程序 ↔ 官网真实新增/上传/修改/删除/再次同步验收。
+6. **真机全量回归**：清理 IDE 模拟器里的本地 QA 数据；在手机上验三个标签、横滑、国内省份城市、国际国家目录、详情路线、统一相册、随记、备份。
+7. **提交审核并发布**：前置条件满足后，在版本管理选 1.2.1 提交审核，通过后再点发布。只有平台显示线上版本才算上架。
+8. **WorkBuddy 分享渠道**：单独重新发布，它不走 git。
+
+## 10. 给下一个 AI 的标准接手指令（可直接复制）
+
+```text
+接手 jayzneray/our-footprints（品牌「留标」）。
+
+先读仓库根 AGENTS.md——它是唯一权威现状、对接全景、修改 SOP、验证清单、红线和当前状态。HANDOFF.md 只是历史过程归档，里面的版本状态/标签命名/测试命令已被后续轮次覆盖，不要当现状，也不要凭聊天摘要推断发布状态。
+
+流程：先复现再修改。改官网只动 src/ 与数据源，跑 python3 build.py，禁止手改 index.html；改了公开数据就同时跑 python3 tools/generate_miniprogram_catalog.py 同步小程序目录。改小程序直接编辑 miniprogram/ 原生 WXML/WXSS/JS，保留三标签「旅行/足迹/随记」、统一 .page-head、单列大图卡片、disableScroll + scroll-view + tabSwipe、隐私授权弹窗、统一相册；不要恢复旧大首页、文字表格、独立「补充照片」或原生地图。
+
+改完跑 AGENTS.md §6 全套验证（构建可复现、8 组 node --test、JS 语法、WXML 事件绑定、Pages 线上 sha256 一致），并在真实浏览器/微信界面验收。
+
+状态用命令现查：git status -sb / git log -1 / shasum / Pages API / 公众平台页面。GitHub 凭据已托管在 macOS 钥匙串，直接 git push origin main；小程序开发版用开发者工具 CLI 上传（不带 -i）。不要把上传开发版、commit、push 说成云端同步、审核通过或上架。
+
+当前：官网新版已上线；小程序 1.2.1 为已上传开发版（未审核未上架）；云同步未联通（envId 空）；GitHub 推送完成。外部阻塞（管理员扫码改名、备案短信核验、认证、UGC/隐私声明、云环境、真机回归、提交审核发布、WorkBuddy 渠道）列在 AGENTS.md §9，逐项如实列出、不要循环重试。
+
+完成后更新 AGENTS.md §4 改动清单与 §7 当前状态，再提交推送；不提交任何凭据、私有配置、QA 数据或私人原片。
+```

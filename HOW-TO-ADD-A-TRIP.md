@@ -1,6 +1,10 @@
 # 怎么加一段新旅行（大约 5 分钟）
 
-网站的内容全部来自两个文件，页面会自己从里面生成，不用改 `index.html`：
+> **接手先读 [AGENTS.md](AGENTS.md)**：唯一权威的对接全景、修改 SOP、验证清单与红线。
+> 关键：改完这两个数据文件后，**官网和小程序都要重新生成**（`python3 build.py` + `python3 tools/generate_miniprogram_catalog.py`），否则两边内容分叉。
+> 本文只讲「加一段旅行」的操作；下面的字体/预览命令以当前仓库为准。
+
+网站的内容全部来自两个文件，页面会自己从里面生成，不用改 `index.html`（生成物）：
 
 - `public/data/places.json`：地点（一个城市或一个地方），包括坐标和照片。
 - `public/data/trips.json`：旅行（一段行程），引用上面的地点。
@@ -9,13 +13,7 @@
 
 1. 新建文件夹 `public/photos/<地点id>/`，地点 id 用小写英文和连字符，例如 `kyoto`、`fuzhou-jx`。
 2. 照片命名为 `01.webp`、`02.webp`……（长边不超过 2000 像素），每张配一张缩略图 `01-thumb.webp`、`02-thumb.webp`……（长边 480 像素，保持原比例，不要裁成方形）。
-3. 不想手动转换：把原图（jpg/png）放进一个文件夹，在 `build_photos.py` 顶部的 `PLACES` 列表里加一行，改好 `SRC` 路径，然后运行：
-
-   ```bash
-   python3 build_photos.py
-   ```
-
-   它会生成上面的大图和缩略图，并重写 `places.json`。注意它会按 `PLACES` 列表重建整个 `places.json`，如果你手动给地点加过 `memory`、`date`，或给照片加过 `focusY`、`titleBelow`、`visit`，运行后要补回去；只加一两个地点时，手动转换图片、手写 JSON 更稳妥。
+3. **照片转换脚本 `build_photos.py` 已不存在，不要引用或运行它。** 目前没有维护中的批量转换脚本：请把原图手动转成 `01.webp` / `01-thumb.webp`（可用 `cwebp`、`sips` 或图片工具），再手写 `places.json` 里的对应条目。只加一两个地点时手动更稳妥，不会误重写整个文件。
 
 ## 第 2 步：在 places.json 里加地点
 
@@ -95,25 +93,26 @@
 
 没写的可选字段页面会自动跳过，不会显示空白或「undefined」。天数、地方数、大约公里数（按各站坐标直线距离相加）都由页面自动算。
 
-## 第 4 步：补字体（有新汉字时）
+## 第 4 步：补字体（有新汉字时，可选）
 
-标题用的宋体是精简过的字体子集，新地名、新标题里如果有没用过的字，会显示成系统字体。运行一次：
+标题用的宋体是精简过的字体子集，新地名、新标题里如果有没用过的字，会显示成系统字体。**只有真出现缺字才需要跑**，当前页面用的是 `public/v9/fonts/serif-sc*.woff2`：
 
 ```bash
-python3 tools/build-font-subset.py --source /tmp/nss.ttf
+python3 tools/font-subset.py
 ```
 
-`/tmp/nss.ttf` 不在的话，按 `tools/README.md` 下载 Noto Serif SC 源字体，把 `--source` 换成下载的文件路径。
+它会改 `src/style.css` 的 unicode-range 并重写 woff2，之后要再 `python3 build.py`。
+`tools/build-font-subset.py` 输出的是**旧文件** `public/fonts/noto-serif-sc-500-subset.woff`，当前页面不用那一套，别用它。依赖与环境变量见 `tools/README.md`。
 
 ## 第 5 步：本地预览
 
-在 `travel-site` 目录下运行：
+在**仓库根目录**运行（页面要 fetch JSON，不能用 `file://`；`serve.js` 是 Node 脚本，别用 python3 跑）：
 
 ```bash
-python3 -m http.server 8799
+node tools/serve.js          # 默认 http://127.0.0.1:8809/
 ```
 
-浏览器打开 <http://localhost:8799/>，检查：
+浏览器打开 <http://127.0.0.1:8809/>，检查：
 
 - 左边「旅行」里出现了新卡片，年份对不对；
 - 点开后右边地图缩放到那个国家，城市和路线对不对；
@@ -125,4 +124,12 @@ python3 -m http.server 8799
 python3 -c "import json;json.load(open('public/data/trips.json'));json.load(open('public/data/places.json'));print('OK')"
 ```
 
-确认没问题后再提交和发布。
+确认没问题后，**重新生成官网和小程序目录，再跑验证**：
+
+```bash
+python3 build.py
+python3 tools/generate_miniprogram_catalog.py
+node --test miniprogram/tests/*.test.js
+```
+
+最后按 AGENTS.md §5.7 提交并 `git push origin main`。完整验证清单见 AGENTS.md §6。
