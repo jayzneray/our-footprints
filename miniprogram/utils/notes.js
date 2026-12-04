@@ -29,14 +29,14 @@ function normalizeNote(note) {
 function readNotes() {
   let raw;
   try { raw = wx.getStorageSync(INDEX_KEY); }
-  catch (error) { throw new Error('无法读取本机手记，请稍后重试'); }
+  catch (error) { throw new Error('无法读取本机随记，请稍后重试'); }
   if (!raw) return [];
   let notes = raw;
   if (typeof raw === 'string') {
     try { notes = JSON.parse(raw); }
-    catch (error) { throw new Error('本机手记数据暂时无法读取，原数据尚未被覆盖'); }
+    catch (error) { throw new Error('本机随记数据暂时无法读取，原数据尚未被覆盖'); }
   }
-  if (!Array.isArray(notes)) throw new Error('本机手记数据格式异常，原数据尚未被覆盖');
+  if (!Array.isArray(notes)) throw new Error('本机随记数据格式异常，原数据尚未被覆盖');
   return notes.map(normalizeNote).filter(Boolean);
 }
 
@@ -69,7 +69,7 @@ function upsertNote(input) {
 }
 
 function mergeNotes(incoming) {
-  if (!Array.isArray(incoming)) throw new Error('备份中的手记格式不正确');
+  if (!Array.isArray(incoming)) throw new Error('备份中的随记格式不正确');
   const byId = new Map(readNotes().map((note) => [note.id, note]));
   let count = 0;
   incoming.forEach((item) => {

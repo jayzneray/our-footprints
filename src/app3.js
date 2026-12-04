@@ -30,7 +30,7 @@ function renderHome(view){
  var nc=isMob()?3:6,cols=[];for(var c=0;c<nc;c++)cols.push(MOS.filter(function(p,k){return k%nc===c}).slice(0,2));
  h+='<section class="hero hero-m" id="globe"><div class="mosaic" aria-hidden="true">'+cols.map(function(col,c){return '<div class="mc mc'+c+'">'+col.map(function(p){return img(p,{eager:true,alt:'',sizes:isMob()?'34vw':'17vw'})}).join('')+'</div>'}).join('')+'</div>'+
   '<div class="hglobe"><div class="gl-canvas" id="gl"></div></div><div class="gscrub" id="gscrub"></div>'+
-  '<div class="cap"><div class="eyebrow latin">'+yr+'</div><h1>'+chars('旅行日志',.45)+'</h1><div class="en latin">Somewhere between here and everywhere</div><div class="hero-actions"><a class="hero-idx" href="#/trips">'+journeyLine().text+' · 探索旅行'+ARROW+'</a><button type="button" data-note-new>'+icon('plus')+'记一笔</button></div></div>'+
+  '<div class="cap"><div class="eyebrow latin">'+yr+'</div><h1>'+chars('留标',.45)+'</h1><div class="en latin">Somewhere between here and everywhere</div><div class="hero-actions"><a class="hero-idx" href="#/trips">'+journeyLine().text+' · 探索旅行'+ARROW+'</a><button type="button" data-note-new>'+icon('plus')+'记一笔</button></div></div>'+
   '<div class="gl-card" id="glcard" aria-live="polite"></div>'+
   '<div class="ghint">拖动地球，点一条线</div><a class="cue" href="#homeHub" data-scroll="homeHub">我的手账<i></i></a></section>';
  h+='<section class="home-hub" id="homeHub">'+homeHubHTML()+'</section>';
@@ -179,7 +179,7 @@ function tripCard(t,n,L){
 function rboxHTML(t){var seen={},chips=[];t.stops.forEach(function(s,i){if(s.area||seen[s.city])return;seen[s.city]=1;chips.push('<button type="button" class="chip" data-si="'+i+'">'+esc(s.city)+'</button>')});
  var n=t.nights||t.dayCount;return '<div class="rbox"><div class="rinfo">'+(n?'<div class="dn latin">'+p2(n)+'</div><div class="dl">'+(t.nights?'nights':'days')+'</div>':'')+(chips.length?'<div class="chips">'+chips.join('')+'</div>':'')+'</div>'+
  '<a class="rthumb" href="#/trip/'+t.id+'" tabindex="-1">'+thumbs(t,'rth')+'</a>'+'</div>'}
-function footHTML(){return '<div class="foot"><div>旅行日志 · 兴兴嘉怡一起</div><div>背景音乐：Erik Satie《Gymnopédie No. 1》，Robin Alciatore 演奏；Chopin《降 E 大调夜曲 Op. 9 No. 2》，Frank Lévy 演奏。均为公有领域录音，来自 <a href="https://musopen.org/" target="_blank" rel="noopener">Musopen</a> / <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>。</div></div>'}
+function footHTML(){return '<div class="foot"><div>留标 · 兴兴嘉怡一起</div><div>背景音乐：Erik Satie《Gymnopédie No. 1》，Robin Alciatore 演奏；Chopin《降 E 大调夜曲 Op. 9 No. 2》，Frank Lévy 演奏。均为公有领域录音，来自 <a href="https://musopen.org/" target="_blank" rel="noopener">Musopen</a> / <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>。</div></div>'}
 
 function setupHome(view){
  reveal(view);
@@ -336,14 +336,11 @@ function renderIndex(view){
  var yl=idxReadParams().y;
  var h='<section class="idx"><div class="iw">';
  var jl=journeyLine();
- h+='<header class="idx-h"><div><div class="k latin">Travel Index</div><h1>全部旅行</h1>'+
-  '<p class="lede">一段一行。'+esc(jl.text)+'。按年份、同行方式或关键词找，点开就是完整记录。</p></div>'+
+ h+='<header class="idx-h"><div><h1>旅行</h1></div>'+
   '<div class="idx-stats">'+
    '<div class="idx-stat"><b>'+jl.n+'</b><span>段旅行'+(jl.c?' · '+jl.c+' 合集':'')+'</span></div>'+
    '<div class="idx-stat"><b>'+S.countries+'</b><span>个国家</span></div>'+
    '<div class="idx-stat"><b>'+S.cities+'</b><span>座城市</span></div>'+
-   '<div class="idx-stat"><b>'+ALLPH.length+'</b><span>张照片</span></div>'+
-   '<div class="idx-stat"><b>'+fmtNum(S.km)+'</b><span>公里</span></div>'+
   '</div></header>';
  h+='<div class="idx-bar"><div class="idx-primary">'+
   '<label class="idx-search">'+icon('search')+'<span class="sr">搜索行程、城市或年份</span><input id="idxQ" type="search" autocomplete="off" placeholder="搜行程、城市、国家、日记…"></label>'+

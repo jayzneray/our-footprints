@@ -1,6 +1,7 @@
 const content = require('../../utils/content');
 const preferences = require('../../utils/preferences');
 const cloud = require('../../utils/cloud');
+const tabSwipe = require('../../utils/tabSwipe');
 
 Page({
   data: {
@@ -95,6 +96,8 @@ Page({
   openNotes() { wx.switchTab({ url: '/pages/notes/index' }); },
   openSync() { wx.navigateTo({ url: '/pages/settings/index' }); },
   onCoverError(event) { this.setData({ [`trips[${Number(event.currentTarget.dataset.index)}].coverError`]: true }); },
+  onTabTouchStart(event) { tabSwipe.start(this, event); },
+  onTabTouchEnd(event) { tabSwipe.end(this, event, 0); },
 
   toggleMusic() {
     if (this.data.musicPlaying && this.audio) {
@@ -109,5 +112,5 @@ Page({
     this.audio.play(); this.setData({ musicPlaying: true });
   },
 
-  onShareAppMessage() { return { title: '我们的足迹', path: '/pages/trips/index' }; }
+  onShareAppMessage() { return { title: '留标', path: '/pages/trips/index' }; }
 });

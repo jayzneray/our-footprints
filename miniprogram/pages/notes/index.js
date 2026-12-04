@@ -2,6 +2,7 @@ const notesStore = require('../../utils/notes');
 const content = require('../../utils/content');
 const backup = require('../../utils/backup');
 const dateUtils = require('../../utils/date');
+const tabSwipe = require('../../utils/tabSwipe');
 
 Page({
   data: {
@@ -32,7 +33,7 @@ Page({
       this.applyFilters();
     } catch (error) {
       this.allNotes = [];
-      this.setData({ notes: [], resultCount: 0, totalCount: 0, loadError: error.message || '手记读取失败' });
+      this.setData({ notes: [], resultCount: 0, totalCount: 0, loadError: error.message || '随记读取失败' });
     }
   },
 
@@ -50,7 +51,10 @@ Page({
   clearSearch() { this.setData({ query: '' }); this.applyFilters(); },
   setScope(event) { this.setData({ scope: event.currentTarget.dataset.value }); this.applyFilters(); },
   toggleBackup() { this.setData({ showBackup: !this.data.showBackup }); },
+  createTrip() { wx.navigateTo({ url: '/pages/trip/editor' }); },
   createNote() { wx.navigateTo({ url: '/pages/notes/editor' }); },
+  onTabTouchStart(event) { tabSwipe.start(this, event); },
+  onTabTouchEnd(event) { tabSwipe.end(this, event, 2); },
 
   editNote(event) {
     const id = event.currentTarget.dataset.id;
@@ -134,7 +138,7 @@ Page({
           const data = backup.validateBackup(JSON.parse(content));
           wx.showModal({
             title: '导入并合并备份？',
-            content: `备份包含 ${data.trips.length} 段本机旅行、${(data.contributions || []).length} 段原旅行补充、${data.notes.length} 篇手记。同 ID 记录会更新，不会删除现有内容。JSON 不携带照片文件。`,
+            content: `备份包含 ${data.trips.length} 段本机旅行、${(data.contributions || []).length} 段原旅行补充、${data.notes.length} 篇随记。同 ID 记录会更新，不会删除现有内容。JSON 不携带照片文件。`,
             confirmText: '导入',
             success: (modal) => {
               if (!modal.confirm) return;
@@ -157,5 +161,5 @@ Page({
     });
   },
 
-  onShareAppMessage() { return { title: '我的手记｜我们的足迹', path: '/pages/notes/index' }; }
+  onShareAppMessage() { return { title: '记录｜留标', path: '/pages/notes/index' }; }
 });

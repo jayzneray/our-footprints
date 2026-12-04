@@ -1521,7 +1521,7 @@ html.sheet-open,html.sheet-open body{overflow:hidden}
 @media (max-width:860px){
  body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
  .quick-add{display:none}
- .mobile-dock{position:fixed;z-index:48;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);height:calc(66px + env(safe-area-inset-bottom));padding:5px 6px env(safe-area-inset-bottom);background:rgba(23,20,17,.97);border-top:1px solid var(--line2);backdrop-filter:blur(16px)}
+ .mobile-dock{position:fixed;z-index:48;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);height:calc(66px + env(safe-area-inset-bottom));padding:5px 6px env(safe-area-inset-bottom);background:rgba(23,20,17,.97);border-top:1px solid var(--line2);backdrop-filter:blur(16px)}
  .mobile-dock>a,.mobile-dock>button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:54px;color:#A69B8E;font-size:10px;letter-spacing:.05em}
  .mobile-dock svg{width:21px;height:21px}
  .mobile-dock>a.on{color:var(--acc)}
@@ -1555,7 +1555,7 @@ html.sheet-open,html.sheet-open body{overflow:hidden}
  .idx-h .k{margin-bottom:10px}
  .idx-h h1{font-size:38px}
  .idx-h .lede{display:none}
- .idx-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:22px}
+ .idx-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:22px}
  .idx-stat{min-width:0}
  .idx-stat b{font-size:23px}
  .idx-stat span{margin-top:6px;font-size:10px;letter-spacing:0;line-height:1.4}

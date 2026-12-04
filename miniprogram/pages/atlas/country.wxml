@@ -1,15 +1,12 @@
 <view wx:if="{{country}}" class="page country-page">
   <view class="country-hero">
-    <view class="eyebrow">COUNTRY ARCHIVE</view>
+    <view class="eyebrow">国际旅行</view>
     <view class="display-title">{{country.name}}</view>
-    <view class="country-english">{{country.english}}</view>
-    <view class="country-stats"><view><text>{{country.tripCount}}</text><small>段旅行</small></view><view><text>{{country.cityCount}}</text><small>座城市</small></view><view><text>{{country.photoCount}}</text><small>张照片</small></view></view>
+    <view class="country-stats"><text>{{country.tripCount}} 段旅行</text><text>{{country.cityCount}} 座城市</text><text>{{country.photoCount}} 张照片</text></view>
   </view>
 
-  <map wx:if="{{map}}" class="native-map country-map" latitude="{{map.latitude}}" longitude="{{map.longitude}}" scale="{{map.scale}}" markers="{{map.markers}}" enable-zoom enable-scroll enable-rotate="{{false}}" />
-
   <section class="country-section">
-    <view class="eyebrow">JOURNEYS</view><view class="section-title">在这里的旅行</view>
+    <view class="section-title">旅行</view>
     <view class="country-trips">
       <button wx:for="{{country.trips}}" wx:key="id" class="trip-row" data-id="{{item.id}}" bindtap="openTrip">
         <view class="trip-row-cover"><image wx:if="{{item.thumbUrl}}" src="{{item.thumbUrl}}" mode="aspectFill" lazy-load /></view>
@@ -19,7 +16,7 @@
   </section>
 
   <section class="country-section">
-    <view class="country-gallery-heading"><view><view class="eyebrow">PHOTO ARCHIVE</view><view class="section-title">照片档案</view></view><text>点按看大图</text></view>
+    <view class="country-gallery-heading"><view class="section-title">照片</view><text>点按看大图</text></view>
     <view wx:if="{{country.photos.length}}" class="country-photo-grid">
       <button wx:for="{{country.photos}}" wx:key="id" class="country-photo" data-index="{{index}}" bindtap="previewPhoto">
         <image wx:if="{{!item.error}}" src="{{item.thumb}}" mode="aspectFill" lazy-load data-index="{{index}}" binderror="onPhotoError" />

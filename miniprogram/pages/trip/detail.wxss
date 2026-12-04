@@ -1,5 +1,5 @@
 .detail-page { min-height: 100vh; padding-bottom: calc(48rpx + env(safe-area-inset-bottom)); }
-.detail-cover { position: relative; display: block; width: 100%; height: 590rpx; overflow: hidden; background: #0e0d0b; }
+.detail-cover { position: relative; display: block; width: 100% !important; height: 590rpx; overflow: hidden; background: #0e0d0b; }
 .detail-cover.portrait { height: 730rpx; }
 .detail-cover > image { width: 100%; height: 100%; }
 .cover-hint { position: absolute; right: 24rpx; bottom: 24rpx; padding: 7rpx 16rpx; border-radius: 999rpx; background: rgba(23,20,16,.72); color: #f5f0e8; font-size: 20rpx; }
@@ -59,7 +59,7 @@
 .day-title { margin-top: 18rpx; font-size: 31rpx; font-weight: 500; }
 .day-text { display: block; margin-top: 14rpx; color: #d4ccc1; font-size: 26rpx; line-height: 1.9; white-space: pre-wrap; }
 .day-extra { margin-top: 18rpx; padding-top: 16rpx; border-top: 1rpx solid #40372d; color: #a99f91; font-size: 21rpx; }
-.day-photos { margin: 22rpx -28rpx -28rpx; padding: 0 28rpx 28rpx; white-space: nowrap; }
+.day-photos { width: 100%; margin-top: 22rpx; padding-bottom: 2rpx; white-space: nowrap; }
 .day-photos > view { display: flex; gap: 12rpx; }
 .day-photos button { flex: 0 0 190rpx; width: 190rpx; height: 190rpx; overflow: hidden; border-radius: 12rpx; }
 .day-photos image { width: 100%; height: 100%; }

@@ -21,6 +21,6 @@
 .add-photo { display: flex; height: 210rpx; flex-direction: column; align-items: center; justify-content: center; border: 1rpx dashed #6c593b; border-radius: 14rpx; color: #d7b982; }
 .add-photo > text { font-size: 42rpx; }
 .add-photo small { margin-top: 8rpx; color: #a99f91; font-size: 20rpx; }
-.save-note { margin-top: 30rpx; }
-.delete-note { margin-top: 16rpx; }
+.save-note { width: 100% !important; margin-top: 30rpx; }
+.delete-note { width: 100% !important; margin-top: 16rpx; }
 .editor-privacy { margin-top: 24rpx; text-align: center; }

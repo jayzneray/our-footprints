@@ -1,0 +1,11 @@
+<view wx:if="{{name}}" class="page province-page">
+  <view class="province-heading"><view class="eyebrow">国内旅行</view><view class="display-title">{{name}}</view><view class="province-summary">{{cities.length}} 座城市 · {{photoCount}} 张照片</view></view>
+  <view class="province-city-list">
+    <button wx:for="{{cities}}" wx:key="name" class="province-city-card" data-index="{{index}}" bindtap="previewCity">
+      <view class="province-city-cover"><image wx:if="{{item.cover && !item.coverError}}" src="{{item.cover}}" mode="aspectFill" lazy-load data-index="{{index}}" binderror="onCityCoverError" /><view wx:else>{{item.name}}</view></view>
+      <view class="province-city-copy"><view><text>{{item.name}}</text><text>{{item.photoCount}} 张照片</text></view><text class="province-city-action">翻看照片 →</text></view>
+    </button>
+  </view>
+  <button class="secondary-button province-all" bindtap="openChina">查看国内旅行合集</button>
+</view>
+<view wx:else class="page empty-state"><text class="empty-title">旅行暂时打不开</text><text class="empty-copy">{{message || '正在读取……'}}</text><button class="secondary-button" bindtap="goBack">返回足迹</button></view>

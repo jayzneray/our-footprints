@@ -1,17 +1,18 @@
 .index-page { padding-top: 28rpx; }
 .index-hero { padding: 18rpx 2rpx 30rpx; }
-.hero-topline { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22rpx; }
-.hero-tools { display: flex; gap: 8rpx; }
-.hero-tools button { min-width: 76rpx; min-height: 56rpx; padding: 0 14rpx; color: #a99f91; font-size: 22rpx; }
-.index-hero .display-title { margin: 0; font-size: 48rpx; }
-.add-button { width: 100%; margin-top: 28rpx; }
-.stats-band { display: flex; margin: 0 -32rpx; padding: 26rpx 24rpx; border-top: 1rpx solid #40372d; border-bottom: 1rpx solid #40372d; }
+.hero-topline { display: flex; align-items: center; justify-content: space-between; gap: 20rpx; min-height: 72rpx; margin-bottom: 22rpx; }
+.hero-tools { display: flex; flex: 0 0 auto; align-items: center; gap: 4rpx; }
+.hero-tools button { flex: 0 0 auto; min-width: 72rpx; min-height: 64rpx; padding: 0 10rpx; color: #a99f91; font-size: 22rpx; white-space: nowrap; }
+.index-hero .display-title { flex: 0 0 auto; min-width: 0; margin: 0; font-size: 48rpx; white-space: nowrap; }
+.add-button { width: 686rpx !important; margin-top: 28rpx; }
+.stats-band { display: flex; width: 100%; padding: 26rpx 8rpx; border-top: 1rpx solid #40372d; border-bottom: 1rpx solid #40372d; }
 .stats-band > view { flex: 1; text-align: center; }
 .stats-band text { display: block; color: #f5f0e8; font-family: Georgia, serif; font-size: 42rpx; line-height: 1.2; }
 .stats-band small { display: block; margin-top: 6rpx; color: #a99f91; font-size: 21rpx; }
 .continue-card { display: flex; align-items: center; margin-top: 30rpx; padding: 20rpx; border: 1rpx solid #554834; border-radius: 20rpx; background: #211c17; }
 .continue-card image { width: 112rpx; height: 112rpx; border-radius: 12rpx; }
 .continue-copy { flex: 1; min-width: 0; padding: 0 20rpx; }
+.continue-label { margin-top: 5rpx; color: #a99f91; font-size: 21rpx; }
 .continue-title { overflow: hidden; margin-top: 5rpx; font-size: 29rpx; text-overflow: ellipsis; white-space: nowrap; }
 .continue-meta { margin-top: 7rpx; color: #a99f91; font-size: 22rpx; }
 .continue-arrow { padding-right: 12rpx; color: #d7b982; font-size: 34rpx; }
@@ -23,11 +24,11 @@
 .catalog-heading { display: flex; align-items: flex-end; justify-content: space-between; margin: 54rpx 0 24rpx; }
 .catalog-heading .section-title { margin-top: 8rpx; }
 .catalog-total { color: #a99f91; font-size: 23rpx; }
-.scope-scroll { margin: 0 -32rpx; padding: 0 32rpx; }
+.scope-scroll { width: 100%; }
 .scope-row { padding-bottom: 20rpx; }
-.index-tools { display: flex; gap: 14rpx; }
-.index-tools .search-field { flex: 1; }
-.filter-toggle { width: 118rpx; border: 1rpx solid #4b4135; border-radius: 18rpx; color: #d7b982; font-size: 25rpx; }
+.index-tools { display: flex; align-items: center; gap: 14rpx; width: 100%; }
+.index-tools .search-field { flex: 1; min-width: 0; }
+.filter-toggle { display: flex; flex: 0 0 104rpx; align-items: center; justify-content: center; width: 104rpx; min-height: 88rpx; border: 1rpx solid #4b4135; border-radius: 18rpx; color: #d7b982; font-size: 25rpx; white-space: nowrap; }
 .filter-panel { margin-top: 18rpx; padding: 24rpx 20rpx; border: 1rpx solid #40372d; border-radius: 18rpx; background: #1d1914; }
 .filter-label { margin: 10rpx 0 14rpx; color: #a99f91; font-size: 22rpx; }
 .who-row { flex-wrap: wrap; white-space: normal; }

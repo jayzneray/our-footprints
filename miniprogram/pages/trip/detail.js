@@ -153,6 +153,6 @@ Page({
   goHome() { wx.switchTab({ url: '/pages/trips/index' }); },
   onShareAppMessage() {
     const trip = this.data.trip;
-    return { title: trip ? `${trip.title}｜我们的足迹` : '我们的足迹', path: `/pages/trip/detail?id=${encodeURIComponent(this.tripId || '')}`, imageUrl: trip ? trip.coverPath : '' };
+    return { title: trip ? `${trip.title}｜留标` : '留标', path: `/pages/trip/detail?id=${encodeURIComponent(this.tripId || '')}`, imageUrl: trip ? trip.coverPath : '' };
   }
 });

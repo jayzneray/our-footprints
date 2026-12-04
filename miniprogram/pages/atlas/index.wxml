@@ -1,60 +1,32 @@
-<view class="page atlas-page">
-  <view class="atlas-hero">
-    <view class="eyebrow">FOOTPRINT ATLAS</view>
-    <view class="display-title">世界很大，<text class="gold">慢慢走。</text></view>
-    <view class="section-copy">点开一个国家，或从国内的六座城市开始。每一个标记后面，都是真实走过的旅行。</view>
+<view class="page atlas-page" bindtouchstart="onTabTouchStart" bindtouchend="onTabTouchEnd">
+  <view class="atlas-heading">
+    <view class="eyebrow">按地点回看</view>
+    <view class="display-title">旅行足迹</view>
   </view>
 
   <view class="atlas-switch" role="tablist">
-    <button class="{{mode === 'world' ? 'active' : ''}}" data-mode="world" bindtap="setMode" role="tab">全球足迹 · {{stats.countries}}</button>
-    <button class="{{mode === 'china' ? 'active' : ''}}" data-mode="china" bindtap="setMode" role="tab">国内日记 · {{cities.length}}</button>
+    <button class="{{mode === 'world' ? 'active' : ''}}" data-mode="world" bindtap="setMode" role="tab">国际旅行 · {{stats.countries}}</button>
+    <button class="{{mode === 'china' ? 'active' : ''}}" data-mode="china" bindtap="setMode" role="tab">国内旅行 · {{provinces.length}}</button>
   </view>
 
-  <view class="atlas-map-wrap">
-    <map id="atlas-map" class="native-map atlas-map" latitude="{{map.latitude}}" longitude="{{map.longitude}}" scale="{{map.scale}}" markers="{{map.markers}}" bindmarkertap="onMarkerTap" show-location="{{false}}" enable-zoom enable-scroll enable-rotate="{{false}}" />
-    <view class="map-caption">{{mode === 'world' ? '点地图标记，查看这个国家的旅行' : '国内合集不按先后顺序连线，只标记到过的城市'}}</view>
-  </view>
-
-  <view wx:if="{{mode === 'world'}}">
-    <view wx:if="{{selectedCountry}}" class="selection-card">
-      <view class="selection-heading"><view><view class="eyebrow">SELECTED COUNTRY</view><view class="selection-title">{{selectedCountry.name}} <text>{{selectedCountry.english}}</text></view></view><button class="selection-close" bindtap="setMode" data-mode="world">×</button></view>
-      <view class="selection-meta">{{selectedCountry.tripCount}} 段旅行 · {{selectedCountry.cityCount}} 座城 · {{selectedCountry.photoCount}} 张照片</view>
-      <button class="primary-button selection-open" data-name="{{selectedCountry.name}}" bindtap="openCountry">打开国家档案</button>
-      <view wx:for="{{selectedCountry.trips}}" wx:key="id" class="selected-trip" data-id="{{item.id}}" bindtap="openTrip" role="button"><text>{{item.title}}</text><small>{{item.dateLabel}}</small><b>→</b></view>
-    </view>
-
-    <view class="atlas-section-heading"><view class="section-title">国家档案</view><text>按旅行数量排列</text></view>
+  <view wx:if="{{mode === 'world'}}" class="atlas-directory">
+    <view class="atlas-section-heading"><view class="section-title">按国家看看</view><text>{{countries.length}} 个国家</text></view>
     <view class="country-grid">
       <button wx:for="{{countries}}" wx:key="name" class="country-card" data-name="{{item.name}}" bindtap="openCountry">
         <view class="country-cover"><image wx:if="{{item.cover && !item.coverError}}" src="{{item.cover}}" mode="aspectFill" lazy-load data-index="{{index}}" binderror="onCountryCoverError" /><view wx:else class="country-fallback">{{item.name}}</view><text>{{item.tripCount}} 段旅行</text></view>
-        <view class="country-card-copy"><view>{{item.name}}<text>→</text></view><small>{{item.english}}</small><p>{{item.cityCount}} 城 · {{item.photoCount}} 张照片</p></view>
+        <view class="country-card-copy"><view class="country-card-title"><text>{{item.name}}</text><text>→</text></view><text class="country-english">{{item.english}}</text><text class="country-meta">{{item.cityCount}} 城 · {{item.photoCount}} 张照片</text></view>
       </button>
     </view>
   </view>
 
-  <view wx:else>
-    <view wx:if="{{selectedCity}}" class="selection-card city-selection">
-      <view class="selection-heading"><view><view class="eyebrow">{{selectedCity.province}} · CHINA</view><view class="selection-title">{{selectedCity.name}}</view></view></view>
-      <view class="selection-meta">这里留下了 {{selectedCity.photoCount}} 张照片</view>
-      <button class="primary-button selection-open" bindtap="previewSelectedCity">翻看这座城市的照片</button>
+  <view wx:else class="atlas-directory">
+    <view class="atlas-section-heading"><view class="section-title">按省份看看</view><text>再选城市</text></view>
+    <view class="province-list">
+      <button wx:for="{{provinces}}" wx:key="name" class="province-card" data-name="{{item.name}}" bindtap="openProvince">
+        <view class="province-cover"><image wx:if="{{item.cover && !item.coverError}}" src="{{item.cover}}" mode="aspectFill" lazy-load data-index="{{index}}" binderror="onProvinceCoverError" /><view wx:else class="country-fallback">{{item.name}}</view></view>
+        <view class="province-copy"><view class="province-title"><text>{{item.name}}</text><text>→</text></view><text class="province-cities">{{item.cityNames}}</text><text class="province-meta">{{item.cities.length}} 座城市 · {{item.photoCount}} 张照片</text></view>
+      </button>
     </view>
-
-    <button class="china-diary-entry" bindtap="openChina">
-      <view><view class="eyebrow">THE CHINA JOURNAL</view><view class="section-title">慢慢走遍大好河山</view><view class="section-copy">山东、河北、江苏、江西 · 六城完整相册</view></view><text>打开日记 →</text>
-    </button>
-
-    <view wx:for="{{provinces}}" wx:key="name" wx:for-index="provinceIndex" class="province-section">
-      <view class="atlas-section-heading"><view class="section-title">{{item.name}}</view><text>{{item.cities.length}} 座城市</text></view>
-      <view class="china-city-list">
-        <view wx:for="{{item.cities}}" wx:for-item="city" wx:for-index="cityIndex" wx:key="name" class="china-city-card">
-          <button class="city-photo" data-index="{{city.markerId - 1}}" bindtap="previewCity" aria-label="查看{{city.name}}照片">
-            <image wx:if="{{city.cover && !city.coverError}}" src="{{city.cover}}" mode="aspectFill" lazy-load data-province-index="{{provinceIndex}}" data-city-index="{{cityIndex}}" binderror="onCityCoverError" />
-            <view wx:else class="country-fallback">{{city.name}}</view>
-            <text>{{city.photoCount}} 张</text>
-          </button>
-          <view class="city-card-meta"><text>{{city.name}}</text><small>{{city.province}}</small></view>
-        </view>
-      </view>
-    </view>
+    <button class="china-all" bindtap="openChina">查看国内旅行合集 <text>→</text></button>
   </view>
 </view>

@@ -19,7 +19,7 @@ Page({
     this.tripChoices = [{ id: '', title: '不关联旅行' }]
       .concat(content.listTrips().map((trip) => ({ id: trip.id, title: trip.title })));
     this.setData({ id, today, date: today, tripNames: this.tripChoices.map((trip) => trip.title) });
-    wx.setNavigationBarTitle({ title: id ? '编辑手记' : '写手记' });
+    wx.setNavigationBarTitle({ title: id ? '编辑随记' : '写随记' });
     if (id) this.loadNote(id, today);
     else if (options.trip) this.prefillTrip(options.trip, today);
   },
@@ -28,7 +28,7 @@ Page({
     try {
       const note = notesStore.getNote(id);
       if (!note) {
-        wx.showModal({ title: '没有找到这篇手记', content: '它可能已经被删除。', showCancel: false, success: () => this.goBack() });
+        wx.showModal({ title: '没有找到这篇随记', content: '它可能已经被删除。', showCancel: false, success: () => this.goBack() });
         return;
       }
       this.originalPhotos = note.photos.map((photo) => ({ ...photo }));
@@ -41,7 +41,7 @@ Page({
         photos: note.photos.map((photo) => ({ ...photo, error: false }))
       });
     } catch (error) {
-      wx.showModal({ title: '暂时无法编辑', content: error.message || '手记读取失败，请重试。', showCancel: false, success: () => this.goBack() });
+      wx.showModal({ title: '暂时无法编辑', content: error.message || '随记读取失败，请重试。', showCancel: false, success: () => this.goBack() });
     }
   },
 
@@ -74,7 +74,7 @@ Page({
   choosePhotos() {
     if (this.data.adding || this.data.saving) return;
     const remaining = MAX_PHOTOS - this.data.photos.length;
-    if (remaining <= 0) { wx.showToast({ title: '每篇手记最多 3 张', icon: 'none' }); return; }
+    if (remaining <= 0) { wx.showToast({ title: '每篇随记最多 3 张', icon: 'none' }); return; }
     this.setData({ adding: true });
     wx.chooseMedia({
       count: remaining,
@@ -136,7 +136,7 @@ Page({
       const removed = this.originalPhotos.filter((photo) => !kept.has(photo.path));
       this.saved = true;
       notesStore.removeUnusedPhotos(removed);
-      wx.showToast({ title: '手记已保存', icon: 'success' });
+      wx.showToast({ title: '随记已保存', icon: 'success' });
       this.goBack();
     } catch (error) {
       this.setData({ saving: false });
@@ -147,8 +147,8 @@ Page({
   deleteNote() {
     if (!this.data.id) return;
     wx.showModal({
-      title: '删除这篇手记？',
-      content: '正文和未被其他手记引用的本机照片将被移除，此操作无法撤销。',
+      title: '删除这篇随记？',
+      content: '正文和未被其他随记引用的本机照片将被移除，此操作无法撤销。',
       confirmText: '删除', confirmColor: '#b85f4d',
       success: (result) => {
         if (!result.confirm) return;

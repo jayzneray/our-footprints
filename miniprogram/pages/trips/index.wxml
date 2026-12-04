@@ -1,10 +1,9 @@
-<view class="page index-page">
+<view class="page index-page" bindtouchstart="onTabTouchStart" bindtouchend="onTabTouchEnd">
   <view class="index-hero">
     <view class="hero-topline">
-      <view class="eyebrow">OUR FOOTPRINTS</view>
+      <view class="display-title">留标</view>
       <view class="hero-tools"><button bindtap="toggleMusic">{{musicPlaying ? '音乐 开' : '音乐 关'}}</button><button bindtap="openSync">同步</button></view>
     </view>
-    <view class="display-title">我们的足迹</view>
     <button class="primary-button add-button" bindtap="createTrip">＋ 记一段旅行</button>
   </view>
 
@@ -17,7 +16,7 @@
 
   <view wx:if="{{continueTrip}}" class="continue-card" bindtap="openTrip" data-id="{{continueTrip.id}}" role="button">
     <image wx:if="{{continueTrip.coverUrl}}" src="{{continueTrip.coverUrl}}" mode="aspectFill" />
-    <view class="continue-copy"><view class="eyebrow">CONTINUE</view><view class="continue-title">{{continueTrip.title}}</view></view>
+    <view class="continue-copy"><view class="continue-label">继续阅读</view><view class="continue-title">{{continueTrip.title}}</view></view>
     <text class="continue-arrow">→</text>
   </view>
 
@@ -27,7 +26,7 @@
     <view class="chip-row scope-row">
       <button class="chip {{scope === 'all' ? 'active' : ''}}" data-value="all" bindtap="setScope">全部</button>
       <button class="chip {{scope === 'favorites' ? 'active' : ''}}" data-value="favorites" bindtap="setScope">收藏</button>
-      <button class="chip {{scope === 'china' ? 'active' : ''}}" data-value="china" bindtap="setScope">国内日记</button>
+      <button class="chip {{scope === 'china' ? 'active' : ''}}" data-value="china" bindtap="setScope">国内旅行</button>
       <button class="chip {{scope === 'local' ? 'active' : ''}}" data-value="local" bindtap="setScope">我添加的</button>
     </view>
   </scroll-view>
@@ -47,7 +46,7 @@
   <view wx:if="{{trips.length}}" class="trip-index-list">
     <view wx:for="{{trips}}" wx:key="id" class="index-item">
       <view class="index-item-main" bindtap="openTrip" data-id="{{item.id}}" role="button" aria-label="查看{{item.title}}">
-        <view class="index-thumb"><image wx:if="{{item.coverUrl && !item.coverError}}" src="{{item.coverUrl}}" mode="aspectFill" lazy-load binderror="onCoverError" data-index="{{index}}" /><view wx:else class="thumb-fallback"><text>OF</text></view><text wx:if="{{item.photoCount}}" class="thumb-count">{{item.photoCount}} 张</text></view>
+        <view class="index-thumb"><image wx:if="{{item.coverUrl && !item.coverError}}" src="{{item.coverUrl}}" mode="aspectFill" lazy-load binderror="onCoverError" data-index="{{index}}" /><view wx:else class="thumb-fallback"><text>留标</text></view><text wx:if="{{item.photoCount}}" class="thumb-count">{{item.photoCount}} 张</text></view>
         <view class="index-copy"><view class="index-date">{{item.dateLabel}}<text wx:if="{{item.custom}}" class="local-badge">新增</text></view><view class="index-title">{{item.title}}</view><view class="index-summary">{{item.summary || item.routeLabel}}</view><view class="index-meta">{{item.metaLabel}}</view></view>
       </view>
       <button class="bookmark-button {{item.favorite ? 'active' : ''}}" catchtap="toggleFavorite" data-id="{{item.id}}" aria-label="{{item.favorite ? '取消收藏' : '收藏'}}{{item.title}}">{{item.favorite ? '★' : '☆'}}</button>

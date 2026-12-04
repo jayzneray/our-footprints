@@ -1,5 +1,5 @@
 {
-  "description": "我们的足迹：可编辑并与官网同步的旅行空间",
+  "description": "留标：记录旅行、照片和随记",
   "compileType": "miniprogram",
   "cloudfunctionRoot": "../cloudfunctions/",
   "libVersion": "3.8.12",

@@ -1,7 +1,4 @@
-.editor-page { padding-top: 28rpx; padding-bottom: 0; }
-.editor-heading { display: flex; align-items: center; justify-content: space-between; padding: 4rpx 2rpx 26rpx; }
-.editor-title { font-size: 40rpx; font-weight: 600; }
-.editor-sync { min-width: 88rpx; min-height: 56rpx; color: #a99f91; font-size: 24rpx; }
+.editor-page { padding-top: 20rpx; padding-bottom: 0; }
 .form-section { margin-bottom: 20rpx; padding: 26rpx; border: 1rpx solid #352e26; border-radius: 20rpx; background: #1d1915; }
 .field { display: block; min-width: 0; }
 .field-label { color: #c9c0b4; font-size: 24rpx; font-weight: 500; }
@@ -18,14 +15,14 @@
 .section-row > button { min-width: 88rpx; min-height: 56rpx; color: #d7b982; font-size: 24rpx; }
 .photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12rpx; }
 .photo-item { position: relative; width: 100%; height: 220rpx; overflow: hidden; border-radius: 14rpx; background: #2b251f; }
-.photo-preview, .photo-preview image { width: 100%; height: 100%; }
+.photo-preview, .photo-preview image { width: 100% !important; height: 100%; }
 .photo-error { display: flex; height: 100%; align-items: center; justify-content: center; color: #a99f91; font-size: 20rpx; }
-.remove-photo { position: absolute; z-index: 2; top: 4rpx; right: 4rpx; width: 56rpx; height: 56rpx; border-radius: 50%; background: rgba(20,17,14,.82); color: #fff; font-size: 34rpx; line-height: 52rpx; }
+.remove-photo { position: absolute; z-index: 2; top: 4rpx; right: 4rpx; width: 56rpx !important; min-width: 0; height: 56rpx; padding: 0; border-radius: 50%; background: rgba(20,17,14,.82); color: #fff; font-size: 34rpx; line-height: 52rpx; }
 .cover-badge { position: absolute; top: 10rpx; left: 10rpx; padding: 3rpx 9rpx; border-radius: 6rpx; background: rgba(23,20,16,.78); color: #ead5ae; font-size: 18rpx; }
 .photo-controls { position: absolute; right: 0; bottom: 0; left: 0; display: flex; height: 54rpx; background: rgba(23,20,16,.82); }
 .photo-controls button { flex: 1; min-width: 0; color: #ead5ae; font-size: 22rpx; }
 .photo-controls button[disabled] { opacity: .2; }
-.upload-photo { width: 100%; min-height: 84rpx; margin-top: 18rpx; border: 1rpx dashed #6b5b47; border-radius: 14rpx; color: #d7b982; font-size: 26rpx; }
+.upload-photo { width: 100% !important; min-height: 84rpx; margin-top: 18rpx; border: 1rpx dashed #6b5b47; border-radius: 14rpx; color: #d7b982; font-size: 26rpx; }
 .description-input { width: 100%; min-height: 240rpx; margin-top: 12rpx; padding: 12rpx 0; color: #f5f0e8; font-size: 28rpx; line-height: 1.8; }
 .day-editor { margin-top: 18rpx; padding: 20rpx; border: 1rpx solid #3c332a; border-radius: 14rpx; background: #211c17; }
 .day-editor-top { display: flex; align-items: center; gap: 16rpx; color: #9f9588; font-size: 21rpx; }
@@ -38,5 +35,5 @@
 .restore-button { display: block; margin: 30rpx auto 0; padding: 20rpx; color: #9f857c; font-size: 23rpx; }
 .save-spacer { height: 260rpx; }
 .save-bar { position: fixed; z-index: 20; right: 0; bottom: 0; left: 0; padding: 16rpx 32rpx calc(18rpx + env(safe-area-inset-bottom)); border-top: 1rpx solid #352e26; background: rgba(23,20,16,.97); }
-.save-button { width: 100%; }
+.save-button { width: 100% !important; }
 @media (max-width: 350px) { .form-section { padding: 22rpx; } .photo-item { height: 194rpx; } .field-row { gap: 14rpx; } }

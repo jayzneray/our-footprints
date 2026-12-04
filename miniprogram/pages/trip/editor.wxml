@@ -1,6 +1,4 @@
 <view class="page editor-page">
-  <view class="editor-heading"><view class="editor-title">{{existing ? '管理旅行' : '新旅行'}}</view><button wx:if="{{existing}}" class="editor-sync" bindtap="openSync">同步</button></view>
-
   <view class="form-section">
     <label class="field"><view class="field-label">名称</view><input value="{{title}}" data-field="title" bindinput="onFieldInput" maxlength="60" placeholder="这趟旅行叫什么" placeholder-class="placeholder" /></label>
     <view class="field-row">
