@@ -123,7 +123,7 @@ for source in source_trips:
     else:
         companion = WHO.get(who,'')
     result.append({
-        'id':trip_id,'title':brief.get('title') or ('国内日记' if source['id']=='china' else source['title']),
+        'id':trip_id,'title':brief.get('title') or ('国内旅行' if source['id']=='china' else source['title']),
         'kind':source.get('kind'),'year':source.get('year'),'who':who,'companion':companion,
         'start':start,'end':end,'nights':source.get('nights') or 0,'countries':countries,
         'summary':brief.get('line') or story.get('summary',''),'highlights':story.get('highlights',[]),

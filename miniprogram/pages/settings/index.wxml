@@ -1,11 +1,29 @@
 <view class="page settings-page">
-  <view class="settings-heading"><view class="settings-title">同步</view><text>{{configured ? '已配置' : '未配置'}}</text></view>
-  <view class="settings-form">
-    <label><view>云环境 ID</view><input value="{{envId}}" data-field="envId" bindinput="onInput" placeholder="环境 ID" placeholder-class="placeholder" /></label>
-    <label><view>管理密码</view><input value="{{key}}" data-field="key" bindinput="onInput" password placeholder="管理密码" placeholder-class="placeholder" /></label>
-    <button class="primary-button" bindtap="connect" loading="{{busy}}">保存并连接</button>
-    <button wx:if="{{configured}}" class="secondary-button" bindtap="synchronize" disabled="{{busy}}">立即同步</button>
-    <view wx:if="{{message}}" class="settings-message">{{message}}</view>
+  <view class="page-head">
+    <view class="page-title">同步与备份</view>
+    <view class="page-sub">低频设置，平时不用管</view>
   </view>
-  <button wx:if="{{configured}}" class="settings-disable" bindtap="disable">关闭同步</button>
+
+  <view class="settings-section">
+    <view class="settings-section-title">云端同步</view>
+    <view class="settings-status">{{configured ? '已配置' : '未配置'}}</view>
+    <view class="settings-form">
+      <label><view>云环境 ID</view><input value="{{envId}}" data-field="envId" bindinput="onInput" placeholder="环境 ID" placeholder-class="placeholder" /></label>
+      <label><view>管理密码</view><input value="{{key}}" data-field="key" bindinput="onInput" password placeholder="管理密码" placeholder-class="placeholder" /></label>
+      <button class="primary-button" bindtap="connect" loading="{{busy}}">保存并连接</button>
+      <button wx:if="{{configured}}" class="secondary-button" bindtap="synchronize" disabled="{{busy}}">立即同步</button>
+      <view wx:if="{{message}}" class="settings-message">{{message}}</view>
+    </view>
+    <button wx:if="{{configured}}" class="settings-disable" bindtap="disable">关闭同步</button>
+  </view>
+
+  <view class="settings-section">
+    <view class="settings-section-title">数据备份</view>
+    <view class="settings-note">导出后可在别的手机导入。JSON 不含照片文件本身。</view>
+    <view class="backup-buttons">
+      <button class="secondary-button" bindtap="exportMarkdown">导出文字</button>
+      <button class="secondary-button" bindtap="exportJson">导出备份</button>
+      <button class="secondary-button" bindtap="importJson">导入</button>
+    </view>
+  </view>
 </view>

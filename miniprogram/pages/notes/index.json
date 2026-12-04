@@ -1,4 +1,4 @@
 {
-  "navigationBarTitleText": "记录",
-  "enablePullDownRefresh": true
+  "navigationBarTitleText": "随记",
+  "disableScroll": true
 }

@@ -77,7 +77,6 @@ html = f'''<!doctype html>
 <link rel="icon" href="public/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="public/apple-touch-icon.png">
 {preload}
-<link rel="preload" href="public/v9/world.topo.json" as="fetch" crossorigin>
 <style>
 {css}
 </style>

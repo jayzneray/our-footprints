@@ -16,7 +16,7 @@ function groupPhotos(trip) {
 }
 
 Page({
-  data: { trip: null, map: null, photoGroups: [], days: [], previousTrip: null, nextTrip: null, favorite: false, missing: false, message: '' },
+  data: { trip: null, photoGroups: [], days: [], previousTrip: null, nextTrip: null, favorite: false, missing: false, message: '' },
 
   onLoad(options) {
     this.tripId = options.id || '';
@@ -54,12 +54,10 @@ Page({
         ...day,
         photos: (day.photoKeys || []).filter((key) => photoIndexByKey[key] != null).map((key) => ({ key, path: source.photos[photoIndexByKey[key]].thumb, globalIndex: photoIndexByKey[key] }))
       }));
-      const map = source.stops.length || source.legs.length ? content.tripMap(source) : null;
-      if (map) map.scale = Math.max(3, map.scale);
       const all = content.listTrips();
       const index = all.findIndex((item) => item.id === source.id);
       this.setData({
-        trip, map, photoGroups: album.groups, days,
+        trip, photoGroups: album.groups, days,
         previousTrip: index > 0 ? all[index - 1] : null,
         nextTrip: index >= 0 && index < all.length - 1 ? all[index + 1] : null,
         favorite: preferences.isFavorite(source.id), missing: false, message: ''

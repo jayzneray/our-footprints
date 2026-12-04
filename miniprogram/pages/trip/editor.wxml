@@ -29,7 +29,7 @@
   <view class="form-section diary-editor">
     <view class="section-row"><view class="field-label">按天日记</view><button bindtap="addDay">＋ 添加</button></view>
     <view wx:for="{{days}}" wx:key="day" class="day-editor">
-      <view class="day-editor-top"><text>DAY {{index + 1}}</text><picker mode="date" value="{{item.date}}" data-index="{{index}}" bindchange="onDayDateChange"><text>{{item.date}} ⌄</text></picker><button data-index="{{index}}" bindtap="removeDay">删除</button></view>
+      <view class="day-editor-top"><text>第 {{index + 1}} 天</text><picker mode="date" value="{{item.date}}" data-index="{{index}}" bindchange="onDayDateChange"><text>{{item.date}} ⌄</text></picker><button data-index="{{index}}" bindtap="removeDay">删除</button></view>
       <input value="{{item.title}}" data-index="{{index}}" data-field="title" bindinput="onDayInput" maxlength="80" placeholder="标题" placeholder-class="placeholder" />
       <input value="{{item.city}}" data-index="{{index}}" data-field="city" bindinput="onDayInput" maxlength="60" placeholder="地点" placeholder-class="placeholder" />
       <textarea value="{{item.text}}" data-index="{{index}}" data-field="text" bindinput="onDayInput" maxlength="8000" auto-height show-confirm-bar="{{false}}" placeholder="正文" placeholder-class="placeholder" />

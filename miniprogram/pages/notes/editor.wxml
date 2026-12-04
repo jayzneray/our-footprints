@@ -1,5 +1,8 @@
 <view class="page note-editor-page">
-  <view class="editor-intro"><view class="display-title">{{id ? '编辑随记' : '写随记'}}</view></view>
+  <view class="page-head">
+    <view class="page-title">{{id ? '编辑随记' : '写随记'}}</view>
+    <view class="page-sub">一句话，或者一张照片</view>
+  </view>
 
   <view class="form-section">
     <view class="form-label">日期</view><picker mode="date" value="{{date}}" end="{{today}}" bindchange="onDateChange"><view class="date-picker">{{date}}<text>选择日期 →</text></view></picker>

@@ -25,7 +25,7 @@
     "list": [
       { "pagePath": "pages/trips/index", "text": "旅行" },
       { "pagePath": "pages/atlas/index", "text": "足迹" },
-      { "pagePath": "pages/notes/index", "text": "记录" }
+      { "pagePath": "pages/notes/index", "text": "随记" }
     ]
   },
   "style": "v2",

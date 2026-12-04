@@ -29,7 +29,9 @@ assert.strictEqual(swipe(1, 220, 100), true, '足迹页左滑应进入记录');
 assert.deepStrictEqual(navigation.pop(), '/pages/notes/index');
 assert.strictEqual(swipe(1, 100, 220), true, '足迹页右滑应返回旅行');
 assert.deepStrictEqual(navigation.pop(), '/pages/trips/index');
-assert.strictEqual(swipe(2, 100, 220), true, '记录页应可滑动返回足迹');
+assert.strictEqual(swipe(2, 100, 220), true, '随记页右滑应返回足迹');
+assert.deepStrictEqual(navigation.pop(), '/pages/atlas/index');
+assert.strictEqual(swipe(2, 220, 100), true, '随记页左滑也应回到足迹，不会滑出空白');
 assert.deepStrictEqual(navigation.pop(), '/pages/atlas/index');
 assert.strictEqual(swipe(1, 100, 220, 100, 260), false, '纵向滚动不应切换标签');
 assert.strictEqual(swipe(1, 100, 140), false, '短距离滑动不应切换标签');
@@ -103,4 +105,4 @@ const noteEditorConfig = loadPage('../pages/notes/editor');
   assert.strictEqual(typeof noteEditorConfig[match[1]], 'function', `notes/editor.wxml 缺少 ${match[1]} 处理器`);
 });
 
-console.log('导航与目录测试通过：三页滑动、垂直滚动防误触、17 国、四省六城、页面事件处理器完整');
+console.log('导航与目录测试通过：三页滑动（两端不滑出空白）、垂直滚动防误触、17 国、四省六城、页面事件处理器完整');

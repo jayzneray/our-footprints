@@ -1,8 +1,7 @@
 <view wx:if="{{country}}" class="page country-page">
-  <view class="country-hero">
-    <view class="eyebrow">国际旅行</view>
-    <view class="display-title">{{country.name}}</view>
-    <view class="country-stats"><text>{{country.tripCount}} 段旅行</text><text>{{country.cityCount}} 座城市</text><text>{{country.photoCount}} 张照片</text></view>
+  <view class="page-head">
+    <view class="page-title">{{country.name}}</view>
+    <view class="page-sub">国际旅行 · {{country.tripCount}} 段旅行 · {{country.cityCount}} 座城市 · {{country.photoCount}} 张照片</view>
   </view>
 
   <section class="country-section">

@@ -4,7 +4,7 @@
   "cloudfunctionRoot": "../cloudfunctions/",
   "libVersion": "3.8.12",
   "appid": "wx8c2b08a9b79b642a",
-  "projectname": "our-footprints",
+  "projectname": "留标",
   "setting": {
     "es6": true,
     "enhance": true,

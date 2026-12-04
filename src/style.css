@@ -1711,3 +1711,71 @@ html.sheet-open,html.sheet-open body{overflow:hidden}
  .fp-trip-copy small{font-size:11px}
  .fp-world-guide{padding-top:22px}
 }
+
+/* ============================================================
+   留标 · 首页整理（放在最后，覆盖上面的历史规则）
+   一个入口、大图叙事、筛选默认收起、低频操作不常驻
+   ============================================================ */
+.top .mark i{display:none}
+.top .mark{letter-spacing:.28em}
+.quick-add,.manage-trip,.resume-journey,#veil{display:none!important}
+
+.idx-h{display:block;padding:clamp(40px,5vw,72px) 0 28px}
+.idx-h h1{font-size:clamp(38px,4.6vw,60px);letter-spacing:.1em}
+.idx-lede{margin:18px 0 0;max-width:600px;font-size:13px;letter-spacing:.1em;line-height:2;color:var(--muted)}
+.idx-stats{display:none!important}
+
+.idx-bar{position:relative;top:auto;display:block;padding:0 0 16px;background:none;border:0;border-bottom:1px solid var(--line);backdrop-filter:none;-webkit-backdrop-filter:none}
+.idx-primary{display:flex;align-items:center;gap:12px}
+.idx-search{flex:1 1 auto;min-width:0;min-height:52px;padding:0 14px;border:1px solid var(--line2);border-radius:999px;background:var(--bg2);border-bottom:1px solid var(--line2)}
+.idx-search input{font-size:16px}
+.idx-filter-toggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:88px;min-height:52px;border:1px solid var(--line2);border-radius:999px;color:var(--ink2);font-size:13px;letter-spacing:.08em}
+.idx-filter-toggle span{font-family:var(--latin);color:var(--acc)}
+.idx-filter-toggle[aria-expanded="true"]{border-color:var(--acc);color:var(--ink)}
+.idx-filter-body{display:block;padding-top:18px}
+.idx-filter-body .idx-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;overflow:visible}
+.idx-filter-body .idx-chip{min-height:40px;padding:0 16px;font-size:12px}
+.idx-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:4px}
+.idx-sel{flex:1 1 180px}
+.idx-sel select{width:100%;min-height:44px}
+.idx-sort{display:flex;align-items:center;gap:4px}
+.idx-sort .lbl{display:inline}
+.idx-sort button,.idx-clear{min-height:44px}
+.filters-collapsed .idx-filter-body{display:none}
+.idx-count{padding:22px 0 18px;font-size:12px}
+
+.idx-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,2.6vw,40px) clamp(18px,2vw,30px);padding:0 0 110px}
+.idx-yr{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:16px 0 0;font-size:12px;letter-spacing:.24em;color:var(--muted)}
+.idx-row{position:relative;border:0}
+.idx-row>a{display:flex;flex-direction:column;height:100%;padding:0!important;transition:transform .4s var(--ease)}
+.idx-row>a:hover,.idx-row>a:focus-visible{background:none!important;padding:0!important;transform:translateY(-4px);outline:0}
+.idx-th{display:block;width:100%;height:auto;aspect-ratio:4/3;overflow:hidden;border-radius:4px;background:var(--bg3)}
+.idx-th .ph{position:absolute;inset:0}
+.idx-th .ph img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.idx-row>a:hover .idx-th .ph img{transform:scale(1.04)}
+.idx-th .idxc{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-family:var(--serif);font-size:22px;letter-spacing:.3em;color:var(--acc)}
+.idx-copy{display:block;padding:18px 2px 6px}
+.idx-d{display:block;font-family:var(--latin);font-size:12px;letter-spacing:.14em;color:var(--muted)}
+.idx-t{display:block;margin-top:8px;font-family:var(--serif);font-size:clamp(19px,1.7vw,23px);letter-spacing:.05em;line-height:1.45;color:var(--ink)}
+.idx-brief{display:block;margin-top:10px;font-size:12.5px;letter-spacing:.04em;line-height:1.8;color:var(--muted)}
+.idx-row>.fav-btn{top:14px;right:14px;transform:none;min-width:40px;min-height:40px;border-radius:50%;background:rgba(18,16,14,.72);color:var(--ink)}
+.idx-go,.idx-w,.idx-m{display:none!important}
+.idx-empty{grid-column:1/-1}
+
+@media (max-width:1100px){
+ .idx-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:860px){
+ .mobile-dock{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:700px){
+ .idx{padding-top:56px}
+ .idx-h{padding:32px 0 22px}
+ .idx-h h1{font-size:38px}
+ .idx-lede{font-size:12.5px;line-height:1.9}
+ .idx-list{grid-template-columns:1fr;gap:34px;padding-bottom:90px}
+ .idx-th{aspect-ratio:16/10}
+ .idx-copy{padding:16px 2px 4px}
+ .idx-yr{padding-top:8px}
+}
+

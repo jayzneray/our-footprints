@@ -13,9 +13,8 @@
     <view wx:if="{{trip.stats.length}}" class="detail-stats"><view wx:for="{{trip.stats}}" wx:key="label"><text>{{item.value}}</text><small>{{item.label}}</small></view></view>
     <view wx:if="{{trip.highlights.length}}" class="detail-section highlights-section"><view class="section-title">亮点</view><view class="highlight-list"><text wx:for="{{trip.highlights}}" wx:key="*this">{{item}}</text></view></view>
 
-    <view wx:if="{{map && map.markers.length}}" class="detail-section">
+    <view wx:if="{{trip.direction.length || trip.transportLabel}}" class="detail-section">
       <view class="detail-section-heading"><view class="section-title">路线</view><text>{{trip.km && !trip.unordered ? trip.km + ' km' : ''}}</text></view>
-      <map class="native-map detail-map" latitude="{{map.latitude}}" longitude="{{map.longitude}}" scale="{{map.scale}}" markers="{{map.markers}}" polylines="{{map.polylines}}" enable-zoom enable-scroll enable-rotate="{{false}}" />
       <view wx:if="{{trip.direction.length}}" class="direction-list"><view wx:for="{{trip.direction}}" wx:key="*this">{{item}}</view></view>
       <view wx:if="{{trip.transportLabel}}" class="transport-line">{{trip.transportLabel}}</view>
     </view>

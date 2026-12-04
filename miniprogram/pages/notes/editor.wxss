@@ -1,6 +1,3 @@
-.note-editor-page { padding-top: 34rpx; }
-.editor-intro { padding: 12rpx 4rpx 36rpx; }
-.editor-intro .display-title { font-size: 43rpx; }
 .form-section { margin-top: 22rpx; padding: 28rpx; border: 1rpx solid #40372d; border-radius: 20rpx; background: #1d1914; }
 .form-label { margin-bottom: 14rpx; color: #d7b982; font-size: 23rpx; }
 .form-section .form-label:not(:first-child) { margin-top: 28rpx; }

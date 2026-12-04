@@ -1,56 +1,53 @@
-<view class="page index-page" bindtouchstart="onTabTouchStart" bindtouchend="onTabTouchEnd">
-  <view class="index-hero">
-    <view class="hero-topline">
-      <view class="display-title">留标</view>
-      <view class="hero-tools"><button bindtap="toggleMusic">{{musicPlaying ? '音乐 开' : '音乐 关'}}</button><button bindtap="openSync">同步</button></view>
+<scroll-view scroll-y enhanced show-scrollbar="{{false}}" class="page-scroll">
+  <view class="page index-page" bindtouchstart="onTabTouchStart" bindtouchend="onTabTouchEnd">
+    <view class="page-head">
+      <view class="page-title">留标</view>
+      <view class="page-sub">兴兴和嘉怡，走过的地方</view>
     </view>
+
     <button class="primary-button add-button" bindtap="createTrip">＋ 记一段旅行</button>
-  </view>
 
-  <view class="stats-band">
-    <view><text>{{stats.trips}}</text><small>段旅行</small></view>
-    <view><text>{{stats.countries}}</text><small>个国家</small></view>
-    <view><text>{{stats.cities}}</text><small>座城市</small></view>
-    <view><text>{{stats.photos}}</text><small>张照片</small></view>
-  </view>
-
-  <view wx:if="{{continueTrip}}" class="continue-card" bindtap="openTrip" data-id="{{continueTrip.id}}" role="button">
-    <image wx:if="{{continueTrip.coverUrl}}" src="{{continueTrip.coverUrl}}" mode="aspectFill" />
-    <view class="continue-copy"><view class="continue-label">继续阅读</view><view class="continue-title">{{continueTrip.title}}</view></view>
-    <text class="continue-arrow">→</text>
-  </view>
-
-  <view class="catalog-heading"><view class="section-title">全部旅行</view><view class="catalog-total">{{resultCount}}</view></view>
-
-  <scroll-view scroll-x enhanced show-scrollbar="{{false}}" class="scope-scroll">
-    <view class="chip-row scope-row">
-      <button class="chip {{scope === 'all' ? 'active' : ''}}" data-value="all" bindtap="setScope">全部</button>
-      <button class="chip {{scope === 'favorites' ? 'active' : ''}}" data-value="favorites" bindtap="setScope">收藏</button>
-      <button class="chip {{scope === 'china' ? 'active' : ''}}" data-value="china" bindtap="setScope">国内旅行</button>
-      <button class="chip {{scope === 'local' ? 'active' : ''}}" data-value="local" bindtap="setScope">我添加的</button>
+    <view class="stats-band">
+      <view><text>{{stats.trips}}</text><small>段旅行</small></view>
+      <view><text>{{stats.countries}}</text><small>个国家</small></view>
+      <view><text>{{stats.cities}}</text><small>座城市</small></view>
+      <view><text>{{stats.photos}}</text><small>张照片</small></view>
     </view>
-  </scroll-view>
 
-  <view class="index-tools">
-    <view class="search-field"><text class="search-symbol">⌕</text><input value="{{query}}" bindinput="onSearchInput" placeholder="搜索旅行" placeholder-class="placeholder" confirm-type="search" /><button wx:if="{{query}}" class="search-clear" bindtap="clearSearch">×</button></view>
-    <button class="filter-toggle" bindtap="toggleFilters">筛选</button>
-  </view>
+    <view class="catalog-heading"><view class="section-title">全部旅行</view><view class="catalog-total">{{resultCount}} 段</view></view>
 
-  <view wx:if="{{showFilters}}" class="filter-panel">
-    <scroll-view scroll-x enhanced show-scrollbar="{{false}}"><view class="chip-row"><button class="chip {{!year ? 'active' : ''}}" data-value="" bindtap="setYear">全部年份</button><button wx:for="{{years}}" wx:key="*this" class="chip {{year === item ? 'active' : ''}}" data-value="{{item}}" bindtap="setYear">{{item === '合集' ? '合集' : item}}</button></view></scroll-view>
-    <view class="chip-row who-row"><button class="chip {{!who ? 'active' : ''}}" data-value="" bindtap="setWho">所有人</button><button class="chip {{who === 'tg' ? 'active' : ''}}" data-value="tg" bindtap="setWho">一起</button><button class="chip {{who === 'solo' ? 'active' : ''}}" data-value="solo" bindtap="setWho">嘉怡</button><button class="chip {{who === 'zx' ? 'active' : ''}}" data-value="zx" bindtap="setWho">兴兴</button></view>
-    <view class="filter-bottom"><picker mode="selector" range="{{countryNames}}" value="{{countryIndex}}" bindchange="onCountryChange"><view class="country-picker">{{country || '所有国家'}} <text>⌄</text></view></picker><view class="sort-buttons"><button class="{{sort === 'date' ? 'active' : ''}}" data-value="date" bindtap="setSort">按时间</button><button class="{{sort === 'days' ? 'active' : ''}}" data-value="days" bindtap="setSort">按天数</button></view><button class="clear-filters" bindtap="clearFilters">清除</button></view>
-  </view>
-
-  <view wx:if="{{loadError}}" class="load-warning">{{loadError}}</view>
-  <view wx:if="{{trips.length}}" class="trip-index-list">
-    <view wx:for="{{trips}}" wx:key="id" class="index-item">
-      <view class="index-item-main" bindtap="openTrip" data-id="{{item.id}}" role="button" aria-label="查看{{item.title}}">
-        <view class="index-thumb"><image wx:if="{{item.coverUrl && !item.coverError}}" src="{{item.coverUrl}}" mode="aspectFill" lazy-load binderror="onCoverError" data-index="{{index}}" /><view wx:else class="thumb-fallback"><text>留标</text></view><text wx:if="{{item.photoCount}}" class="thumb-count">{{item.photoCount}} 张</text></view>
-        <view class="index-copy"><view class="index-date">{{item.dateLabel}}<text wx:if="{{item.custom}}" class="local-badge">新增</text></view><view class="index-title">{{item.title}}</view><view class="index-summary">{{item.summary || item.routeLabel}}</view><view class="index-meta">{{item.metaLabel}}</view></view>
+    <scroll-view scroll-x enhanced show-scrollbar="{{false}}" class="scope-scroll">
+      <view class="chip-row scope-row">
+        <button class="chip {{scope === 'all' ? 'active' : ''}}" data-value="all" bindtap="setScope">全部</button>
+        <button class="chip {{scope === 'favorites' ? 'active' : ''}}" data-value="favorites" bindtap="setScope">收藏</button>
+        <button class="chip {{scope === 'china' ? 'active' : ''}}" data-value="china" bindtap="setScope">国内旅行</button>
+        <button class="chip {{scope === 'local' ? 'active' : ''}}" data-value="local" bindtap="setScope">我添加的</button>
       </view>
-      <button class="bookmark-button {{item.favorite ? 'active' : ''}}" catchtap="toggleFavorite" data-id="{{item.id}}" aria-label="{{item.favorite ? '取消收藏' : '收藏'}}{{item.title}}">{{item.favorite ? '★' : '☆'}}</button>
+    </scroll-view>
+
+    <view class="index-tools">
+      <view class="search-field"><text class="search-symbol">⌕</text><input value="{{query}}" bindinput="onSearchInput" placeholder="搜索旅行" placeholder-class="placeholder" confirm-type="search" /><button wx:if="{{query}}" class="search-clear" bindtap="clearSearch">×</button></view>
+      <button class="filter-toggle" bindtap="toggleFilters">{{showFilters ? '收起' : '筛选'}}</button>
     </view>
+
+    <view wx:if="{{showFilters}}" class="filter-panel">
+      <scroll-view scroll-x enhanced show-scrollbar="{{false}}"><view class="chip-row"><button class="chip {{!year ? 'active' : ''}}" data-value="" bindtap="setYear">全部年份</button><button wx:for="{{years}}" wx:key="*this" class="chip {{year === item ? 'active' : ''}}" data-value="{{item}}" bindtap="setYear">{{item === '合集' ? '合集' : item}}</button></view></scroll-view>
+      <view class="chip-row who-row"><button class="chip {{!who ? 'active' : ''}}" data-value="" bindtap="setWho">所有人</button><button class="chip {{who === 'tg' ? 'active' : ''}}" data-value="tg" bindtap="setWho">一起</button><button class="chip {{who === 'solo' ? 'active' : ''}}" data-value="solo" bindtap="setWho">嘉怡</button><button class="chip {{who === 'zx' ? 'active' : ''}}" data-value="zx" bindtap="setWho">兴兴</button></view>
+      <view class="filter-bottom"><picker mode="selector" range="{{countryNames}}" value="{{countryIndex}}" bindchange="onCountryChange"><view class="country-picker">{{country || '所有国家'}} <text>⌄</text></view></picker><view class="sort-buttons"><button class="{{sort === 'date' ? 'active' : ''}}" data-value="date" bindtap="setSort">按时间</button><button class="{{sort === 'days' ? 'active' : ''}}" data-value="days" bindtap="setSort">按天数</button></view><button class="clear-filters" bindtap="clearFilters">清除</button></view>
+    </view>
+
+    <view wx:if="{{loadError}}" class="load-warning">{{loadError}}</view>
+    <view wx:if="{{trips.length}}" class="trip-index-list">
+      <view wx:for="{{trips}}" wx:key="id" class="index-item">
+        <view class="index-item-main" bindtap="openTrip" data-id="{{item.id}}" role="button" aria-label="查看{{item.title}}">
+          <view class="index-thumb"><image wx:if="{{item.coverUrl && !item.coverError}}" src="{{item.coverUrl}}" mode="aspectFill" lazy-load binderror="onCoverError" data-index="{{index}}" /><view wx:else class="thumb-fallback"><text>留标</text></view><text wx:if="{{item.photoCount}}" class="thumb-count">{{item.photoCount}} 张</text></view>
+          <view class="index-copy"><view class="index-date">{{item.dateLabel}}<text wx:if="{{item.custom}}" class="local-badge">新增</text></view><view class="index-title">{{item.title}}</view><view class="index-summary">{{item.summary || item.routeLabel}}</view><view class="index-meta">{{item.metaLabel}}</view></view>
+        </view>
+        <button class="bookmark-button {{item.favorite ? 'active' : ''}}" catchtap="toggleFavorite" data-id="{{item.id}}" aria-label="{{item.favorite ? '取消收藏' : '收藏'}}{{item.title}}">{{item.favorite ? '★' : '☆'}}</button>
+      </view>
+    </view>
+    <view wx:else class="empty-state"><text class="empty-title">没有找到</text><button class="secondary-button empty-reset" bindtap="clearFilters">清除筛选</button></view>
+
+    <button class="page-footer-link" bindtap="openSync">同步与备份 →</button>
   </view>
-  <view wx:else class="empty-state"><text class="empty-title">没有找到</text><button class="secondary-button empty-reset" bindtap="clearFilters">清除筛选</button></view>
-</view>
+</scroll-view>

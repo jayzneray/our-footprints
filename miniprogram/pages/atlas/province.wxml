@@ -1,5 +1,8 @@
 <view wx:if="{{name}}" class="page province-page">
-  <view class="province-heading"><view class="eyebrow">国内旅行</view><view class="display-title">{{name}}</view><view class="province-summary">{{cities.length}} 座城市 · {{photoCount}} 张照片</view></view>
+  <view class="page-head">
+    <view class="page-title">{{name}}</view>
+    <view class="page-sub">国内旅行 · {{cities.length}} 座城市 · {{photoCount}} 张照片</view>
+  </view>
   <view class="province-city-list">
     <button wx:for="{{cities}}" wx:key="name" class="province-city-card" data-index="{{index}}" bindtap="previewCity">
       <view class="province-city-cover"><image wx:if="{{item.cover && !item.coverError}}" src="{{item.cover}}" mode="aspectFill" lazy-load data-index="{{index}}" binderror="onCityCoverError" /><view wx:else>{{item.name}}</view></view>

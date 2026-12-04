@@ -1,8 +1,3 @@
-.country-page { padding-top: 34rpx; }
-.country-hero { padding: 12rpx 4rpx 10rpx; }
-.country-hero .display-title { margin-top: 8rpx; }
-.country-stats { display: flex; flex-wrap: wrap; gap: 10rpx 24rpx; margin-top: 20rpx; color: #a99f91; font-size: 23rpx; }
-.country-stats text + text::before { margin-right: 24rpx; color: #665a4a; content: "·"; }
 .country-section { margin-top: 44rpx; }
 .country-trips { margin-top: 12rpx; }
 .country-gallery-heading { display: flex; align-items: center; justify-content: space-between; gap: 20rpx; margin-bottom: 22rpx; }

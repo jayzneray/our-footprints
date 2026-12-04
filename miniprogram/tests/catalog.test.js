@@ -50,4 +50,4 @@ assert.ok(!source.includes('"draft":true'));
 assert.ok(!source.includes('我下课后沿泰晤士河走了一段'));
 assert.ok(!source.includes('http://'));
 
-console.log('公开目录测试通过：26 条目、国内外旅行、17 国、56 城、256 张照片、国内日记 6 城、公开日记、地图与草稿排除');
+console.log('公开目录测试通过：26 条目、国际／国内旅行、17 国、56 城、256 张照片、国内旅行 6 城、地图与草稿排除');

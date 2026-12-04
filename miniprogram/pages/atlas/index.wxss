@@ -1,11 +1,8 @@
-.atlas-page { padding-top: 28rpx; }
-.atlas-heading { padding: 14rpx 0 30rpx; }
-.atlas-heading .display-title { margin-top: 8rpx; white-space: nowrap; }
-.atlas-switch { display: flex; gap: 10rpx; width: 100%; margin-bottom: 12rpx; padding: 7rpx; border: 1rpx solid #40372d; border-radius: 18rpx; background: #1d1914; }
-.atlas-switch button { display: flex; flex: 1; align-items: center; justify-content: center; min-width: 0; min-height: 76rpx; border-radius: 12rpx; color: #a99f91; font-size: 25rpx; line-height: 1.2; text-align: center; white-space: nowrap; }
+.atlas-switch { display: flex; gap: 8rpx; width: 100%; margin-bottom: 4rpx; padding: 6rpx; border: 1rpx solid #40372d; border-radius: 18rpx; background: #1d1914; }
+.atlas-switch button { display: flex; flex: 1; align-items: center; justify-content: center; min-width: 0; min-height: 84rpx; border-radius: 13rpx; color: #a99f91; font-size: 28rpx; line-height: 1.2; text-align: center; white-space: nowrap; }
 .atlas-switch button.active { background: #d7b982; color: #211a12; font-weight: 600; }
 .atlas-directory { width: 100%; }
-.atlas-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 20rpx; margin: 38rpx 0 24rpx; }
+.atlas-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 20rpx; margin: 42rpx 0 24rpx; }
 .atlas-section-heading .section-title { white-space: nowrap; }
 .atlas-section-heading > text { flex: 0 0 auto; color: #a99f91; font-size: 22rpx; }
 .country-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20rpx; width: 100%; }
@@ -20,7 +17,7 @@
 .country-english { display: block; overflow: hidden; margin-top: 5rpx; color: #a99f91; font-family: Georgia,serif; font-size: 20rpx; text-overflow: ellipsis; white-space: nowrap; }
 .country-meta { display: block; margin-top: 14rpx; color: #8f8579; font-size: 20rpx; }
 .province-list { display: flex; flex-direction: column; align-items: stretch; gap: 20rpx; width: 100%; }
-.province-card { display: flex; align-self: stretch; align-items: stretch; width: 686rpx !important; min-height: 216rpx; overflow: hidden; border: 1rpx solid #40372d; border-radius: 20rpx; background: #211c17; text-align: left; }
+.province-card { display: flex; align-self: stretch; align-items: stretch; width: 100% !important; min-height: 216rpx; overflow: hidden; border: 1rpx solid #40372d; border-radius: 20rpx; background: #211c17; text-align: left; }
 .province-cover { flex: 0 0 230rpx; width: 230rpx; height: 216rpx; background: #30291f; }
 .province-cover image { width: 100%; height: 100%; }
 .province-copy { display: flex; flex: 1; flex-direction: column; justify-content: center; min-width: 0; padding: 24rpx; }
@@ -28,4 +25,4 @@
 .province-title > text:last-child { color: #d7b982; }
 .province-cities { display: block; overflow: hidden; margin-top: 14rpx; color: #d9cfc1; font-size: 25rpx; text-overflow: ellipsis; white-space: nowrap; }
 .province-meta { display: block; margin-top: 8rpx; color: #a99f91; font-size: 21rpx; }
-.china-all { display: flex; align-items: center; justify-content: space-between; width: 100% !important; min-height: 88rpx; margin-top: 24rpx; padding: 0 24rpx; border: 1rpx solid #4b4135; border-radius: 16rpx; color: #d7b982; font-size: 25rpx; }
+.china-all { display: flex; align-items: center; justify-content: space-between; width: 100% !important; min-height: 92rpx; margin-top: 28rpx; padding: 0 24rpx; border: 1rpx solid #4b4135; border-radius: 16rpx; color: #d7b982; font-size: 26rpx; }

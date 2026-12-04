@@ -30,7 +30,7 @@ function renderHome(view){
  var nc=isMob()?3:6,cols=[];for(var c=0;c<nc;c++)cols.push(MOS.filter(function(p,k){return k%nc===c}).slice(0,2));
  h+='<section class="hero hero-m" id="globe"><div class="mosaic" aria-hidden="true">'+cols.map(function(col,c){return '<div class="mc mc'+c+'">'+col.map(function(p){return img(p,{eager:true,alt:'',sizes:isMob()?'34vw':'17vw'})}).join('')+'</div>'}).join('')+'</div>'+
   '<div class="hglobe"><div class="gl-canvas" id="gl"></div></div><div class="gscrub" id="gscrub"></div>'+
-  '<div class="cap"><div class="eyebrow latin">'+yr+'</div><h1>'+chars('留标',.45)+'</h1><div class="en latin">Somewhere between here and everywhere</div><div class="hero-actions"><a class="hero-idx" href="#/trips">'+journeyLine().text+' · 探索旅行'+ARROW+'</a><button type="button" data-note-new>'+icon('plus')+'记一笔</button></div></div>'+
+  '<div class="cap"><h1>'+chars('留标',.45)+'</h1><div class="en">兴兴和嘉怡，走过的地方</div><div class="hero-actions"><a class="hero-idx" href="#/trips">'+journeyLine().text+' · 看看旅行'+ARROW+'</a><button type="button" data-note-new>'+icon('plus')+'写随记</button></div></div>'+
   '<div class="gl-card" id="glcard" aria-live="polite"></div>'+
   '<div class="ghint">拖动地球，点一条线</div><a class="cue" href="#homeHub" data-scroll="homeHub">我的手账<i></i></a></section>';
  h+='<section class="home-hub" id="homeHub">'+homeHubHTML()+'</section>';
@@ -317,34 +317,33 @@ function idxMeta(t){
  if(t.days&&t.days.filter(function(d){return !d.draft}).length)bits.push('有日记');
  return bits}
 function idxRow(t){
- var cm=companion(t),date=t.kind==='trip'&&t.start?t.start.slice(5).replace('-','.'):(idxYear(t)==='合集'?'—':idxYear(t));
+ var cm=companion(t),date=t.kind==='trip'&&t.start?t.start.slice(0,7).replace('-','.'):(idxYear(t)==='合集'?'':idxYear(t));
+ var brief=String(t.summary||'').replace(/\s+/g,' ').trim();
+ if(brief.length>40)brief=brief.slice(0,40)+'…';
  return '<li class="idx-row" data-id="'+esc(t.id)+'" data-y="'+esc(idxYear(t))+'" data-who="'+(cm?cm.cls:'')+'" data-s="'+esc(idxText(t))+'">'+
   '<a href="#/trip/'+encodeURIComponent(t.id)+'">'+
-   '<span class="idx-d">'+esc(date)+'</span>'+
-   '<span class="idx-th">'+(t.cover?img(t.cover,{alt:'',sizes:'80px',edge:480}):'<span class="idxc">'+esc(idxYear(t)==='合集'?'合集':'地图')+'</span>')+'</span>'+
-   '<span class="idx-main"><span class="idx-t">'+esc(t.title)+'</span><span class="idx-m">'+idxMeta(t).map(function(b){return '<span>'+esc(b)+'</span>'}).join('<span class="sep">·</span>')+'</span></span>'+
-   (cm?'<span class="idx-w '+cm.cls+'"><i></i>'+esc(cm.txt)+'</span>':'<span class="idx-w"></span>')+
-   '<span class="idx-go">'+ARROW+'</span>'+
+   '<span class="idx-th">'+(t.cover?img(t.cover,{alt:'',sizes:'(max-width:700px) 100vw, (max-width:1100px) 50vw, 33vw',edge:480}):'<span class="idxc">'+esc(idxYear(t)==='合集'?'合集':'留标')+'</span>')+'</span>'+
+   '<span class="idx-copy">'+
+    '<span class="idx-d">'+esc(date)+'</span>'+
+    '<span class="idx-t">'+esc(t.title)+'</span>'+
+    (brief?'<span class="idx-brief">'+esc(brief)+'</span>':'')+
+   '</span>'+
   '</a>'+favButton(t.id,false)+'</li>'}
 function renderIndex(view){
  IDX=idxReadParams();
- var S=stats(),N=SEQ.length,years=[],cc={};
+ var N=SEQ.length,years=[],cc={};
  SEQ.forEach(function(t){tripCountries(t).forEach(function(c){cc[c]=(cc[c]||0)+1})});
  var clist=Object.keys(cc).sort(function(a,b){return cc[b]-cc[a]||(a<b?-1:1)});
  SEQ.forEach(function(t){var y=idxYear(t);if(years.indexOf(y)<0)years.push(y)});
  years.sort(function(a,b){return a==='合集'?1:b==='合集'?-1:(a<b?1:-1)});
  var yl=idxReadParams().y;
  var h='<section class="idx"><div class="iw">';
- var jl=journeyLine();
- h+='<header class="idx-h"><div><h1>旅行</h1></div>'+
-  '<div class="idx-stats">'+
-   '<div class="idx-stat"><b>'+jl.n+'</b><span>段旅行'+(jl.c?' · '+jl.c+' 合集':'')+'</span></div>'+
-   '<div class="idx-stat"><b>'+S.countries+'</b><span>个国家</span></div>'+
-   '<div class="idx-stat"><b>'+S.cities+'</b><span>座城市</span></div>'+
+ h+='<header class="idx-h"><div><h1>旅行</h1>'+
+  '<p class="idx-lede">兴兴和嘉怡，走过的地方。一段旅行一页，照片和当天的话都留在里面。</p>'+
   '</div></header>';
- h+='<div class="idx-bar"><div class="idx-primary">'+
-  '<label class="idx-search">'+icon('search')+'<span class="sr">搜索行程、城市或年份</span><input id="idxQ" type="search" autocomplete="off" placeholder="搜行程、城市、国家、日记…"></label>'+
-  '<button type="button" class="idx-filter-toggle" id="idxFilterToggle" aria-expanded="false" aria-controls="idxFilterBody">筛选<span>'+((IDX.y?1:0)+(IDX.who?1:0)+(IDX.c?1:0))+'</span></button></div>'+
+ h+='<div class="idx-bar filters-collapsed"><div class="idx-primary">'+
+  '<label class="idx-search">'+icon('search')+'<span class="sr">搜索行程、城市或年份</span><input id="idxQ" type="search" autocomplete="off" placeholder="搜索旅行、城市或日记"></label>'+
+  '<button type="button" class="idx-filter-toggle" id="idxFilterToggle" aria-expanded="false" aria-controls="idxFilterBody">筛选<span></span></button></div>'+
   '<div class="idx-filter-body" id="idxFilterBody">'+
   '<div class="idx-chips" id="idxYears" role="group" aria-label="按年份筛选">'+
    '<button type="button" class="idx-chip" data-v="" aria-pressed="'+(yl?'false':'true')+'">全部</button>'+
@@ -388,8 +387,9 @@ function wireIndex(view,N){
     if(y!==last){last=y;var li=document.createElement('li');li.className='idx-yr';li.textContent=(y==='合集'?'常驻 · 合集':y);list.insertBefore(li,r)}
    });
   }
-  var jl=journeyLine(),filtered=!!(qq||IDX.y||IDX.who||IDX.c);count.innerHTML=filtered?('显示 <b>'+shown+'</b> / '+jl.text+' · 已筛选'):jl.text;
-  empty.classList.toggle('on',!shown);
+ var jl=journeyLine(),filtered=!!(qq||IDX.y||IDX.who||IDX.c);count.innerHTML=filtered?('显示 <b>'+shown+'</b> / '+jl.text+' · 已筛选'):jl.text;
+ var ftn=$('#idxFilterToggle span',view);if(ftn)ftn.textContent=(IDX.y?1:0)+(IDX.who?1:0)+(IDX.c?1:0)||'';
+ empty.classList.toggle('on',!shown);
   try{history.replaceState(null,'',location.pathname+location.search+idxHash());sessionStorage.setItem('fp-index',idxHash())}catch(e){}
  }
  if(q){
@@ -410,7 +410,8 @@ function wireIndex(view,N){
   apply();if(q)q.focus()}
  var cl=$('#idxClear',view);if(cl)cl.addEventListener('click',reset);
  var rs=$('#idxReset',view);if(rs)rs.addEventListener('click',reset);
- var bar=$('.idx-bar',view),ft=$('#idxFilterToggle',view);if(bar&&ft){bar.classList.toggle('filters-collapsed',isMob());ft.addEventListener('click',function(){var collapsed=bar.classList.toggle('filters-collapsed');ft.setAttribute('aria-expanded',String(!collapsed))})}
+ var bar=$('.idx-bar',view),ft=$('#idxFilterToggle',view);
+ if(bar&&ft){bar.classList.add('filters-collapsed');ft.setAttribute('aria-expanded','false');ft.addEventListener('click',function(){var collapsed=bar.classList.toggle('filters-collapsed');ft.setAttribute('aria-expanded',String(!collapsed))})}
  apply();
  if(IDX.focus&&q){setTimeout(function(){q.focus();q.select()},60)}
 }

@@ -1,19 +1,6 @@
-.notes-page { padding-top: 28rpx; }
-.notes-heading { display: flex; align-items: center; justify-content: space-between; gap: 24rpx; min-height: 72rpx; padding: 0 0 26rpx; }
-.notes-title { flex: 0 0 auto; font-size: 44rpx; font-weight: 600; line-height: 1.2; white-space: nowrap; }
-.notes-backup { flex: 0 0 auto; min-width: 88rpx; min-height: 64rpx; padding: 0 12rpx; color: #a99f91; font-size: 24rpx; white-space: nowrap; }
-.record-actions { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14rpx; width: 100%; }
-.record-actions button { width: 100%; min-width: 0; min-height: 92rpx; padding: 0 16rpx; font-size: 27rpx; white-space: nowrap; }
-.record-hint { margin: 16rpx 2rpx 0; color: #a99f91; font-size: 23rpx; line-height: 1.6; }
-.backup-panel { margin-top: 22rpx; padding: 16rpx; border: 1rpx solid #352e26; border-radius: 16rpx; background: #1d1915; }
-.backup-buttons { display: flex; gap: 10rpx; }
-.backup-buttons button { flex: 1; min-width: 0; min-height: 72rpx; padding: 0 8rpx; border-radius: 12rpx; font-size: 22rpx; white-space: nowrap; }
-.notes-search { margin-top: 30rpx; }
-.notes-scopes { display: flex; width: 100%; margin: 18rpx 0 4rpx; padding: 4rpx; border-radius: 14rpx; background: #211c17; }
-.notes-scopes button { display: flex; flex: 1; align-items: center; justify-content: center; min-width: 0; min-height: 64rpx; padding: 0 6rpx; border-radius: 11rpx; color: #9f9588; font-size: 22rpx; line-height: 1.2; text-align: center; white-space: nowrap; }
-.notes-scopes button.active { background: #d7b982; color: #211a12; }
+.notes-search { margin-top: 34rpx; }
 .notes-error { margin-top: 24rpx; padding: 20rpx; border-radius: 14rpx; background: #3a2921; color: #efb4a7; font-size: 23rpx; }
-.notes-list { margin-top: 26rpx; }
+.notes-list { margin-top: 32rpx; }
 .notes-list-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18rpx; color: #f5f0e8; font-size: 30rpx; }
 .notes-list-heading > text:last-child { color: #a99f91; font-size: 22rpx; }
 .note-card { margin-bottom: 18rpx; overflow: hidden; border: 1rpx solid #352e26; border-radius: 18rpx; background: #1d1915; }

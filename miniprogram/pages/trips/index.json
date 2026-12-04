@@ -1,6 +1,6 @@
 {
   "navigationBarTitleText": "留标",
-  "enablePullDownRefresh": true,
+  "disableScroll": true,
   "backgroundColor": "#171410",
   "backgroundTextStyle": "light"
 }

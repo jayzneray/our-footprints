@@ -51,7 +51,7 @@ function noteTrip(n){return n&&n.tripId&&BYID[n.tripId]?BYID[n.tripId]:null}
 function noteExcerpt(n,limit){var s=(n.text||'').replace(/\s+/g,' ').trim();return s.length>(limit||100)?s.slice(0,limit||100)+'…':s}
 function homeHubHTML(){
  var notes=sortedNotes(),favs=readFavs(),latest=notes[0],progress=readTripProgress(),last=progress&&BYID[progress.id];
- var h='<div class="hub-head"><div><h2>旅行手账</h2></div><button class="hub-record" type="button" data-note-new>'+icon('plus')+'<span>记一笔</span><small>文字与照片，只存本机</small></button></div>';
+ var h='<div class="hub-head"><div><h2>旅行手账</h2></div><button class="hub-record" type="button" data-note-new>'+icon('plus')+'<span>写随记</span><small>文字与照片，只存本机</small></button></div>';
  h+='<div class="hub-grid"><section class="hub-panel hub-notes"><div class="hub-panel-h"><span>随记</span><a href="#/notes">全部 '+notes.length+' 条'+ARROW+'</a></div>';
  if(latest)h+='<button class="hub-latest" type="button" data-note-edit="'+esc(latest.id)+'"><span class="hub-date">'+esc(fmtRange(latest.date,latest.date))+(latest.place?' · '+esc(latest.place):'')+'</span><strong>'+esc(noteExcerpt(latest,86)||'未命名片段')+'</strong><span class="hub-edit">继续写'+ARROW+'</span></button>';
  else h+='<div class="hub-empty"><button type="button" data-note-new>写第一条随记'+ARROW+'</button></div>';
@@ -71,11 +71,11 @@ function noteCardHTML(n){
 }
 function renderNotebook(view){
  var notes=sortedNotes(),favs=readFavs();
- var h='<section class="notebook"><div class="iw"><header class="nb-head"><div><h1>随记</h1><p>仅保存在当前浏览器。</p></div><button type="button" class="nb-new" data-note-new>'+icon('plus')+'记一笔</button></header>';
+ var h='<section class="notebook"><div class="iw"><header class="nb-head"><div><h1>随记</h1><p>仅保存在当前浏览器。</p></div><button type="button" class="nb-new" data-note-new>'+icon('plus')+'写随记</button></header>';
  h+='<div class="nb-tools"><label class="nb-search">'+icon('search')+'<span class="sr">搜索随记</span><input id="noteSearch" type="search" placeholder="搜地点、内容或关联旅行…" autocomplete="off"></label><div class="nb-backup"><button type="button" data-note-export="md" '+(notes.length?'':'disabled')+'>'+icon('download')+'导出文字</button><button type="button" data-note-export="json" '+(notes.length?'':'disabled')+'>'+icon('download')+'完整备份</button><button type="button" data-note-import>'+icon('upload')+'导入备份</button></div></div>';
  if(favs.length)h+='<section class="nb-favs"><div class="sec-k">收藏的旅行</div><div>'+favs.map(function(id){var t=BYID[id];return '<a href="#/trip/'+esc(id)+'"><span>'+esc(t.title)+'</span><small>'+esc(fmtRange(t.start,t.end))+'</small>'+ARROW+'</a>'}).join('')+'</div></section>';
  h+='<div class="nb-summary"><span id="noteCount">'+notes.length+' 条随记</span><span>完整备份包含照片</span></div>';
- h+='<div class="notes-list" id="notesList">'+notes.map(noteCardHTML).join('')+'</div><div class="nb-none" id="notesEmpty" '+(notes.length?'hidden':'')+'><span class="nb-none-mark">'+icon('note')+'</span><h2>记下这一刻</h2><button type="button" data-note-new>'+icon('plus')+'写第一条随记</button></div><div class="nb-no-result" id="noteNoResult" hidden>没有匹配的随记，换个关键词试试。</div>';
+ h+='<div class="notes-list" id="notesList">'+notes.map(noteCardHTML).join('')+'</div><div class="nb-none" id="notesEmpty" '+(notes.length?'hidden':'')+'><span class="nb-none-mark">'+icon('note')+'</span><h2>还没有随记</h2><p>不必先整理成旅行，一句话或一张照片就能开始。点右上角「写随记」。</p></div><div class="nb-no-result" id="noteNoResult" hidden>没有匹配的随记，换个关键词试试。</div>';
  h+='</div></section>';
  view.innerHTML=h;
  var q=$('#noteSearch',view);if(q)q.addEventListener('input',function(){var s=q.value.trim().toLocaleLowerCase(),shown=0;$$('.note-card',view).forEach(function(c){var ok=!s||c.getAttribute('data-note-search').indexOf(s)>-1;c.hidden=!ok;if(ok)shown++});$('#noteCount').textContent=s?'找到 '+shown+' 条':'共 '+notes.length+' 条';$('#noteNoResult').hidden=shown>0||!notes.length});
@@ -92,7 +92,7 @@ function clearPending(){notePending.forEach(function(p){if(p.owned&&p.url)URL.re
 function paintPending(){var pv=$('#notePhotoPreview'),busy=noteBusy>0||noteSaving;if(!pv)return;pv.innerHTML=notePending.map(function(p,i){return '<div class="ne-thumb"><img src="'+p.url+'" alt="待保存照片 '+(i+1)+'"><button type="button" data-note-remove-photo="'+esc(p.id)+'" aria-label="移除照片 '+(i+1)+'" '+(busy?'disabled':'')+'>'+icon('x')+'</button></div>'}).join('');var save=$('#noteSave'),file=$('#notePhotos'),del=$('#noteDelete');if(save)save.disabled=busy;if(file)file.disabled=busy;if(del)del.disabled=busy}
 function shrinkPhoto(file){return new Promise(function(resolve,reject){if(!/^image\//.test(file.type)||file.size>20*1024*1024){reject(new Error('不支持或超过 20 MB'));return}var url=URL.createObjectURL(file),im=new Image();im.onload=function(){var max=1600,k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.max(1,Math.round(im.naturalWidth*k)),h=Math.max(1,Math.round(im.naturalHeight*k)),cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(im,0,0,w,h);URL.revokeObjectURL(url);cv.toBlob(function(blob){if(!blob){reject(new Error('照片处理失败'));return}resolve({id:uid('p'),name:(file.name||'photo').replace(/\.[^.]+$/,'')+'.jpg',type:'image/jpeg',blob:blob,w:w,h:h})},'image/jpeg',.84)};im.onerror=function(){URL.revokeObjectURL(url);reject(new Error('无法读取照片'))};im.src=url})}
 function openNoteEditor(id,preset){
- var ed=$('#noteEditor'),form=$('#noteForm');if(!ed||!form||noteSaving)return;noteSession++;var session=noteSession;noteBusy=0;clearPending();form.reset();$('#noteStatus').textContent='';$('#noteId').value='';$('#noteDelete').hidden=true;$('#noteEditorTitle').textContent='记一笔';$('#noteSave').textContent='保存到随记';
+ var ed=$('#noteEditor'),form=$('#noteForm');if(!ed||!form||noteSaving)return;noteSession++;var session=noteSession;noteBusy=0;clearPending();form.reset();$('#noteStatus').textContent='';$('#noteId').value='';$('#noteDelete').hidden=true;$('#noteEditorTitle').textContent='写随记';$('#noteSave').textContent='保存到随记';
  var sel=$('#noteTrip');sel.innerHTML='<option value="">不关联已有旅行</option>'+SEQ.map(function(t){return '<option value="'+esc(t.id)+'">'+esc(t.title)+'</option>'}).join('');
  $('#noteDate').value=todayLocal();if(preset){if(preset.trip)sel.value=preset.trip;if(preset.place)$('#notePlace').value=preset.place}
  var n=id?readNotes().filter(function(x){return x.id===id})[0]:null;

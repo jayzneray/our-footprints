@@ -65,7 +65,7 @@ async function run() {
   const noteEditorConfig = loadPage('../pages/notes/editor');
 
   const home = instantiate(homeConfig);
-  home.onLoad(); home.onShow();
+  home.onShow();
   assert.strictEqual(home.data.stats.trips, 24);
   assert.strictEqual(home.allTrips.length, 26);
   assert.strictEqual(home.data.resultCount, 26);
@@ -84,7 +84,7 @@ async function run() {
   seoul.onLoad({ id: '2026-seoul-mom' }); seoul.onShow();
   assert.strictEqual(seoul.data.days.length, 5);
   assert.strictEqual(seoul.data.trip.photos.length, 15);
-  assert.strictEqual(seoul.data.map.markers.length, 10);
+  assert.strictEqual(seoul.data.map, undefined, '详情页不再内嵌地图组件');
 
   const editor = instantiate(editorConfig);
   editor.onLoad({ id: '2026-seoul-mom' });
@@ -193,14 +193,14 @@ async function run() {
   const noteEditor = instantiate(noteEditorConfig);
   noteEditor.onLoad({ trip: '2026-seoul-mom' });
   assert.strictEqual(noteEditor.data.tripId, '2026-seoul-mom');
-  field(noteEditor, 'text', '在首尔留下的一篇小手记。');
+  field(noteEditor, 'text', '在首尔留下的一句话。');
   noteEditor.choosePhotos(); await flushPhotos(noteEditor);
   noteEditor.saveNote();
   const noteId = noteEditor.noteId;
   const notes = instantiate(notesConfig); notes.onShow();
   assert.strictEqual(notes.data.totalCount, 1);
   assert.strictEqual(notes.data.notes[0].tripTitle, '和妈妈的首尔');
-  notes.onSearchInput({ detail: { value: '小手记' } });
+  notes.onSearchInput({ detail: { value: '一句话' } });
   assert.strictEqual(notes.data.resultCount, 1);
   const noteAgain = instantiate(noteEditorConfig);
   noteAgain.onLoad({ id: noteId });
@@ -213,7 +213,7 @@ async function run() {
   home.onShow();
   assert.strictEqual(home.allTrips.length, 26);
 
-  console.log('页面流程通过：旧补充迁移、原照片删除、标题正文编辑、重复进入、封面排序、恢复原版、新增旅行、按天日记、手记与备份');
+  console.log('页面流程通过：旧补充迁移、原照片删除、标题正文编辑、重复进入、封面排序、恢复原版、新增旅行、按天日记、随记与备份');
 }
 
 run().catch((error) => { console.error(error); process.exitCode = 1; });
