@@ -580,9 +580,32 @@ node tests/navigation.test.js
 - 接入微信《隐私保护指引》授权：`utils/privacy.js` 注册 `wx.onNeedPrivacyAuthorization`，两个编辑器页加统一弹窗与 `open-type="agreePrivacyAuthorization"` 按钮，`project.config.json` 开 `usePrivacyCheck`。真机选图前不再失败。新增 `miniprogram/tests/privacy.test.js`，共 8 组测试全过；JS 语法、wxml 事件绑定、build 可复现均通过。
 
 **平台**
-- 微信开发者工具 CLI 上传 **1.2.0 开发版**成功（304993 字节），记录 `deliverables/wechat-release/upload-1.2.0.json`。线上开发版不再是 21:19 的 1.1.0。
+- 微信开发者工具 CLI 上传 **1.2.0 开发版**成功（304993 字节），记录在**任务根目录** `../deliverables/wechat-release/upload-1.2.0.json`（不在本仓库内，13.8 原写的仓库内路径有误，已更正）。线上开发版不再是 21:19 的 1.1.0。
 - 公众平台只读核查：备案**已通过平台初审**（2026-12-05 通知，平台已提交工信部，主体负责人 24 小时内会收到核验短信，需 24 小时内核验）；微信认证审核派单＋收款确认完成、审核中；通知中心无「名称搜索受限」类通知。
 - macOS 辅助功能／屏幕录制权限已授权，浏览器扩展可操作已登录的公众平台标签页；但账号设置页的名称／简称／介绍「修改」入口在当前自动化会话中未弹出验证窗，且改名强制管理员微信扫码，**仍待本人完成**。
 - Kimi 与本人聊天正文为云端会话，本机只有文件快照／交接文档与消息索引，无完整对话；需求以本人贴出的两段原文与本文档第 13 节为准。
 
-**仍需本人完成**：管理员扫码把名称与简称改为「留标」、简介同步；工信部备案短信核验（有时限）；UGC／用户生成内容场景声明与隐私保护指引平台侧配置；名称搜索受限原因核实；微信认证审核；云环境 `ret:1000`；真机全量回归；提交 1.2.0 审核并发布；本机终端 `git push origin main`（本地无 GitHub 写凭据，GitHub 连接器只读）；GitHub Pages 抽查。
+**仍需本人完成**：管理员扫码把名称与简称改为「留标」、简介同步；工信部备案短信核验（有时限）；UGC／用户生成内容场景声明与隐私保护指引平台侧配置；名称搜索受限原因核实；微信认证审核；云环境 `ret:1000`；真机全量回归；提交 1.2.1 审核并发布；GitHub 推送（见 13.9）；GitHub Pages 抽查。
+
+## 13.9 2026-12-05 收尾（详情页减法 + 全量校验 + 1.2.1 开发版）
+
+**小程序**
+- 旅行详情页顶部「上传照片／编辑／分享」三个并排实心按钮，收为「编辑／分享」两个轻量文字按钮：原 `uploadPhotos()` 与 `editTrip()` 都跳同一个编辑器，是重复入口。新按钮降级为次要色、无填充，并清掉小程序 button 默认的 `::after` 边框。
+- 删除详情页统计数字条 `.detail-stats`（天／晚／城市／照片／公里），与 13.8 旅行页删掉的 `stats-band` 保持同一套减法；`detail.js` 里 `stats` 仍组装但不渲染，数据层不动。
+- 只改 `pages/trip/detail.wxml` 与 `pages/trip/detail.wxss`，净减 3 行。
+
+**本轮实际跑过的验证**
+- `node --test miniprogram/tests/*.test.js`：8 组全过。
+- 全部 miniprogram JS `node --check`：通过。
+- WXML 事件绑定 → JS 方法：9 个 wxml、107 处绑定全部有对应实现。
+- `python3 build.py` 前后 `index.html` sha256 一致（`ca4aa515…46ec0b`），官网生成物可复现。
+
+**平台**
+- 微信开发者工具 CLI 上传 **1.2.1 开发版**成功（304431 字节）。仍是开发版，未审核、未上架。
+- 首次上传报 `code 19`，与同期一次 `cd` 偶发失败同为文件访问抖动；按 13.8 已验证的最简形式（不带 `-i`）重试即成功。`project.config.json` 经校验是合法 JSON、appid `wx8c2b08a9b79b642a` 正确，不是配置损坏。
+
+**GitHub 推送（受阻，需本人一步）**
+- 本地 `main` 领先 `origin/main` **6 个提交**，远程 HEAD 仍为 `976c07a`（已用 GitHub 连接器 `list_commits` 核实，身份 `jayzneray` 正常）。
+- 三条通道逐一实测均不通：HTTPS `git push --dry-run` → `could not read Username`；`gh` CLI 未安装；`~/.ssh` 只有 `known_hosts`、无私钥，`ssh -T git@github.com` 返回 `Permission denied (publickey)`；钥匙串无 `github.com` 条目；本地连接器配置无可复用 token。
+- 连接器 `push_files` 不适用：84 个变更文件约 1.6 MB，含仍被引用的二进制 `miniprogram/assets/marker.png`，逐文件文本推送既塞不下也会丢提交历史。
+- 已生成完整增量提交包 `../deliverables/wechat-release/our-footprints-main.bundle`（`git bundle create … 976c07a..main`），保留全部提交与二进制。在任一已登录 GitHub 的环境里 `git fetch <bundle> main` 后 `git push origin main` 即可；更省事的是本机终端登录一次 GitHub 后直接 `git push origin main`。

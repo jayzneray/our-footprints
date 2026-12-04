@@ -7,10 +7,9 @@
     <view class="detail-meta"><text>{{trip.date}}</text><text wx:if="{{trip.location}}">{{trip.location}}</text><text wx:if="{{trip.companion}}">{{trip.companion}}</text></view>
     <view wx:if="{{trip.countries.length}}" class="detail-country-links"><button wx:for="{{trip.countries}}" wx:key="*this" data-name="{{item}}" bindtap="openCountry">{{item}} →</button></view>
 
-    <view class="detail-quick-actions"><button class="primary-button" bindtap="uploadPhotos">上传照片</button><button class="secondary-button" bindtap="editTrip">编辑</button><button class="secondary-button" open-type="share">分享</button></view>
+    <view class="detail-actions"><button class="detail-action" bindtap="editTrip">编辑</button><button class="detail-action" open-type="share">分享</button></view>
 
     <view wx:if="{{trip.summary}}" class="memory-block"><text class="detail-description" user-select>{{trip.summary}}</text></view>
-    <view wx:if="{{trip.stats.length}}" class="detail-stats"><view wx:for="{{trip.stats}}" wx:key="label"><text>{{item.value}}</text><small>{{item.label}}</small></view></view>
     <view wx:if="{{trip.highlights.length}}" class="detail-section highlights-section"><view class="section-title">亮点</view><view class="highlight-list"><text wx:for="{{trip.highlights}}" wx:key="*this">{{item}}</text></view></view>
 
     <view wx:if="{{trip.direction.length || trip.transportLabel}}" class="detail-section">

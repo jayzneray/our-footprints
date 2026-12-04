@@ -15,18 +15,16 @@
 .detail-meta text + text::before { margin-right: 22rpx; color: #665a4a; content: "·"; }
 .detail-country-links { display: flex; flex-wrap: wrap; gap: 12rpx; margin-top: 22rpx; }
 .detail-country-links button { padding: 10rpx 18rpx; border: 1rpx solid #4b4135; border-radius: 999rpx; color: #d7b982; font-size: 22rpx; }
-.detail-quick-actions { display: flex; gap: 14rpx; margin-top: 30rpx; }
-.detail-quick-actions button { flex: 1; min-width: 0; font-size: 26rpx; }
+.detail-actions { display: flex; gap: 36rpx; margin-top: 24rpx; }
+.detail-action { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: #a99f91; font-size: 23rpx; letter-spacing: 1rpx; line-height: 1.6; }
+.detail-action::after { border: 0; }
+.detail-action:active { color: #d7b982; }
 .write-note-link { display: block; margin: 16rpx auto 0; padding: 8rpx 16rpx; color: #a99f91; font-size: 22rpx; }
 .contribution-memory { border-left-color: #8fa9b6; }
 .memory-block { margin-top: 38rpx; padding: 30rpx; border-left: 3rpx solid #d7b982; border-radius: 0 20rpx 20rpx 0; background: #211d18; }
 .memory-label { margin-bottom: 14rpx; color: #d7b982; font-size: 23rpx; letter-spacing: 2rpx; }
 .detail-description { color: #e4dcd0; font-size: 29rpx; line-height: 1.95; white-space: pre-wrap; word-break: break-word; }
 .no-words { color: #a99f91; font-size: 25rpx; }
-.detail-stats { display: flex; flex-wrap: wrap; margin-top: 32rpx; padding: 26rpx 0; border-top: 1rpx solid #40372d; border-bottom: 1rpx solid #40372d; }
-.detail-stats > view { flex: 1; min-width: 20%; text-align: center; }
-.detail-stats text { display: block; color: #f5f0e8; font-family: Georgia,serif; font-size: 40rpx; }
-.detail-stats small { display: block; margin-top: 4rpx; color: #a99f91; font-size: 20rpx; }
 .detail-section { margin-top: 54rpx; }
 .detail-section > .section-title, .detail-section-heading .section-title { margin-top: 8rpx; }
 .detail-section-heading { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 24rpx; }
