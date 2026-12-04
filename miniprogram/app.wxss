@@ -37,11 +37,14 @@ button[disabled] { opacity: 0.58; }
 }
 
 /* 三个标签页统一的页头，位置、字号、层级一致 */
-.page-head { padding: 16rpx 2rpx 34rpx; }
-.page-title { font-size: 48rpx; font-weight: 600; line-height: 1.25; letter-spacing: 1rpx; }
+.page-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20rpx; padding: 16rpx 2rpx 30rpx; }
+.page-head-main { flex: 1; min-width: 0; }
+.page-title { font-size: 50rpx; font-weight: 600; line-height: 1.25; letter-spacing: 1rpx; }
 .page-sub { margin-top: 10rpx; color: #a99f91; font-size: 24rpx; line-height: 1.6; }
+.head-action { display: flex; flex: 0 0 72rpx; align-items: center; justify-content: center; width: 72rpx !important; height: 72rpx; border: 1rpx solid #4b4135; border-radius: 50%; color: #d7b982; font-size: 38rpx; font-weight: 300; line-height: 1; }
+.journey-line { padding-bottom: 30rpx; color: #8f8579; font-size: 22rpx; letter-spacing: .5rpx; }
 .add-button { width: 100% !important; min-height: 92rpx; font-size: 28rpx; }
-.page-footer-link { display: block; margin: 56rpx auto 0; padding: 16rpx; color: #8f8579; font-size: 23rpx; text-align: center; }
+.page-footer-link { display: block; margin: 72rpx auto 0; padding: 16rpx; color: #756b5f; font-size: 22rpx; text-align: center; }
 
 .eyebrow {
   color: #d7b982;
@@ -123,3 +126,14 @@ button[disabled] { opacity: 0.58; }
 .trip-row-title { display: block; overflow: hidden; color: #f5f0e8; font-size: 31rpx; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
 .trip-row-meta { display: -webkit-box; overflow: hidden; margin-top: 8rpx; color: #a99f91; font-size: 23rpx; line-height: 1.55; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .trip-row-arrow { color: #d7b982; font-size: 34rpx; }
+
+/* 隐私指引弹窗：相册 / 相机前的统一授权入口 */
+.privacy-mask { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 999; display: flex; align-items: center; justify-content: center; padding: 48rpx; background: rgba(10, 8, 6, .78); }
+.privacy-card { box-sizing: border-box; width: 100%; max-width: 620rpx; padding: 48rpx 40rpx 36rpx; border: 1rpx solid #3d352b; border-radius: 28rpx; background: #211c16; }
+.privacy-title { color: #f5f0e8; font-size: 36rpx; font-weight: 500; }
+.privacy-text { margin-top: 20rpx; color: #a99f91; font-size: 27rpx; line-height: 1.7; }
+.privacy-actions { display: flex; gap: 20rpx; margin-top: 40rpx; }
+.privacy-actions button { flex: 1; height: 88rpx; margin: 0; padding: 0; border-radius: 16rpx; font-size: 29rpx; line-height: 88rpx; }
+.privacy-actions button::after { border: none; }
+.privacy-cancel { background: #2c251d; color: #a99f91; }
+.privacy-agree { background: #d7b982; color: #1d1914; font-weight: 500; }

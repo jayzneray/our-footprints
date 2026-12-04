@@ -11,6 +11,7 @@
     "postcss": true,
     "minified": true,
     "urlCheck": false,
+    "usePrivacyCheck": true,
     "coverView": true,
     "compileWorklet": false,
     "uglifyFileName": false,

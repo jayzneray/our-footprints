@@ -40,4 +40,15 @@
   <button wx:if="{{canRestore}}" class="restore-button" bindtap="restoreOriginal">恢复原站版本</button>
   <view class="save-spacer"></view>
   <view class="save-bar"><button class="primary-button save-button" bindtap="saveTrip" loading="{{saving}}" disabled="{{saving || adding}}">{{saving ? '正在保存' : '保存'}}</button></view>
+
+  <view wx:if="{{privacyVisible}}" class="privacy-mask">
+    <view class="privacy-card">
+      <view class="privacy-title">关于你的隐私</view>
+      <view class="privacy-text">添加照片需要使用相册或相机。继续前请先阅读并同意《留标隐私保护指引》。照片只保存在当前设备，不会自动上传。</view>
+      <view class="privacy-actions">
+        <button class="privacy-cancel" bindtap="onPrivacyReject">暂不使用</button>
+        <button id="privacy-agree" class="privacy-agree" open-type="agreePrivacyAuthorization" bindagreeprivacyauthorization="onPrivacyAgree">同意并继续</button>
+      </view>
+    </view>
+  </view>
 </view>

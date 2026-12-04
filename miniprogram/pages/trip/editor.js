@@ -1,6 +1,7 @@
 const content = require('../../utils/content');
 const cloud = require('../../utils/cloud');
 const dateUtils = require('../../utils/date');
+const privacy = require('../../utils/privacy');
 const MAX_PHOTOS = 120;
 
 function editablePhoto(photo) {
@@ -31,7 +32,8 @@ Page({
     maxPhotos: MAX_PHOTOS,
     canRestore: false,
     syncConfigured: false,
-    syncReady: false
+    syncReady: false,
+    privacyVisible: false
   },
 
   onLoad(options) {
@@ -107,6 +109,18 @@ Page({
     this.setData({ days: this.data.days.filter((day, dayIndex) => dayIndex !== index) });
   },
 
+  showPrivacyModal() { this.setData({ privacyVisible: true }); },
+
+  onPrivacyAgree() {
+    privacy.settle(true, 'privacy-agree');
+    this.setData({ privacyVisible: false });
+  },
+
+  onPrivacyReject() {
+    privacy.settle(false);
+    this.setData({ privacyVisible: false });
+  },
+
   choosePhotos() {
     if (this.data.adding || this.data.saving) return;
     const remaining = MAX_PHOTOS - this.data.photos.length;
@@ -139,7 +153,7 @@ Page({
       },
       fail: (error) => {
         this.setData({ adding: false });
-        if (!error.errMsg || error.errMsg.indexOf('cancel') < 0) wx.showToast({ title: '暂时无法打开相册', icon: 'none' });
+        if (!error.errMsg || error.errMsg.indexOf('cancel') < 0) wx.showToast({ title: '未能打开相册，请检查隐私授权', icon: 'none' });
       }
     });
   },

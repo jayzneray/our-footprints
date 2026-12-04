@@ -1,11 +1,12 @@
 <scroll-view scroll-y enhanced show-scrollbar="{{false}}" class="page-scroll">
   <view class="page notes-page" bindtouchstart="onTabTouchStart" bindtouchend="onTabTouchEnd">
     <view class="page-head">
-      <view class="page-title">随记</view>
-      <view class="page-sub">还没整理成旅行的一句话、一张照片</view>
+      <view class="page-head-main">
+        <view class="page-title">随记</view>
+        <view class="page-sub">还没整理成旅行的一句话、一张照片</view>
+      </view>
+      <button class="head-action" bindtap="createNote" aria-label="写随记">＋</button>
     </view>
-
-    <button class="primary-button add-button" bindtap="createNote">＋ 写随记</button>
 
     <view wx:if="{{totalCount || query}}" class="search-field notes-search"><text class="search-symbol">⌕</text><input value="{{query}}" bindinput="onSearchInput" placeholder="搜索随记" placeholder-class="placeholder" confirm-type="search" /><button wx:if="{{query}}" class="search-clear" bindtap="clearSearch">×</button></view>
 
@@ -20,6 +21,5 @@
     </view>
     <view wx:elif="{{!loadError}}" class="empty-state notes-empty"><text class="empty-title">{{totalCount ? '没有找到' : '还没有随记'}}</text><text class="empty-copy">{{totalCount ? '换个关键词试试。' : '不必先整理成旅行，一句话或一张照片就能开始。'}}</text></view>
 
-    <button class="page-footer-link" bindtap="openSettings">同步与备份 →</button>
   </view>
 </scroll-view>

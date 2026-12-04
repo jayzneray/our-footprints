@@ -1,12 +1,14 @@
 const notesStore = require('../../utils/notes');
 const content = require('../../utils/content');
 const dateUtils = require('../../utils/date');
+const privacy = require('../../utils/privacy');
 const MAX_PHOTOS = 3;
 
 Page({
   data: {
     id: '', date: '', location: '', text: '', tripId: '', tripIndex: 0,
-    tripNames: ['不关联旅行'], photos: [], today: '', saving: false, adding: false
+    tripNames: ['不关联旅行'], photos: [], today: '', saving: false, adding: false,
+    privacyVisible: false
   },
 
   onLoad(options) {
@@ -71,6 +73,18 @@ Page({
     this.setData({ tripIndex, tripId: this.tripChoices[tripIndex].id });
   },
 
+  showPrivacyModal() { this.setData({ privacyVisible: true }); },
+
+  onPrivacyAgree() {
+    privacy.settle(true, 'privacy-agree');
+    this.setData({ privacyVisible: false });
+  },
+
+  onPrivacyReject() {
+    privacy.settle(false);
+    this.setData({ privacyVisible: false });
+  },
+
   choosePhotos() {
     if (this.data.adding || this.data.saving) return;
     const remaining = MAX_PHOTOS - this.data.photos.length;
@@ -98,7 +112,7 @@ Page({
       },
       fail: (error) => {
         this.setData({ adding: false });
-        if (!error.errMsg || !error.errMsg.includes('cancel')) wx.showToast({ title: '暂时无法打开相册', icon: 'none' });
+        if (!error.errMsg || !error.errMsg.includes('cancel')) wx.showToast({ title: '未能打开相册，请检查隐私授权', icon: 'none' });
       }
     });
   },

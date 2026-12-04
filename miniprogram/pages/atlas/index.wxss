@@ -14,8 +14,7 @@
 .country-card-copy { padding: 20rpx; }
 .country-card-title { display: flex; align-items: center; justify-content: space-between; gap: 12rpx; font-size: 30rpx; font-weight: 500; }
 .country-card-title > text:last-child { color: #d7b982; font-weight: 400; }
-.country-english { display: block; overflow: hidden; margin-top: 5rpx; color: #a99f91; font-family: Georgia,serif; font-size: 20rpx; text-overflow: ellipsis; white-space: nowrap; }
-.country-meta { display: block; margin-top: 14rpx; color: #8f8579; font-size: 20rpx; }
+.country-meta { display: block; margin-top: 12rpx; color: #8f8579; font-size: 20rpx; }
 .province-list { display: flex; flex-direction: column; align-items: stretch; gap: 20rpx; width: 100%; }
 .province-card { display: flex; align-self: stretch; align-items: stretch; width: 100% !important; min-height: 216rpx; overflow: hidden; border: 1rpx solid #40372d; border-radius: 20rpx; background: #211c17; text-align: left; }
 .province-cover { flex: 0 0 230rpx; width: 230rpx; height: 216rpx; background: #30291f; }

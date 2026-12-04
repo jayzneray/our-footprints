@@ -1,4 +1,4 @@
-.notes-search { margin-top: 34rpx; }
+.notes-search { margin-top: 6rpx; }
 .notes-error { margin-top: 24rpx; padding: 20rpx; border-radius: 14rpx; background: #3a2921; color: #efb4a7; font-size: 23rpx; }
 .notes-list { margin-top: 32rpx; }
 .notes-list-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18rpx; color: #f5f0e8; font-size: 30rpx; }

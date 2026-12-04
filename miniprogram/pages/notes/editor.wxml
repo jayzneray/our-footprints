@@ -17,4 +17,15 @@
   <button class="primary-button save-note" bindtap="saveNote" disabled="{{saving || adding}}">{{saving ? '正在保存……' : '保存随记'}}</button>
   <button wx:if="{{id}}" class="danger-button delete-note" bindtap="deleteNote" disabled="{{saving}}">删除随记</button>
   <view class="local-note editor-privacy">仅保存在当前微信设备，清除数据前请备份。</view>
+
+  <view wx:if="{{privacyVisible}}" class="privacy-mask">
+    <view class="privacy-card">
+      <view class="privacy-title">关于你的隐私</view>
+      <view class="privacy-text">添加照片需要使用相册或相机。继续前请先阅读并同意《留标隐私保护指引》。照片只保存在当前设备，不会自动上传。</view>
+      <view class="privacy-actions">
+        <button class="privacy-cancel" bindtap="onPrivacyReject">暂不使用</button>
+        <button id="privacy-agree" class="privacy-agree" open-type="agreePrivacyAuthorization" bindagreeprivacyauthorization="onPrivacyAgree">同意并继续</button>
+      </view>
+    </view>
+  </view>
 </view>

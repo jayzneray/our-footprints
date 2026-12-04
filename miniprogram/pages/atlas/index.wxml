@@ -1,8 +1,10 @@
 <scroll-view scroll-y enhanced show-scrollbar="{{false}}" class="page-scroll">
   <view class="page atlas-page" bindtouchstart="onTabTouchStart" bindtouchend="onTabTouchEnd">
     <view class="page-head">
-      <view class="page-title">足迹</view>
-      <view class="page-sub">按地点回看，国际与国内</view>
+      <view class="page-head-main">
+        <view class="page-title">足迹</view>
+        <view class="page-sub">按地点回看，国际与国内</view>
+      </view>
     </view>
 
     <view class="atlas-switch" role="tablist">
@@ -15,7 +17,7 @@
       <view class="country-grid">
         <button wx:for="{{countries}}" wx:key="name" class="country-card" data-name="{{item.name}}" bindtap="openCountry">
           <view class="country-cover"><image wx:if="{{item.cover && !item.coverError}}" src="{{item.cover}}" mode="aspectFill" lazy-load data-index="{{index}}" binderror="onCountryCoverError" /><view wx:else class="country-fallback">{{item.name}}</view><text>{{item.tripCount}} 段旅行</text></view>
-          <view class="country-card-copy"><view class="country-card-title"><text>{{item.name}}</text><text>→</text></view><text class="country-english">{{item.english}}</text><text class="country-meta">{{item.cityCount}} 城 · {{item.photoCount}} 张照片</text></view>
+          <view class="country-card-copy"><view class="country-card-title"><text>{{item.name}}</text><text>→</text></view><text class="country-meta">{{item.cityCount}} 城 · {{item.tripCount}} 段旅行 · {{item.photoCount}} 张照片</text></view>
         </button>
       </view>
     </view>
