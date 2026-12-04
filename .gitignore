@@ -1,0 +1,15 @@
+# Local WeChat IDE settings and credentials
+miniprogram/project.private.config.json
+**/project.private.config.json
+**/preview.credentials.json
+**/.env
+**/.env.*
+**/*.key
+**/*.pem
+**/*.p12
+**/*.pfx
+
+# Dependencies and local caches
+**/node_modules/
+**/__pycache__/
+.DS_Store

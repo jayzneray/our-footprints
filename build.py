@@ -19,8 +19,8 @@ SITE = os.path.abspath(os.environ.get('SITE_ROOT', ROOT))
 S = os.path.join(ROOT, 'src') + os.sep
 OUT = os.environ.get('OUT', os.path.join(ROOT, 'index.html'))
 
-css = open(S + 'style.css').read()
-js = ''.join(open(S + f).read() + '\n' for f in ['app1.js', 'app2.js', 'app3.js', 'app4.js', 'app5.js'])
+css = open(S + 'style.css').read() + '\n' + open(S + 'manager.css').read()
+js = ''.join(open(S + f).read() + '\n' for f in ['app1.js', 'app2.js', 'app3.js', 'app4.js', 'sync.js', 'app5.js'])
 
 # v9.2f: the approved copy (data/trips-brief.kimi.json) is on by default. USE_BRIEF=0 builds with the old summaries.
 def _clip(t, n=20):

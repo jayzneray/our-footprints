@@ -1,0 +1,45 @@
+<view class="page editor-page">
+  <view class="editor-heading"><view class="editor-title">{{existing ? '管理旅行' : '新旅行'}}</view><button wx:if="{{existing}}" class="editor-sync" bindtap="openSync">同步</button></view>
+
+  <view class="form-section">
+    <label class="field"><view class="field-label">名称</view><input value="{{title}}" data-field="title" bindinput="onFieldInput" maxlength="60" placeholder="这趟旅行叫什么" placeholder-class="placeholder" /></label>
+    <view class="field-row">
+      <view class="field"><view class="field-label">开始</view><picker mode="date" data-field="start" value="{{start}}" bindchange="onDateChange"><view class="picker-value"><text>{{start}}</text><text class="picker-arrow">⌄</text></view></picker></view>
+      <view class="field"><view class="field-label">结束</view><picker mode="date" data-field="end" value="{{end}}" bindchange="onDateChange"><view class="picker-value"><text>{{end}}</text><text class="picker-arrow">⌄</text></view></picker></view>
+    </view>
+    <label class="field location-field"><view class="field-label">地点</view><input value="{{location}}" data-field="location" bindinput="onFieldInput" maxlength="60" placeholder="城市 / 国家" placeholder-class="placeholder" /></label>
+  </view>
+
+  <view class="form-section photo-section">
+    <view class="section-row"><view class="field-label">照片</view><text>{{photos.length}}</text></view>
+    <view class="photo-grid">
+      <view wx:for="{{photos}}" wx:key="id" class="photo-item">
+        <button class="photo-preview" data-index="{{index}}" bindtap="previewPhoto"><image wx:if="{{!item.error}}" src="{{item.displayPath}}" mode="aspectFill" binderror="onPhotoError" data-index="{{index}}" /><view wx:else class="photo-error">不可用</view></button>
+        <button class="remove-photo" catchtap="removePhoto" data-id="{{item.id}}" aria-label="删除照片">×</button>
+        <text wx:if="{{index === 0}}" class="cover-badge">封面</text>
+        <view class="photo-controls"><button catchtap="movePhoto" data-index="{{index}}" data-direction="-1" disabled="{{index === 0}}">‹</button><button wx:if="{{index !== 0}}" catchtap="setCover" data-id="{{item.id}}">封面</button><button catchtap="movePhoto" data-index="{{index}}" data-direction="1" disabled="{{index === photos.length - 1}}">›</button></view>
+      </view>
+    </view>
+    <button wx:if="{{photos.length < maxPhotos}}" class="upload-photo" bindtap="choosePhotos" disabled="{{adding || saving}}">{{adding ? '正在上传…' : '＋ 上传照片'}}</button>
+  </view>
+
+  <view class="form-section">
+    <view class="field-label">正文</view>
+    <textarea class="description-input" value="{{summary}}" data-field="summary" bindinput="onFieldInput" maxlength="8000" show-confirm-bar="{{false}}" placeholder="写点想记住的…" placeholder-class="placeholder" />
+  </view>
+
+  <view class="form-section diary-editor">
+    <view class="section-row"><view class="field-label">按天日记</view><button bindtap="addDay">＋ 添加</button></view>
+    <view wx:for="{{days}}" wx:key="day" class="day-editor">
+      <view class="day-editor-top"><text>DAY {{index + 1}}</text><picker mode="date" value="{{item.date}}" data-index="{{index}}" bindchange="onDayDateChange"><text>{{item.date}} ⌄</text></picker><button data-index="{{index}}" bindtap="removeDay">删除</button></view>
+      <input value="{{item.title}}" data-index="{{index}}" data-field="title" bindinput="onDayInput" maxlength="80" placeholder="标题" placeholder-class="placeholder" />
+      <input value="{{item.city}}" data-index="{{index}}" data-field="city" bindinput="onDayInput" maxlength="60" placeholder="地点" placeholder-class="placeholder" />
+      <textarea value="{{item.text}}" data-index="{{index}}" data-field="text" bindinput="onDayInput" maxlength="8000" auto-height show-confirm-bar="{{false}}" placeholder="正文" placeholder-class="placeholder" />
+    </view>
+    <view wx:if="{{!days.length}}" class="diary-empty" bindtap="addDay">＋ 添加一篇</view>
+  </view>
+
+  <button wx:if="{{canRestore}}" class="restore-button" bindtap="restoreOriginal">恢复原站版本</button>
+  <view class="save-spacer"></view>
+  <view class="save-bar"><button class="primary-button save-button" bindtap="saveTrip" loading="{{saving}}" disabled="{{saving || adding}}">{{saving ? '正在保存' : '保存'}}</button></view>
+</view>

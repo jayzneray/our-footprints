@@ -1,0 +1,33 @@
+<view wx:if="{{country}}" class="page country-page">
+  <view class="country-hero">
+    <view class="eyebrow">COUNTRY ARCHIVE</view>
+    <view class="display-title">{{country.name}}</view>
+    <view class="country-english">{{country.english}}</view>
+    <view class="country-stats"><view><text>{{country.tripCount}}</text><small>段旅行</small></view><view><text>{{country.cityCount}}</text><small>座城市</small></view><view><text>{{country.photoCount}}</text><small>张照片</small></view></view>
+  </view>
+
+  <map wx:if="{{map}}" class="native-map country-map" latitude="{{map.latitude}}" longitude="{{map.longitude}}" scale="{{map.scale}}" markers="{{map.markers}}" enable-zoom enable-scroll enable-rotate="{{false}}" />
+
+  <section class="country-section">
+    <view class="eyebrow">JOURNEYS</view><view class="section-title">在这里的旅行</view>
+    <view class="country-trips">
+      <button wx:for="{{country.trips}}" wx:key="id" class="trip-row" data-id="{{item.id}}" bindtap="openTrip">
+        <view class="trip-row-cover"><image wx:if="{{item.thumbUrl}}" src="{{item.thumbUrl}}" mode="aspectFill" lazy-load /></view>
+        <view class="trip-row-copy"><text class="trip-row-title">{{item.title}}</text><view class="trip-row-meta">{{item.dateLabel}}\n{{item.metaLabel || item.routeLabel}}</view></view><text class="trip-row-arrow">→</text>
+      </button>
+    </view>
+  </section>
+
+  <section class="country-section">
+    <view class="country-gallery-heading"><view><view class="eyebrow">PHOTO ARCHIVE</view><view class="section-title">照片档案</view></view><text>点按看大图</text></view>
+    <view wx:if="{{country.photos.length}}" class="country-photo-grid">
+      <button wx:for="{{country.photos}}" wx:key="id" class="country-photo" data-index="{{index}}" bindtap="previewPhoto">
+        <image wx:if="{{!item.error}}" src="{{item.thumb}}" mode="aspectFill" lazy-load data-index="{{index}}" binderror="onPhotoError" />
+        <view wx:else class="photo-error">照片暂不可用</view>
+        <view class="country-photo-caption"><text>{{item.place || item.tripTitle}}</text><small>{{item.tripTitle}}</small></view>
+      </button>
+    </view>
+    <view wx:else class="empty-state"><text class="empty-copy">这个国家的照片还在整理中。</text></view>
+  </section>
+</view>
+<view wx:else class="page empty-state"><text class="empty-title">档案暂时打不开</text><text class="empty-copy">{{message || '正在读取……'}}</text><button class="secondary-button" bindtap="goBack">返回足迹</button></view>

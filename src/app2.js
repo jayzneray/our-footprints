@@ -373,5 +373,6 @@ FlatMap.prototype.destroy=function(){this.dead=true;cancelAnimationFrame(this.cr
 FlatMap.prototype.highlight=function(names){var set={};(names||[]).forEach(function(n){set[n]=1});this.hlSet=set;this.paintLand()};
 FlatMap.prototype.lonlat=function(x,y){var T=this.T;if(!this.proj||!T.k)return null;return this.proj.invert([(x-T.x)/T.k,(y-T.y)/T.k])};
 FlatMap.prototype.hitProvince=function(x,y){if(!this.landP)return null;var ll=this.lonlat(x,y);if(!ll||isNaN(ll[0])||isNaN(ll[1]))return null;for(var i=0;i<this.landP.length;i++){if(d3.geoContains(this.landP[i].f,ll))return this.landP[i].n}return null};
+FlatMap.prototype.hitCountry=function(x,y){var set=this.opt.useWorld&&this.T.k<1.9?this.landW:(this.landD||this.landW);if(!set)return null;var ll=this.lonlat(x,y);if(!ll||isNaN(ll[0])||isNaN(ll[1]))return null;for(var i=0;i<set.length;i++){if(d3.geoContains(set[i].f,ll))return set[i].n}return null};
 var GRAT=null;
 function gratPath(){if(GRAT)return GRAT;try{var g=d3.geoGraticule10(),P=d3.geoMercator().scale(REFS).translate([0,0]),d=d3.geoPath(P)(g);GRAT=d?new Path2D(d):null}catch(e){GRAT=null}return GRAT}

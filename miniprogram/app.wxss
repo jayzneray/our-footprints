@@ -1,0 +1,110 @@
+page {
+  min-height: 100%;
+  background: #171410;
+  color: #f5f0e8;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  font-size: 28rpx;
+  line-height: 1.6;
+}
+
+view, text, image, input, textarea, button, scroll-view, picker, map { box-sizing: border-box; }
+image { display: block; }
+button {
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: 1.5;
+}
+button::after { border: 0; }
+button[disabled] { opacity: 0.58; }
+.button-hover { opacity: 0.72; }
+
+.page {
+  min-height: 100vh;
+  padding: 36rpx 32rpx calc(52rpx + env(safe-area-inset-bottom));
+}
+.eyebrow {
+  color: #d7b982;
+  font-size: 21rpx;
+  font-weight: 600;
+  letter-spacing: 4rpx;
+  text-transform: uppercase;
+}
+.display-title { margin-top: 12rpx; font-size: 52rpx; font-weight: 500; line-height: 1.2; letter-spacing: -1rpx; }
+.section-title { color: #f5f0e8; font-size: 36rpx; font-weight: 500; line-height: 1.35; }
+.section-copy { color: #b9afa2; font-size: 26rpx; line-height: 1.8; }
+.muted { color: #b9afa2; }
+.gold { color: #d7b982; }
+.hairline { height: 1rpx; background: #40372d; }
+
+.primary-button, .secondary-button, .danger-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 88rpx;
+  padding: 0 30rpx;
+  border-radius: 18rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+.primary-button { background: #d7b982; color: #211a12; }
+.secondary-button { border: 1rpx solid #615444; background: #26211b; color: #f5f0e8; }
+.danger-button { border: 1rpx solid #85594f; color: #efb4a7; }
+.icon-button { display: flex; align-items: center; justify-content: center; min-width: 72rpx; min-height: 72rpx; }
+
+.search-field {
+  display: flex;
+  align-items: center;
+  height: 88rpx;
+  padding: 0 24rpx;
+  border: 1rpx solid #4b4135;
+  border-radius: 18rpx;
+  background: #211c17;
+}
+.search-field input { flex: 1; height: 88rpx; color: #f5f0e8; font-size: 27rpx; }
+.search-symbol { margin-right: 16rpx; color: #d7b982; font-size: 34rpx; }
+.search-clear { width: 56rpx; height: 56rpx; color: #b9afa2; font-size: 34rpx; }
+.placeholder { color: #80766a; }
+
+.chip-row { display: flex; gap: 14rpx; white-space: nowrap; padding: 4rpx 0 12rpx; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 64rpx;
+  padding: 0 24rpx;
+  border: 1rpx solid #4b4135;
+  border-radius: 999rpx;
+  color: #b9afa2;
+  font-size: 24rpx;
+}
+.chip.active { border-color: #d7b982; background: #d7b982; color: #211a12; }
+
+.empty-state { padding: 96rpx 40rpx; text-align: center; }
+.empty-title { display: block; margin-bottom: 14rpx; color: #f5f0e8; font-size: 36rpx; font-weight: 600; }
+.empty-copy { display: block; max-width: 520rpx; margin: 0 auto; color: #b9afa2; font-size: 27rpx; line-height: 1.8; }
+.local-note { color: #a99f91; font-size: 23rpx; line-height: 1.7; }
+
+.native-map { width: 100%; height: 460rpx; border-radius: 24rpx; overflow: hidden; background: #26211b; }
+.photo-grid { display: flex; flex-wrap: wrap; gap: 16rpx; }
+.photo-tile { width: calc(50% - 8rpx); overflow: hidden; border-radius: 16rpx; background: #26211b; }
+.photo-tile image { width: 100%; min-height: 160rpx; }
+
+.trip-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 168rpx;
+  padding: 22rpx 0;
+  border-bottom: 1rpx solid #3d352b;
+  text-align: left;
+}
+.trip-row-cover { flex: 0 0 176rpx; width: 176rpx; height: 132rpx; overflow: hidden; border-radius: 14rpx; background: #30291f; }
+.trip-row-cover image { width: 100%; height: 100%; }
+.trip-row-copy { flex: 1; min-width: 0; padding: 0 22rpx; }
+.trip-row-title { display: block; overflow: hidden; color: #f5f0e8; font-size: 31rpx; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.trip-row-meta { display: -webkit-box; overflow: hidden; margin-top: 8rpx; color: #a99f91; font-size: 23rpx; line-height: 1.55; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.trip-row-arrow { color: #d7b982; font-size: 34rpx; }

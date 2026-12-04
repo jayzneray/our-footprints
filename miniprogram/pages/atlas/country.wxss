@@ -1,0 +1,22 @@
+.country-page { padding-top: 38rpx; }
+.country-hero { padding: 18rpx 4rpx 34rpx; }
+.country-english { margin-top: 12rpx; color: #a99f91; font-family: Georgia,serif; font-size: 28rpx; letter-spacing: 2rpx; }
+.country-stats { display: flex; margin-top: 34rpx; padding-top: 26rpx; border-top: 1rpx solid #40372d; }
+.country-stats > view { flex: 1; }
+.country-stats text { display: block; color: #d7b982; font-family: Georgia,serif; font-size: 44rpx; }
+.country-stats small { display: block; margin-top: 4rpx; color: #a99f91; font-size: 22rpx; }
+.country-map { height: 430rpx; }
+.country-section { margin-top: 52rpx; }
+.country-section > .section-title { margin-top: 8rpx; }
+.country-trips { margin-top: 16rpx; }
+.country-gallery-heading { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 24rpx; }
+.country-gallery-heading .section-title { margin-top: 8rpx; }
+.country-gallery-heading > text { color: #a99f91; font-size: 22rpx; }
+.country-photo-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18rpx; }
+.country-photo { overflow: hidden; border-radius: 16rpx; background: #26211b; text-align: left; }
+.country-photo > image { width: 100%; height: 320rpx; }
+.country-photo-caption { padding: 14rpx 16rpx 18rpx; }
+.country-photo-caption text { display: block; overflow: hidden; font-size: 25rpx; text-overflow: ellipsis; white-space: nowrap; }
+.country-photo-caption small { display: block; overflow: hidden; margin-top: 4rpx; color: #a99f91; font-size: 19rpx; text-overflow: ellipsis; white-space: nowrap; }
+.photo-error { display: flex; align-items: center; justify-content: center; height: 320rpx; color: #a99f91; font-size: 22rpx; }
+.empty-state .secondary-button { margin-top: 30rpx; }

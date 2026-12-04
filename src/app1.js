@@ -54,7 +54,17 @@ var IC={
  arrow:'<path d="M1 4h16M13.5 .8 17 4l-3.5 3.2"/>',
  search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4 21 21"/>',
  link:'<path d="M10 13.5a4.2 4.2 0 0 0 6 0l2.4-2.4a4.2 4.2 0 0 0-6-6l-1.2 1.2"/><path d="M14 10.5a4.2 4.2 0 0 0-6 0L5.6 12.9a4.2 4.2 0 0 0 6 6l1.2-1.2"/>',
- left:'<path d="M15 5l-7 7 7 7"/>',right:'<path d="M9 5l7 7-7 7"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>'
+ left:'<path d="M15 5l-7 7 7 7"/>',right:'<path d="M9 5l7 7-7 7"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',
+ bookmark:'<path d="M6 3.5h12v17L12 17l-6 3.5z"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ note:'<path d="M5 3.5h14v17H5zM8.5 8h7M8.5 12h7M8.5 16h4"/>',
+ home:'<path d="m3.5 11 8.5-7 8.5 7M6 9.5v10h12v-10M10 19.5v-6h4v6"/>',
+ book:'<path d="M4 4.5h6a3 3 0 0 1 3 3v12a3 3 0 0 0-3-3H4zM20 4.5h-4a3 3 0 0 0-3 3v12a3 3 0 0 1 3-3h4z"/>',
+ camera:'<path d="M4 7h4l1.5-2h5L16 7h4v12H4z"/><circle cx="12" cy="13" r="3.5"/>',
+ download:'<path d="M12 3v12M7.5 10.5 12 15l4.5-4.5M4 19.5h16"/>',
+ upload:'<path d="M12 16V4M7.5 8.5 12 4l4.5 4.5M4 19.5h16"/>',
+ trash:'<path d="M4 6.5h16M9 6.5v-3h6v3M6.5 6.5l1 14h9l1-14M10 10v7M14 10v7"/>',
+ calendar:'<rect x="4" y="5.5" width="16" height="15" rx="1"/><path d="M8 3v5M16 3v5M4 10h16"/>'
 };
 function icon(n,cls){var vb=n==='arrow'?'0 0 18 8':'0 0 24 24';return '<svg class="'+(cls||'')+'" viewBox="'+vb+'" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[n]+'</svg>'}
 function transIcon(by){by=by||'';

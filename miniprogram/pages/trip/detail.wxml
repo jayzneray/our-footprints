@@ -1,0 +1,39 @@
+<view wx:if="{{trip}}" class="detail-page">
+  <button class="detail-cover {{trip.portrait ? 'portrait' : ''}}" bindtap="previewCover" aria-label="查看封面大图"><image wx:if="{{trip.coverPath && !trip.coverError}}" src="{{trip.coverPath}}" mode="aspectFill" binderror="onCoverError" /><view wx:else class="detail-cover-empty"><text>OUR FOOTPRINTS</text></view></button>
+
+  <view class="detail-body">
+    <view class="detail-heading-row"><view class="eyebrow">{{trip.id === 'china-diary' ? 'THE CHINA JOURNAL' : 'OUR FOOTPRINTS'}}</view><button class="detail-favorite {{favorite ? 'active' : ''}}" bindtap="toggleFavorite" aria-label="{{favorite ? '取消收藏' : '收藏'}}">{{favorite ? '★' : '☆'}}</button></view>
+    <view class="detail-title">{{trip.title}}</view>
+    <view class="detail-meta"><text>{{trip.date}}</text><text wx:if="{{trip.location}}">{{trip.location}}</text><text wx:if="{{trip.companion}}">{{trip.companion}}</text></view>
+    <view wx:if="{{trip.countries.length}}" class="detail-country-links"><button wx:for="{{trip.countries}}" wx:key="*this" data-name="{{item}}" bindtap="openCountry">{{item}} →</button></view>
+
+    <view class="detail-quick-actions"><button class="primary-button" bindtap="uploadPhotos">上传照片</button><button class="secondary-button" bindtap="editTrip">管理旅行</button><button class="secondary-button" open-type="share">分享</button></view>
+
+    <view wx:if="{{trip.summary}}" class="memory-block"><text class="detail-description" user-select>{{trip.summary}}</text></view>
+    <view wx:if="{{trip.stats.length}}" class="detail-stats"><view wx:for="{{trip.stats}}" wx:key="label"><text>{{item.value}}</text><small>{{item.label}}</small></view></view>
+    <view wx:if="{{trip.highlights.length}}" class="detail-section highlights-section"><view class="eyebrow">HIGHLIGHTS</view><view class="highlight-list"><text wx:for="{{trip.highlights}}" wx:key="*this">{{item}}</text></view></view>
+
+    <view wx:if="{{map && map.markers.length}}" class="detail-section">
+      <view class="detail-section-heading"><view><view class="eyebrow">ROUTE</view><view class="section-title">走过的路线</view></view><text>{{trip.km && !trip.unordered ? trip.km + ' km' : ''}}</text></view>
+      <map class="native-map detail-map" latitude="{{map.latitude}}" longitude="{{map.longitude}}" scale="{{map.scale}}" markers="{{map.markers}}" polylines="{{map.polylines}}" enable-zoom enable-scroll enable-rotate="{{false}}" />
+      <view wx:if="{{trip.direction.length}}" class="direction-list"><view wx:for="{{trip.direction}}" wx:key="*this">{{item}}</view></view>
+      <view wx:if="{{trip.transportLabel}}" class="transport-line">{{trip.transportLabel}}</view>
+    </view>
+
+    <view wx:if="{{trip.timeline.length}}" class="detail-section"><view class="eyebrow">TIMELINE</view><view class="timeline-list"><view wx:for="{{trip.timeline}}" wx:key="city" class="timeline-item"><view class="timeline-dot"></view><view class="timeline-copy"><view>{{item.city}}<text wx:if="{{item.days}}">{{item.days}} 天</text></view><small wx:if="{{item.dateRange}}">{{item.dateRange}}</small><small wx:if="{{item.province}}">{{item.province}} · {{item.country}}</small></view></view></view></view>
+
+    <view wx:if="{{days.length}}" class="detail-section diary-section"><view class="eyebrow">DIARY</view><view wx:for="{{days}}" wx:key="day" class="day-card"><view class="day-heading"><text>DAY {{item.day}}</text><small>{{item.date}}<text wx:if="{{item.city}}"> · {{item.city}}</text></small></view><view class="day-title">{{item.title}}</view><text class="day-text" user-select>{{item.text}}</text><view wx:if="{{item.stay || item.food || item.weather}}" class="day-extra"><view wx:if="{{item.stay}}">住 · {{item.stay}}</view><view wx:if="{{item.food}}">食 · {{item.food}}</view><view wx:if="{{item.weather}}">天气 · {{item.weather}}</view></view><scroll-view wx:if="{{item.photos.length}}" scroll-x enhanced show-scrollbar="{{false}}" class="day-photos"><view><button wx:for="{{item.photos}}" wx:for-item="photo" wx:key="key" data-global-index="{{photo.globalIndex}}" bindtap="previewPhoto"><image src="{{photo.path}}" mode="aspectFill" lazy-load /></button></view></scroll-view></view></view>
+
+    <view wx:if="{{trip.moments.length}}" class="detail-section"><view class="eyebrow">MOMENTS</view><view wx:for="{{trip.moments}}" wx:key="season" class="moment-card"><text>{{item.season}} · {{item.city}}</text><view>{{item.text}}</view></view></view>
+
+    <view wx:if="{{photoGroups.length}}" class="detail-section gallery-section">
+      <view class="detail-section-heading"><view><view class="section-title">照片</view></view><text>{{trip.photos.length}} 张</text></view>
+      <view wx:for="{{photoGroups}}" wx:key="name" wx:for-index="groupIndex" class="photo-group"><view class="photo-group-heading"><text>{{item.name}}</text><small>{{item.photos.length}} 张</small></view><view class="gallery-grid"><button wx:for="{{item.photos}}" wx:for-item="photo" wx:for-index="photoIndex" wx:key="id" class="gallery-item" data-global-index="{{photo.globalIndex}}" bindtap="previewPhoto" aria-label="查看第 {{photo.globalIndex + 1}} 张照片"><image wx:if="{{!photo.error}}" src="{{photo.path}}" mode="aspectFill" lazy-load data-group-index="{{groupIndex}}" data-photo-index="{{photoIndex}}" binderror="onPhotoError" /><view wx:else class="gallery-error">照片不可用</view><text wx:if="{{photo.key === trip.coverKey}}" class="gallery-cover">封面</text></button></view></view>
+    </view>
+
+    <view class="serendipity"><button class="secondary-button" bindtap="randomTrip">随机一段旅行 ↗</button></view>
+    <view wx:if="{{previousTrip || nextTrip}}" class="journey-navigation"><view class="journey-navigation-grid"><button wx:if="{{previousTrip}}" data-id="{{previousTrip.id}}" bindtap="openNavigation"><small>上一站</small><text>{{previousTrip.title}}</text></button><button wx:if="{{nextTrip}}" data-id="{{nextTrip.id}}" bindtap="openNavigation" class="next"><small>下一站</small><text>{{nextTrip.title}}</text></button></view></view>
+    <button class="detail-delete" bindtap="deleteTrip">删除旅行</button>
+  </view>
+</view>
+<view wx:else class="page empty-state missing-page"><text class="empty-title">这一页暂时打不开</text><text class="empty-copy">{{message}}</text><button wx:if="{{missing}}" class="secondary-button" bindtap="goHome">返回旅行</button></view>

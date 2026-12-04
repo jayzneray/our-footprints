@@ -1321,6 +1321,421 @@ html.sheet-open,html.sheet-open body{overflow:hidden}
  .fp-stage,.dmap.cn .box{scroll-behavior:auto}
 }
 
+
+/* ============================================================
+   Local-first travel workspace — 2026-12-04
+   Keep the photographic archive, add a repeatable daily workflow.
+   ============================================================ */
+[hidden]{display:none!important}
+.resume-journey.at-hub{display:none}
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.quick-add{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 14px;border:1px solid var(--acc2);border-radius:999px;color:var(--ink);font-size:12px;letter-spacing:.12em;white-space:nowrap;transition:background .2s,color .2s}
+.quick-add:hover{background:var(--acc);color:var(--bg)}
+.nav-optional{display:inline-block}
+.mobile-dock{display:none}
+.sheet-record{width:100%;text-align:left;color:inherit;border:0;background:none;font:inherit;cursor:pointer}
+.sheet-record b,.sheet-record small{display:block}
+.hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero-actions .hero-idx{margin-top:0}
+.hero-actions>button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border:1px solid rgba(237,230,218,.4);border-radius:999px;color:var(--ink);font-size:12px;letter-spacing:.12em;background:rgba(18,16,14,.28);backdrop-filter:blur(8px);transition:background .2s,border-color .2s}
+.hero-actions>button:hover{background:rgba(237,230,218,.1);border-color:var(--ink2)}
+.hero-actions>button svg{width:16px;height:16px}
+.home-hub{max-width:var(--max);margin:0 auto;padding:clamp(64px,8vw,112px) var(--pad) clamp(72px,9vw,128px);scroll-margin-top:70px}
+.hub-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:32px;padding-bottom:36px;border-bottom:1px solid var(--line2)}
+.hub-head .sec-k{margin-bottom:16px}
+.hub-head h2{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.4vw,58px);line-height:1.35;letter-spacing:.04em;text-wrap:balance}
+.hub-head p{margin:16px 0 0;color:var(--muted);font-size:15px;line-height:1.8;letter-spacing:.04em}
+.hub-record{display:grid;grid-template-columns:24px auto;align-items:center;gap:4px 10px;min-width:210px;min-height:88px;padding:18px 24px;background:var(--acc);color:#1B1612;text-align:left;border:1px solid var(--acc);transition:background .2s,transform .2s}
+.hub-record:hover{background:#D7B38D;transform:translateY(-2px)}
+.hub-record:active{transform:translateY(0)}
+.hub-record svg{grid-row:1/3;width:22px;height:22px}
+.hub-record span{font-family:var(--serif);font-size:20px;letter-spacing:.12em}
+.hub-record small{font-size:11px;letter-spacing:.04em;opacity:.8}
+.hub-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px)}
+.hub-panel{padding-top:28px;min-width:0}
+.hub-panel-h{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px;font-size:12px;letter-spacing:.14em;color:var(--muted)}
+.hub-panel-h a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--ink2)}
+.hub-panel-h a svg{width:17px;height:8px}
+.hub-latest{display:flex;flex-direction:column;align-items:flex-start;width:100%;min-height:190px;padding:24px 0;text-align:left;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.hub-date{font-size:12px;letter-spacing:.1em;color:var(--acc)}
+.hub-latest strong{margin-top:18px;font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.8;letter-spacing:.04em;color:var(--ink)}
+.hub-edit{display:inline-flex;align-items:center;gap:10px;margin-top:auto;padding-top:20px;font-size:12px;letter-spacing:.12em;color:var(--muted)}
+.hub-edit svg{width:18px;height:8px}
+.hub-empty{min-height:150px;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.hub-empty p{margin:0 0 18px;max-width:34em;color:var(--muted);font-size:14px;line-height:1.8}
+.hub-empty button,.hub-empty a{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--ink2);font-size:12px;letter-spacing:.1em}
+.hub-empty svg{width:18px;height:8px}
+.hub-links{border-top:1px solid var(--line)}
+.hub-links>a{display:grid;grid-template-columns:76px minmax(0,1fr) 20px;align-items:center;gap:12px;min-height:64px;border-bottom:1px solid var(--line);transition:padding .2s,background .2s}
+.hub-links>a:hover{padding-left:8px;background:rgba(237,230,218,.025)}
+.hub-links>a>span{font-size:11px;letter-spacing:.1em;color:var(--muted)}
+.hub-links>a>b{font-family:var(--serif);font-weight:400;font-size:16px;letter-spacing:.06em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hub-links svg{width:18px;height:8px;color:var(--muted)}
+.home-story{border-top:1px solid var(--line)}
+.home-story>summary{display:flex;align-items:center;gap:20px;max-width:var(--max);min-height:80px;margin:0 auto;padding:0 var(--pad);cursor:pointer;list-style:none;color:var(--ink2)}
+.home-story>summary::-webkit-details-marker{display:none}
+.home-story>summary>span{font-family:var(--serif);font-size:20px;letter-spacing:.12em}
+.home-story>summary>b{font-weight:400;font-size:12px;letter-spacing:.12em;color:var(--muted)}
+.home-story>summary>i{position:relative;width:20px;height:20px;margin-left:auto;transform:rotate(45deg);transition:transform .2s}
+.home-story>summary>i::before,.home-story>summary>i::after{content:'';position:absolute;left:9px;top:2px;width:1px;height:16px;background:var(--muted)}
+.home-story>summary>i::after{transform:rotate(90deg)}
+.home-story[open]>summary>i{transform:rotate(0)}
+.home-story[open]>summary>b{font-size:0}
+.home-story[open]>summary>b::after{content:'收起编年';font-size:12px}
+
+/* notebook */
+.is-notes .top{background:rgba(18,16,14,.96);border-bottom-color:var(--line)}
+.is-notes .nav a[href="#/notes"]{color:var(--acc)}
+.notebook{min-height:100svh;padding:64px 0 90px}
+.notebook .iw{max-width:1120px;margin:0 auto;padding:0 var(--pad)}
+.nb-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;padding:56px 0 36px;border-bottom:1px solid var(--line2)}
+.nb-head .k{margin-bottom:14px;font-size:11px;letter-spacing:.3em;color:var(--muted)}
+.nb-head h1{margin:0;font-family:var(--serif);font-size:clamp(42px,6vw,70px);font-weight:400;letter-spacing:.08em;line-height:1.15}
+.nb-head p{max-width:570px;margin:18px 0 0;color:var(--muted);font-size:14px;line-height:1.8}
+.nb-new{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:128px;min-height:48px;padding:0 20px;background:var(--acc);color:#1B1612;font-size:14px;letter-spacing:.1em;transition:background .2s}
+.nb-new:hover{background:#D7B38D}
+.nb-new svg{width:18px;height:18px}
+.nb-tools{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.nb-search{display:flex;align-items:center;gap:10px;flex:1;max-width:390px;min-height:44px;border-bottom:1px solid var(--line2)}
+.nb-search svg{width:17px;height:17px;color:var(--muted)}
+.nb-search input{width:100%;min-width:0;border:0;outline:0;background:none;color:var(--ink);font-size:14px}
+.nb-search input::placeholder{color:var(--muted)}
+.nb-backup{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.nb-backup button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 10px;color:var(--muted);font-size:12px}
+.nb-backup button:hover{color:var(--ink)}
+.nb-backup button:disabled{opacity:.35;cursor:not-allowed}
+.nb-backup svg{width:15px;height:15px}
+.nb-favs{padding:30px 0 4px}
+.nb-favs>div:last-child{display:flex;gap:10px;overflow-x:auto;padding-bottom:16px;scrollbar-width:thin}
+.nb-favs a{display:grid;grid-template-columns:minmax(120px,1fr) 18px;gap:5px 12px;min-width:220px;padding:16px;border:1px solid var(--line2)}
+.nb-favs a>span{font-family:var(--serif);font-size:16px;letter-spacing:.06em}
+.nb-favs a>small{font-size:11px;color:var(--muted)}
+.nb-favs a>svg{grid-column:2;grid-row:1/3;width:18px;height:8px;align-self:center}
+.nb-summary{display:flex;justify-content:space-between;gap:24px;padding:24px 0 12px;color:var(--muted);font-size:12px;line-height:1.7}
+.notes-list{display:grid;grid-template-columns:1fr 1fr;gap:24px 36px;padding-top:16px}
+.note-card{min-width:0;padding:22px 0 24px;border-top:1px solid var(--line2);border-bottom:1px solid var(--line)}
+.note-card-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.note-card-top time{font-family:var(--latin);font-size:15px;letter-spacing:.08em;color:var(--acc)}
+.note-card-top button{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--muted);font-size:12px}
+.note-card-top button svg{width:16px;height:8px}
+.note-card h3{display:flex;align-items:center;gap:8px;margin:16px 0 0;font-family:var(--serif);font-size:21px;font-weight:400;letter-spacing:.06em}
+.note-card h3 svg{width:17px;height:17px;color:var(--muted)}
+.note-text{margin:18px 0 0;font-family:var(--serif);font-size:17px;line-height:1.9;letter-spacing:.035em;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.note-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:20px}
+.note-photo{position:relative;aspect-ratio:4/3;min-width:0;overflow:hidden;background:var(--bg3)}
+.note-photo:only-child{aspect-ratio:4/3;grid-column:1/3}
+.note-photo img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s,transform .25s}
+.note-photo img.ld{opacity:1}
+.note-photo:hover img{transform:scale(1.025)}
+.note-photo.missing::after{content:'照片不可用';position:absolute;inset:0;display:grid;place-items:center;font-size:11px;color:var(--muted)}
+.note-card-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px;font-size:11px;color:var(--muted)}
+.note-card-foot>a{display:flex;align-items:center;gap:7px;min-width:0;min-height:44px;color:var(--ink2)}
+.note-card-foot>a>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.note-card-foot svg{width:15px;height:15px;flex:none}
+.note-card-foot>a svg:last-child{width:17px;height:8px}
+.nb-none{padding:70px 0 90px;text-align:center}
+.nb-none-mark{display:grid;place-items:center;width:72px;height:72px;margin:0 auto 24px;border:1px solid var(--line2);border-radius:50%;color:var(--acc)}
+.nb-none-mark svg{width:28px;height:28px}
+.nb-none h2{margin:0;font-family:var(--serif);font-size:28px;font-weight:400;letter-spacing:.06em}
+.nb-none p{max-width:480px;margin:18px auto 26px;color:var(--muted);font-size:14px;line-height:1.8}
+.nb-none button{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 22px;background:var(--acc);color:#1B1612}
+.nb-none button svg{width:18px;height:18px}
+.nb-no-result{padding:64px 0;text-align:center;color:var(--muted);font-size:14px}
+.nb-data-note{max-width:680px;margin-top:54px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted)}
+.nb-data-note b{font-size:12px;font-weight:400;letter-spacing:.12em;color:var(--ink2)}
+.nb-data-note p{font-size:12px;line-height:1.8}
+
+/* note editor */
+.note-editor{width:min(680px,calc(100vw - 32px));max-height:90dvh;margin:auto;padding:0;border:1px solid var(--line2);border-radius:4px;background:#181410;color:var(--ink);box-shadow:0 28px 100px rgba(0,0,0,.5);overflow:auto;opacity:0;transform:translateY(10px) scale(.98);transition:opacity .2s,transform .2s,overlay .2s allow-discrete,display .2s allow-discrete}
+.note-editor[open]{opacity:1;transform:none}
+@starting-style{.note-editor[open]{opacity:0;transform:translateY(10px) scale(.98)}}
+.note-editor::backdrop{background:rgba(9,8,7,.78);backdrop-filter:blur(7px)}
+.note-editor form{padding:30px 32px 28px}
+.ne-head{display:flex;align-items:flex-start;justify-content:space-between;gap:24px}
+.ne-k{font-family:var(--latin);font-size:14px;font-style:italic;color:var(--acc)}
+.ne-head h2{margin:5px 0 0;font-family:var(--serif);font-size:32px;font-weight:400;letter-spacing:.1em}
+.ne-close{display:grid;place-items:center;width:44px;height:44px;color:var(--muted)}
+.ne-close svg{width:22px;height:22px}
+.ne-privacy{margin:16px 0 24px;padding-bottom:20px;border-bottom:1px solid var(--line);font-size:12px;line-height:1.7;color:var(--muted)}
+.ne-row{display:grid;grid-template-columns:1fr 1.4fr;gap:16px}
+.ne-field,.ne-row label{display:block;margin-top:18px;font-size:12px;letter-spacing:.08em;color:var(--ink2)}
+.ne-row label{margin-top:0}
+.ne-field input,.ne-field select,.ne-field textarea,.ne-row input{display:block;width:100%;margin-top:9px;border:1px solid var(--line2);border-radius:0;background:#12100E;color:var(--ink);font-family:var(--sans);font-size:16px;outline:0;color-scheme:dark}
+.ne-field input,.ne-field select,.ne-row input{height:46px;padding:0 12px}
+.ne-field textarea{min-height:142px;padding:12px;line-height:1.75;resize:vertical}
+.ne-field input:focus,.ne-field select:focus,.ne-field textarea:focus,.ne-row input:focus{border-color:var(--acc)}
+.ne-field input::placeholder,.ne-field textarea::placeholder,.ne-row input::placeholder{color:#8C8378}
+.ne-label{display:block}
+.ne-label small{margin-left:8px;color:var(--muted);font-size:11px;letter-spacing:0}
+.ne-file{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;margin-top:9px;padding:0 12px;border:1px dashed var(--line2);cursor:pointer}
+.ne-file:hover{border-color:var(--acc)}
+.ne-file input{position:absolute;width:1px;height:1px;opacity:0}
+.ne-file span{font-size:13px;color:var(--ink)}
+.ne-file small{font-size:11px;color:var(--muted);letter-spacing:0}
+.ne-file:focus-within{outline:2px solid var(--acc);outline-offset:3px}
+.ne-preview{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ne-thumb{position:relative;width:86px;height:86px;background:var(--bg3)}
+.ne-thumb img{width:100%;height:100%;object-fit:cover}
+.ne-thumb button{position:absolute;right:2px;top:2px;display:grid;place-items:center;width:32px;height:32px;background:rgba(18,16,14,.85);color:var(--ink)}
+.ne-thumb button svg{width:16px;height:16px}
+.ne-status{min-height:20px;margin:14px 0 0;color:var(--acc);font-size:12px;line-height:1.7}
+.ne-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:18px;padding-top:20px;border-top:1px solid var(--line)}
+.ne-actions button{min-height:44px;padding:0 18px;font-size:13px;letter-spacing:.08em}
+.ne-cancel{color:var(--muted)}
+.ne-save{background:var(--acc);color:#1B1612}
+.ne-save:disabled{opacity:.45;cursor:wait}
+.ne-delete{margin-right:auto;color:#D8A095}
+
+/* desktop keeps the original single-row index; mobile reveals its disclosure */
+.idx-primary,.idx-filter-body{display:contents}
+.idx-filter-toggle{display:none}
+
+/* favourites and detail actions */
+.fav-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:44px;min-height:44px;color:var(--muted);transition:color .2s,background .2s}
+.fav-btn svg{width:18px;height:18px;fill:transparent;transition:fill .2s}
+.fav-btn.on{color:var(--acc)}
+.fav-btn.on svg{fill:rgba(201,162,122,.2)}
+.fav-btn:hover{color:var(--ink)}
+.fav-btn.with-text{padding:0 12px;font-size:12px;letter-spacing:.08em}
+.idx-row{position:relative}
+.idx-row>a{padding-right:52px}
+.idx-row>.fav-btn{position:absolute;z-index:2;right:4px;top:50%;transform:translateY(-50%)}
+.idx-go{display:none}
+.trip-actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:0 var(--pad);padding:14px 0;border-bottom:1px solid var(--line)}
+.trip-actions>button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 14px;color:var(--ink2);font-size:12px;letter-spacing:.08em}
+.trip-actions>button:hover{color:var(--acc)}
+.trip-actions svg{width:17px;height:17px}
+.tp-pl>summary{display:flex;align-items:center;gap:12px;min-height:52px;margin-bottom:12px;cursor:pointer;list-style:none;font-size:12px;letter-spacing:.18em;color:var(--muted)}
+.tp-pl>summary::-webkit-details-marker{display:none}
+.tp-pl>summary small{margin-left:auto;font-size:11px;letter-spacing:.08em}
+.tp-pl>summary svg{width:16px;height:16px;transform:rotate(45deg);transition:transform .2s}
+.tp-pl[open]>summary svg{transform:rotate(0)}
+.tp-map{grid-column:2;grid-row:1}
+.tp-pl{grid-column:1;grid-row:1}
+.tp.tp-solo .tp-map{grid-column:1}
+
+/* repair the China city grid: all direct children need the full usable width */
+.cn-city{display:block;margin-bottom:64px;align-items:initial}
+.cn-city>h3{margin:0 0 8px;font-size:20px;letter-spacing:.14em}
+.cn-city-links a{min-height:44px;margin:0 0 8px;white-space:nowrap}
+.cn-city .pg{width:100%;margin-top:16px}
+.cn-city .pgr{width:100%;min-height:1px}
+.cn-city .pgr .ph{min-width:0}
+
+/* map selection sits directly after the map, before the directory */
+.fp-stage{grid-column:1;grid-row:1}
+.fp-shots{grid-column:1;grid-row:2;min-width:0}
+.fp-side{grid-column:2;grid-row:1/span 2}
+.fp-guide{padding:28px 0 10px;border-bottom:1px solid var(--line)}
+.fp-guide>span{font-size:11px;letter-spacing:.18em;color:var(--acc)}
+.fp-guide h2{margin:12px 0 10px;font-family:var(--serif);font-size:26px;font-weight:400;line-height:1.5;letter-spacing:.05em}
+.fp-guide p{margin:0;color:var(--muted);font-size:13px;line-height:1.8}
+.fp-guide>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.fp-guide button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line2);border-radius:999px;color:var(--ink2);font-size:12px}
+.fp-guide button svg{width:16px;height:8px}
+.fp-shot-h h2{text-wrap:balance}
+.osm-credit{left:4px;right:4px;overflow-wrap:anywhere}
+.osm-credit a{display:block;max-width:100%;white-space:normal}
+
+@media (max-width:1200px) and (min-width:861px){
+ .nav{gap:18px}.nav-optional{display:none}.top>div{gap:14px!important}.quick-add{min-height:34px;padding:0 11px}
+}
+@media (max-width:860px){
+ body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+ .quick-add{display:none}
+ .mobile-dock{position:fixed;z-index:48;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);height:calc(66px + env(safe-area-inset-bottom));padding:5px 6px env(safe-area-inset-bottom);background:rgba(23,20,17,.97);border-top:1px solid var(--line2);backdrop-filter:blur(16px)}
+ .mobile-dock>a,.mobile-dock>button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:54px;color:#A69B8E;font-size:10px;letter-spacing:.05em}
+ .mobile-dock svg{width:21px;height:21px}
+ .mobile-dock>a.on{color:var(--acc)}
+ .mobile-dock>a.on::before{content:'';position:absolute;top:-5px;width:24px;height:2px;background:var(--acc)}
+ .mobile-dock .dock-record{color:var(--ink)}
+ .dock-plus{display:grid;place-items:center;width:38px;height:38px;margin-top:-18px;border-radius:50%;background:var(--acc);color:#1B1612;box-shadow:0 5px 22px rgba(0,0,0,.35)}
+ .dock-plus svg{width:21px;height:21px}
+ .resume-journey{bottom:calc(82px + env(safe-area-inset-bottom))!important;z-index:46}
+ .toast{bottom:calc(84px + env(safe-area-inset-bottom));max-width:calc(100vw - 32px);width:max-content;text-align:center;line-height:1.6}
+ .hero-m{height:88svh;min-height:600px}
+ .hero-m .cap{bottom:76px}
+ .hero-actions{gap:8px;margin-top:22px}
+ .hero-actions .hero-idx,.hero-actions>button{min-height:44px;padding:0 13px;font-size:11px}
+ .hero-actions .hero-idx{border:1px solid rgba(237,230,218,.32);border-radius:999px}
+ .home-hub{padding:46px var(--pad) 58px}
+ .hub-head{grid-template-columns:1fr;gap:24px;padding-bottom:26px}
+ .hub-head h2{font-size:31px;line-height:1.45}
+ .hub-head p{font-size:14px;margin-top:12px}
+ .hub-record{width:100%;min-height:72px;grid-template-columns:24px 1fr;padding:14px 18px}
+ .hub-record span{font-size:18px}
+ .hub-grid{grid-template-columns:1fr;gap:38px}
+ .hub-panel{padding-top:0}
+ .hub-latest{min-height:160px}
+ .hub-latest strong{font-size:19px}
+ .home-story>summary{min-height:68px;gap:12px}
+ .home-story>summary>span{font-size:18px}
+ .home-story>summary>b{font-size:11px}
+ .home-story-body>.chap:first-child{padding-top:60px}
+ .ending{padding-bottom:40px}
+ .idx-h{display:block;padding:26px 0 18px}
+ .idx-h .k{margin-bottom:10px}
+ .idx-h h1{font-size:38px}
+ .idx-h .lede{display:none}
+ .idx-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:22px}
+ .idx-stat{min-width:0}
+ .idx-stat b{font-size:23px}
+ .idx-stat span{margin-top:6px;font-size:10px;letter-spacing:0;line-height:1.4}
+ .idx-stat:first-child span{font-size:0}
+ .idx-stat:first-child span::after{content:'旅行';font-size:10px}
+ .idx-bar{position:relative;top:auto;display:block;padding:0 0 10px;background:none;border-top:0;backdrop-filter:none}
+ .idx-primary{display:flex;align-items:center;gap:10px}
+ .idx-search{min-width:0;min-height:48px;padding:4px 2px;border:1px solid var(--line2);padding:0 12px}
+ .idx-search input{font-size:16px}
+ .idx-filter-toggle{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:70px;min-height:48px;border:1px solid var(--line2);color:var(--ink2);font-size:12px}
+ .idx-filter-toggle span{font-family:var(--latin);color:var(--acc)}
+ .idx-filter-body{display:block;padding-top:10px}
+ .filters-collapsed .idx-filter-body{display:none}
+ .idx-chips{flex-wrap:nowrap;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+ .idx-chip{flex:0 0 auto;min-height:44px;font-size:12px}
+ .idx-tools{gap:6px;align-items:center}
+ .idx-sel{flex:1}
+ .idx-sel select{width:100%;min-height:44px;background:var(--bg);color:var(--ink2);border:1px solid var(--line2);padding:0 8px}
+ .idx-sort button,.idx-clear{min-height:44px;font-size:12px}
+ .idx-sort .lbl{display:none}
+ .idx-count{padding-top:10px;font-size:12px;letter-spacing:.08em}
+ .idx-yr{padding-top:20px}
+ .idx-row>a{grid-template-columns:minmax(0,1fr) 62px;padding:16px 50px 16px 0;gap:12px}
+ .idx-th{width:62px;height:48px}
+ .idx-t{font-size:18px}
+ .idx-m{font-size:12px;line-height:1.65;letter-spacing:.02em}
+ .idx-row>.fav-btn{right:0}
+ .notebook{padding-top:56px;padding-bottom:50px}
+ .nb-head{align-items:flex-start;padding:34px 0 26px}
+ .nb-head h1{font-size:42px}
+ .nb-head p{font-size:13px;margin-top:14px}
+ .nb-new{min-width:48px;width:48px;padding:0;font-size:0;flex:none}
+ .nb-new svg{width:20px;height:20px}
+ .nb-tools{display:block;padding:12px 0}
+ .nb-search{max-width:none}
+ .nb-search input{font-size:16px}
+ .nb-backup{justify-content:space-between;margin-top:8px}
+ .nb-backup button{padding:0 5px;font-size:11px}
+ .nb-summary{display:block;padding-top:18px}
+ .nb-summary span{display:block;margin-top:4px}
+ .notes-list{grid-template-columns:1fr;gap:12px}
+ .note-card{padding-top:18px}
+ .note-text{font-size:17px;line-height:1.85}
+ .nb-favs a{min-width:200px}
+ .nb-none{padding:52px 0 64px}
+ .nb-none h2{font-size:24px;line-height:1.6}
+ .note-editor{width:100%;max-width:none;max-height:92dvh;margin:auto 0 0;border-radius:14px 14px 0 0;border-bottom:0}
+ .note-editor form{padding:22px 20px calc(22px + env(safe-area-inset-bottom))}
+ .ne-head h2{font-size:28px}
+ .ne-row{grid-template-columns:1fr;gap:16px}
+ .ne-row label+label{margin-top:0}
+ .ne-actions button{padding:0 14px}
+ .ne-save{flex:1}
+ .cover{height:70svh;min-height:500px}
+ .cover .c{bottom:50px}
+ .facts{flex-wrap:nowrap}
+ .facts>span{min-width:0;flex:1 1 25%;padding:14px 8px;border-left:1px solid var(--line)}
+ .facts>span:nth-child(3){border-left:1px solid var(--line);padding-left:8px}
+ .facts>span:first-child{padding-left:0}
+ .facts b{font-size:24px}
+ .facts i{font-size:11px;letter-spacing:.08em}
+ .trip-actions{margin:0;padding:12px var(--pad);justify-content:space-between;gap:2px}
+ .trip-actions>button{padding:0 8px;font-size:11px}
+ .trip-actions .fav-btn{padding:0 8px}
+ .tl-wrap{margin:0 var(--pad)}
+ .tl-tr{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+ .tl-tr span{flex:none;min-height:40px}
+ .tl-d{font-size:12px}.tl-n{font-size:11px}
+ .tp{display:flex;flex-direction:column;gap:22px;padding:24px var(--pad) 28px}
+ .tp-map{order:0;width:100%}
+ .tp-pl{order:1;width:100%;margin:0}
+ .tp-pl>summary{min-height:56px;margin:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+ .tp-pl>summary small{font-size:12px}
+ .tp-pl ol{margin-top:12px}
+ .dmap.tp-map .box{height:min(42svh,330px);min-height:260px}
+ .dmap.tp-map{position:relative;top:auto}
+ .tp.tp-solo .tp-pl{display:none}
+ .fp-h{padding-top:26px}
+ .fp-h .lede{font-size:14px}
+ .fp-grid{grid-template-columns:1fr;gap:18px}
+ .fp-stage{grid-column:1;grid-row:1;height:48svh;min-height:330px}
+ .fp-shots{grid-column:1;grid-row:2}
+ .fp-side{grid-column:1;grid-row:3}
+ .fp-shot-h h2{font-size:30px}
+ .fp-shot-h p,.fp-citycard small{font-size:12px}
+ .fp-guide h2{font-size:24px}
+ .cn-city{display:block;margin-bottom:52px}
+ .cn-city .pg{margin-top:12px}
+ .cn-city .pgr{max-width:100%!important}
+ .cn-prov{margin-top:44px}
+ .cn-prov-h{align-items:flex-start}
+ .cn-prov-h p{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){
+ .note-editor,.home-story>summary>i,.tp-pl>summary svg,.hub-record,.note-photo img{transition:none!important}
+}
+
+/* World atlas: the map, its selected country, and every entry point stay together. */
+.fp-switch{display:flex;gap:0;margin:0 0 24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fp-switch a{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;min-width:210px;min-height:54px;padding:0 18px;color:var(--muted)}
+.fp-switch a:first-child{border-right:1px solid var(--line)}
+.fp-switch a b{font-family:var(--serif);font-size:17px;font-weight:500;letter-spacing:.1em}
+.fp-switch a span{font-size:11px;letter-spacing:.08em}
+.fp-switch a.on{color:var(--ink);background:rgba(201,162,122,.055)}
+.fp-switch a.on::after{content:'';position:absolute;left:18px;right:18px;bottom:-1px;height:2px;background:var(--acc)}
+.fp-switch a:hover{color:var(--ink)}
+.fp-switch a:focus-visible,.fp-country:focus-visible,.fp-trip-row:focus-visible,.fp-china-entry:focus-visible{outline:1px solid var(--acc);outline-offset:3px}
+.fp-mapnote{position:absolute;z-index:4;left:16px;top:16px;font-size:11px;letter-spacing:.14em;color:var(--muted);pointer-events:none}
+.fp-world-list{max-height:min(52vh,520px);overflow:auto;padding-right:4px}
+.fp-country{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:64px;padding:9px 6px;text-align:left;border-bottom:1px solid var(--line);color:var(--ink2)}
+.fp-country>span{min-width:0}
+.fp-country b{display:block;font-family:var(--serif);font-size:18px;font-weight:500;letter-spacing:.1em;color:var(--ink)}
+.fp-country small{display:block;margin-top:3px;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;letter-spacing:.1em;color:var(--muted)}
+.fp-country em{flex:none;font-size:11px;font-style:normal;letter-spacing:.06em;color:var(--muted)}
+.fp-country:hover,.fp-country.on{background:rgba(201,162,122,.065)}
+.fp-country.on b,.fp-country.on em{color:var(--acc)}
+.fp-world-panel{min-width:0;scroll-margin-top:76px}
+.fp-world-guide{padding-bottom:22px}
+.fp-world-head{align-items:flex-end}
+.fp-world-head h2{margin-top:5px}
+.fp-country-en{display:block;font-size:10px;letter-spacing:.2em;color:var(--acc)}
+.fp-world-cities{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 20px}
+.fp-world-cities span{display:inline-flex;align-items:center;min-height:30px;padding:0 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:11px}
+.fp-trip-list{border-top:1px solid var(--line)}
+.fp-trip-row{display:grid;grid-template-columns:82px minmax(0,1fr) 22px;align-items:center;gap:14px;min-height:88px;padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink2)}
+.fp-trip-row>.ph{width:82px;height:58px;aspect-ratio:auto}
+.fp-trip-copy{min-width:0}
+.fp-trip-copy b{display:block;font-family:var(--serif);font-size:18px;font-weight:500;line-height:1.45;letter-spacing:.06em;color:var(--ink)}
+.fp-trip-copy small{display:block;margin-top:5px;font-size:11px;line-height:1.65;letter-spacing:.035em;color:var(--muted)}
+.fp-trip-row>svg{width:20px;height:9px;transition:transform .2s ease-out}
+.fp-trip-row:hover>svg{transform:translateX(4px)}
+.fp-trip-row:hover .fp-trip-copy b{color:var(--acc)}
+.fp-trip-noimg{display:grid;place-items:center;width:82px;height:58px;border:1px solid var(--line);color:var(--muted)}
+.fp-trip-noimg svg{width:24px;height:24px}
+.fp-recent .fp-k{padding-left:0}
+.fp-china-entry{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:16px;border-bottom:1px solid var(--line2);font-size:12px;letter-spacing:.08em;color:var(--ink2)}
+.fp-china-entry svg{width:18px;height:8px}
+@media (max-width:860px){
+ .fp-switch{margin-bottom:18px}
+ .fp-switch a{flex:1;min-width:0;min-height:52px;padding:0 12px;gap:8px}
+ .fp-switch a:first-child{border-right:1px solid var(--line)}
+ .fp-switch a b{font-size:16px}
+ .fp-switch a span{font-size:10px;white-space:nowrap}
+ .fp-switch a.on::after{left:12px;right:12px}
+ .fp-world-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;max-height:none;overflow:visible}
+ .fp-country{min-width:0;min-height:66px;padding:9px 2px}
+ .fp-country b{font-size:17px}
+ .fp-country small{max-width:92px;font-size:9px}
+ .fp-country em{font-size:10px}
+ .fp-trip-row{grid-template-columns:68px minmax(0,1fr) 18px;gap:12px;min-height:84px}
+ .fp-trip-row>.ph,.fp-trip-noimg{width:68px;height:54px}
+ .fp-trip-copy b{font-size:17px}
+ .fp-trip-copy small{font-size:11px}
+ .fp-world-guide{padding-top:22px}
+}
+
+.manage-trip{min-height:44px;padding:0 4px;color:#c8bfb3;font-size:13px;cursor:pointer}.manage-trip:hover{color:#d7b982}.trip-manager{width:min(860px,calc(100vw - 32px));max-height:92dvh;margin:auto;padding:0;overflow:auto;border:1px solid #40372d;border-radius:18px;background:#171410;color:#f5f0e8;box-shadow:0 24px 80px rgba(0,0,0,.5)}.trip-manager::backdrop{background:rgba(10,9,7,.78);backdrop-filter:blur(5px)}.trip-manager form{padding:28px}.tm-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}.tm-head h2{margin:0;font-size:26px;font-weight:500}.tm-head button{width:44px;height:44px;border:0;background:transparent;color:#c8bfb3;font-size:30px;cursor:pointer}.tm-setup{display:grid;gap:18px;max-width:520px}.trip-manager label{display:grid;gap:8px;color:#c8bfb3;font-size:14px}.trip-manager input,.trip-manager textarea{width:100%;min-height:46px;padding:11px 13px;border:1px solid #4b4135;border-radius:10px;background:#211c17;color:#f5f0e8;font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}.trip-manager textarea{resize:vertical}.trip-manager input:focus-visible,.trip-manager textarea:focus-visible,.trip-manager button:focus-visible,.tm-upload:focus-within{outline:2px solid #d7b982;outline-offset:2px}.tm-primary{min-height:48px;padding:0 22px;border:0;border-radius:11px;background:#d7b982;color:#211a12;font-weight:600;cursor:pointer}.tm-primary:hover{background:#e2c893}.tm-field{margin-bottom:18px}.tm-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}.tm-album,.tm-diary{margin-top:26px;padding-top:22px;border-top:1px solid #40372d}.tm-section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.tm-section-head h3{margin:0;font-size:18px;font-weight:500}.tm-section-head small{color:#a99f91;font-size:13px;font-weight:400}.tm-section-head button,.tm-upload{min-height:44px;padding:0 8px;border:0;background:transparent;color:#d7b982;font-size:14px;cursor:pointer}.tm-upload{display:flex;align-items:center}.tm-photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.tm-photo{position:relative;height:190px;overflow:hidden;border-radius:12px;background:#29231d}.tm-photo>img{width:100%;height:100%;object-fit:cover}.tm-p-x{position:absolute;top:6px;right:6px;width:36px;height:36px;border:0;border-radius:50%;background:rgba(23,20,16,.86);color:#f5f0e8;font-size:24px;cursor:pointer}.tm-photo>span{position:absolute;top:10px;left:10px;padding:3px 8px;border-radius:6px;background:rgba(23,20,16,.82);color:#ead5ae;font-size:12px}.tm-p-tools{position:absolute;right:0;bottom:0;left:0;display:flex;min-height:42px;background:rgba(23,20,16,.88)}.tm-p-tools button{flex:1;min-width:0;border:0;background:transparent;color:#ead5ae;font-size:13px;cursor:pointer}.tm-p-tools button:disabled{opacity:.25;cursor:default}.tm-day{margin-top:12px;padding:16px;border:1px solid #40372d;border-radius:12px;background:#1d1915}.tm-day>div{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;margin-bottom:12px}.tm-day b{color:#d7b982;font-size:12px;letter-spacing:2px}.tm-day input{margin-bottom:10px}.tm-day>div input{margin:0}.tm-day>div button{min-width:52px;min-height:44px;border:0;background:transparent;color:#d7a99b;cursor:pointer}.tm-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:28px}.tm-footer>div{display:flex;gap:12px}.tm-danger,.tm-reset{min-height:44px;padding:0 8px;border:0;background:transparent;color:#d7a99b;cursor:pointer}.tm-reset{color:#a99f91}.tm-status{min-height:24px;margin:14px 0 0;color:#e6b5a7;font-size:14px}.trip-manager [hidden]{display:none!important}@media(max-width:600px){.manage-trip{display:none}.trip-manager{width:100vw;max-width:none;max-height:100dvh;height:100dvh;border:0;border-radius:0}.trip-manager form{padding:20px 16px calc(24px + env(safe-area-inset-bottom))}.tm-photos{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tm-photo{height:142px}.tm-footer{align-items:stretch;flex-direction:column-reverse}.tm-footer>div{justify-content:center}.tm-row{gap:10px}}@media(prefers-reduced-motion:no-preference){.trip-manager[open]{animation:tm-in .18s ease-out}@keyframes tm-in{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}}
+
 </style>
 </head>
 <body>
@@ -1331,7 +1746,9 @@ html.sheet-open,html.sheet-open body{overflow:hidden}
   <a class="back" href="#/trips">←&nbsp; 全部旅行</a>
   <div class="d-title" id="dtitle"></div>
   <div style="display:flex;align-items:center;gap:22px">
-    <nav class="nav" aria-label="目录"><a href="#/map" data-sec="map">足迹</a><a href="#/globe" data-sec="globe">地球</a><a href="#/trips">旅行</a><a href="#/again" data-sec="again">常去</a><a href="#/archive" data-sec="archive">国家</a></nav>
+    <nav class="nav" aria-label="目录"><a href="#/map" data-sec="map">足迹</a><a href="#/globe" data-sec="globe">地球</a><a href="#/trips">旅行</a><a href="#/notes">手记</a><a class="nav-optional" href="#/again" data-sec="again">常去</a><a class="nav-optional" href="#/archive" data-sec="archive">国家</a></nav>
+    <button class="quick-add" type="button" data-note-new>记一笔</button>
+    <button class="manage-trip" type="button" data-manage-trip>管理</button>
     <button class="search-toggle" id="searchToggle" aria-label="搜索旅行" aria-expanded="false" aria-controls="tripSearchPanel">⌕</button>
     <button class="menub" id="menub" aria-label="目录" aria-expanded="false" aria-controls="sheet"><span></span><span></span></button>
     <div class="d-nav"><a id="dprev" href="#/">‹&nbsp; <span class="lbl">上一站</span></a><a id="dnext" href="#/"><span class="lbl">下一站</span> &nbsp;›</a></div>
@@ -1343,12 +1760,56 @@ html.sheet-open,html.sheet-open body{overflow:hidden}
   <a href="#/map" data-sec="map"><b>足迹</b><small class="latin">Atlas</small></a>
   <a href="#/globe" data-sec="globe"><b>地球</b><small class="latin">Globe</small></a>
   <a href="#/trips"><b>旅行</b><small class="latin">Trips</small></a>
+  <a href="#/notes"><b>我的手记</b><small class="latin">Notebook</small></a>
+  <button type="button" class="sheet-record" data-note-new><b>记一笔</b><small class="latin">Quick note</small></button>
+  <button type="button" class="sheet-record" data-manage-trip><b>管理旅行</b><small class="latin">Manage</small></button>
   <a href="#/again" data-sec="again"><b>常去的地方</b><small class="latin">Again</small></a>
   <a href="#/archive" data-sec="archive"><b>国家</b><small class="latin">Countries</small></a>
 </nav>
 <main id="view"></main>
+<nav class="mobile-dock" aria-label="快捷导航">
+  <a href="#/" data-dock="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><path d="m3.5 11 8.5-7 8.5 7M6 9.5v10h12v-10M10 19.5v-6h4v6"/></svg><span>首页</span></a>
+  <a href="#/trips" data-dock="trips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><path d="M4 4.5h6a3 3 0 0 1 3 3v12a3 3 0 0 0-3-3H4zM20 4.5h-4a3 3 0 0 0-3 3v12a3 3 0 0 1 3-3h4z"/></svg><span>旅行</span></a>
+  <button type="button" class="dock-record" data-note-new><span class="dock-plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span>记一笔</span></button>
+  <a href="#/map" data-dock="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><path d="M12 20.5s6-5.6 6-10.3a6 6 0 0 0-12 0c0 4.7 6 10.3 6 10.3z"/><circle cx="12" cy="10.2" r="2"/></svg><span>足迹</span></a>
+  <a href="#/notes" data-dock="notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><path d="M5 3.5h14v17H5zM8.5 8h7M8.5 12h7M8.5 16h4"/></svg><span>手记</span></a>
+</nav>
 <button class="resume-journey" id="resumeJourney" type="button" hidden><span class="rj-t">继续上次的旅行</span><span class="rj-x" data-resume-dismiss role="button" aria-label="关闭">×</span></button>
-<div class="lb" id="lb" role="dialog" aria-label="照片"><div class="stage"><img alt=""></div><div class="cap"></div>
+<dialog class="trip-manager" id="tripManager" aria-labelledby="tmHeading">
+  <form id="tripManagerForm">
+    <div class="tm-head"><h2 id="tmHeading">管理旅行</h2><button type="button" data-manager-close aria-label="关闭">×</button></div>
+    <div id="tmSetup" class="tm-setup">
+      <label>云环境 ID<input id="tmEnv" type="text" autocomplete="off" placeholder="环境 ID"></label>
+      <label>管理密码<input id="tmKey" type="password" autocomplete="current-password" placeholder="管理密码"></label>
+      <button type="button" class="tm-primary" id="tmConnect">连接并管理</button>
+    </div>
+    <div id="tmEditor" hidden>
+      <label class="tm-field">名称<input id="tmTitle" type="text" maxlength="60" required placeholder="这趟旅行叫什么"></label>
+      <div class="tm-row"><label>开始<input id="tmStart" type="date" required></label><label>结束<input id="tmEnd" type="date" required></label></div>
+      <label class="tm-field">地点<input id="tmLocation" type="text" maxlength="60" placeholder="城市 / 国家"></label>
+      <label class="tm-field">正文<textarea id="tmSummary" rows="5" maxlength="8000" placeholder="写点想记住的…"></textarea></label>
+      <section class="tm-album"><div class="tm-section-head"><h3>照片 <small id="tmPhotoCount"></small></h3><label class="tm-upload">＋ 上传照片<input id="tmPhotosInput" type="file" accept="image/*" multiple hidden></label></div><div class="tm-photos" id="tmPhotos"></div></section>
+      <section class="tm-diary"><div class="tm-section-head"><h3>按天日记</h3><button type="button" id="tmAddDay">＋ 添加</button></div><div id="tmDays"></div></section>
+      <div class="tm-footer"><div><button type="button" class="tm-danger" id="tmDelete">删除旅行</button><button type="button" class="tm-reset" id="tmReset">恢复原版本</button></div><button type="submit" class="tm-primary" id="tmSave">保存并同步</button></div>
+    </div>
+    <p class="tm-status" id="tmStatus" role="status" aria-live="polite"></p>
+  </form>
+</dialog>
+<dialog class="note-editor" id="noteEditor" aria-labelledby="noteEditorTitle">
+  <form id="noteForm">
+    <div class="ne-head"><div><span class="ne-k">My notebook</span><h2 id="noteEditorTitle">记一笔</h2></div><button type="button" class="ne-close" data-note-cancel aria-label="关闭记录窗口"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <p class="ne-privacy">只保存在当前浏览器，不会公开或上传。可在“我的手记”导出备份。</p>
+    <input type="hidden" id="noteId">
+    <div class="ne-row"><label>日期<input id="noteDate" type="date" required></label><label>在哪里<input id="notePlace" type="text" maxlength="80" placeholder="城市、街巷或一家店" autocomplete="off"></label></div>
+    <label class="ne-field">关联旅行<select id="noteTrip"><option value="">不关联已有旅行</option></select></label>
+    <label class="ne-field">这一刻<textarea id="noteText" rows="6" maxlength="4000" required placeholder="一句话也很好：看到了什么，尝到了什么，或者为什么想记住这里。"></textarea></label>
+    <div class="ne-field"><span class="ne-label">照片 <small>最多 3 张，会自动压缩</small></span><label class="ne-file"><input id="notePhotos" type="file" accept="image/*" multiple><span>选择照片</span><small>单张不超过 20 MB</small></label><div class="ne-preview" id="notePhotoPreview"></div></div>
+    <p class="ne-status" id="noteStatus" role="status" aria-live="polite"></p>
+    <div class="ne-actions"><button type="button" class="ne-delete" id="noteDelete" hidden>删除</button><button type="button" class="ne-cancel" data-note-cancel>取消</button><button type="submit" class="ne-save" id="noteSave">保存到手记</button></div>
+  </form>
+</dialog>
+<input type="file" id="noteImportFile" accept=".json,application/json" hidden>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="照片"><div class="stage"><img alt=""></div><div class="cap"></div>
   <button class="x" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <button class="pv" aria-label="上一张"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M15 5l-7 7 7 7"/></svg></button>
   <button class="nv" aria-label="下一张"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -1413,7 +1874,17 @@ var IC={
  arrow:'<path d="M1 4h16M13.5 .8 17 4l-3.5 3.2"/>',
  search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4 21 21"/>',
  link:'<path d="M10 13.5a4.2 4.2 0 0 0 6 0l2.4-2.4a4.2 4.2 0 0 0-6-6l-1.2 1.2"/><path d="M14 10.5a4.2 4.2 0 0 0-6 0L5.6 12.9a4.2 4.2 0 0 0 6 6l1.2-1.2"/>',
- left:'<path d="M15 5l-7 7 7 7"/>',right:'<path d="M9 5l7 7-7 7"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>'
+ left:'<path d="M15 5l-7 7 7 7"/>',right:'<path d="M9 5l7 7-7 7"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',
+ bookmark:'<path d="M6 3.5h12v17L12 17l-6 3.5z"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ note:'<path d="M5 3.5h14v17H5zM8.5 8h7M8.5 12h7M8.5 16h4"/>',
+ home:'<path d="m3.5 11 8.5-7 8.5 7M6 9.5v10h12v-10M10 19.5v-6h4v6"/>',
+ book:'<path d="M4 4.5h6a3 3 0 0 1 3 3v12a3 3 0 0 0-3-3H4zM20 4.5h-4a3 3 0 0 0-3 3v12a3 3 0 0 1 3-3h4z"/>',
+ camera:'<path d="M4 7h4l1.5-2h5L16 7h4v12H4z"/><circle cx="12" cy="13" r="3.5"/>',
+ download:'<path d="M12 3v12M7.5 10.5 12 15l4.5-4.5M4 19.5h16"/>',
+ upload:'<path d="M12 16V4M7.5 8.5 12 4l4.5 4.5M4 19.5h16"/>',
+ trash:'<path d="M4 6.5h16M9 6.5v-3h6v3M6.5 6.5l1 14h9l1-14M10 10v7M14 10v7"/>',
+ calendar:'<rect x="4" y="5.5" width="16" height="15" rx="1"/><path d="M8 3v5M16 3v5M4 10h16"/>'
 };
 function icon(n,cls){var vb=n==='arrow'?'0 0 18 8':'0 0 24 24';return '<svg class="'+(cls||'')+'" viewBox="'+vb+'" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[n]+'</svg>'}
 function transIcon(by){by=by||'';
@@ -1931,18 +2402,19 @@ FlatMap.prototype.destroy=function(){this.dead=true;cancelAnimationFrame(this.cr
 FlatMap.prototype.highlight=function(names){var set={};(names||[]).forEach(function(n){set[n]=1});this.hlSet=set;this.paintLand()};
 FlatMap.prototype.lonlat=function(x,y){var T=this.T;if(!this.proj||!T.k)return null;return this.proj.invert([(x-T.x)/T.k,(y-T.y)/T.k])};
 FlatMap.prototype.hitProvince=function(x,y){if(!this.landP)return null;var ll=this.lonlat(x,y);if(!ll||isNaN(ll[0])||isNaN(ll[1]))return null;for(var i=0;i<this.landP.length;i++){if(d3.geoContains(this.landP[i].f,ll))return this.landP[i].n}return null};
+FlatMap.prototype.hitCountry=function(x,y){var set=this.opt.useWorld&&this.T.k<1.9?this.landW:(this.landD||this.landW);if(!set)return null;var ll=this.lonlat(x,y);if(!ll||isNaN(ll[0])||isNaN(ll[1]))return null;for(var i=0;i<set.length;i++){if(d3.geoContains(set[i].f,ll))return set[i].n}return null};
 var GRAT=null;
 function gratPath(){if(GRAT)return GRAT;try{var g=d3.geoGraticule10(),P=d3.geoMercator().scale(REFS).translate([0,0]),d=d3.geoPath(P)(g);GRAT=d?new Path2D(d):null}catch(e){GRAT=null}return GRAT}
 
 /* ---------- image helper ---------- */
-function vsrc(p,w){return p.src.replace(/\.webp$/,'-'+w+'.webp')}
+function vsrc(p,w){if(p.fileID||!/\.webp(?:$|\?)/.test(p.src||''))return w<=480?(p.thumb||p.src):(p.large||p.src);return p.src.replace(/\.webp(?=$|\?)/,'-'+w+'.webp')}
 // variants are sized by LONG edge (480/960/1600); the srcset w descriptor is the real pixel width of each file
 function vw(p,e){var L=Math.max(p.w||e,p.h||e),s=Math.min(1,e/L);return Math.round((p.w||e)*s)}
-function img(p,o){o=o||{};if(!p)return '';var fy=p.fy!=null?p.fy:0.5;
- var ss=[480,960,1600].map(function(e){return vsrc(p,e)+' '+vw(p,e)+'w'}).join(', '),sz=o.sizes||'(max-width:860px) 88vw, 40vw',def=vsrc(p,o.edge||(o.big?1600:960));
+function img(p,o){o=o||{};if(!p)return '';var fy=p.fy!=null?p.fy:0.5,variants=!p.fileID&&/\.webp(?:$|\?)/.test(p.src||'');
+ var ss=variants?[480,960,1600].map(function(e){return vsrc(p,e)+' '+vw(p,e)+'w'}).join(', '):'',sz=o.sizes||'(max-width:860px) 88vw, 40vw',def=variants?vsrc(p,o.edge||(o.big?1600:960)):(o.edge===480?p.thumb||p.src:p.large||p.src);
  var keyPrefix=(p.key||'').split('/')[0];var isIberia=keyPrefix.indexOf('iberia-t56-')===0;
  var alt=isIberia?(p.place||p.country||''):(MIXED_FOLDERS.indexOf(keyPrefix)>-1)?(p.place||p.country||''):(o.alt||p.place||'');
- return '<div class="ph'+(o.lift?' lift':'')+(o.cls?' '+o.cls:'')+'" style="background-color:'+(p.bg||'#1b1814')+';'+(o.style||'')+'" data-k="'+esc(p.key)+'"'+(o.attrs||'')+'><img alt="'+esc(alt)+'" '+(o.eager?'fetchpriority="high" ':'loading="lazy" ')+'decoding="async"'+(p.w&&p.h?' width="'+p.w+'" height="'+p.h+'"':'')+' src="'+def+'" srcset="'+ss+'" sizes="'+sz+'" style="object-position:50% '+(fy*100).toFixed(0)+'%"></div>'}
+ return '<div class="ph'+(o.lift?' lift':'')+(o.cls?' '+o.cls:'')+'" style="background-color:'+(p.bg||'#1b1814')+';'+(o.style||'')+'" data-k="'+esc(p.key)+'"'+(o.attrs||'')+'><img alt="'+esc(alt)+'" '+(o.eager?'fetchpriority="high" ':'loading="lazy" ')+'decoding="async"'+(p.w&&p.h?' width="'+p.w+'" height="'+p.h+'"':'')+' src="'+def+'"'+(ss?' srcset="'+ss+'" sizes="'+sz+'"':'')+' style="object-position:50% '+(fy*100).toFixed(0)+'%"></div>'}
 document.addEventListener('load',function(e){var t=e.target;if(t&&t.tagName==='IMG')t.classList.add('ld')},true);
 function markLoaded(r){$$('img',r).forEach(function(i){if(i.complete&&i.naturalWidth)i.classList.add('ld')})}
 function chars(s,d0){return s.split('').map(function(c,i){return '<span style="animation-delay:'+((d0||0.5)+i*0.11).toFixed(2)+'s">'+esc(c)+'</span>'}).join('')}
@@ -1966,12 +2438,12 @@ function renderHome(view){
  var nc=isMob()?3:6,cols=[];for(var c=0;c<nc;c++)cols.push(MOS.filter(function(p,k){return k%nc===c}).slice(0,2));
  h+='<section class="hero hero-m" id="globe"><div class="mosaic" aria-hidden="true">'+cols.map(function(col,c){return '<div class="mc mc'+c+'">'+col.map(function(p){return img(p,{eager:true,alt:'',sizes:isMob()?'34vw':'17vw'})}).join('')+'</div>'}).join('')+'</div>'+
   '<div class="hglobe"><div class="gl-canvas" id="gl"></div></div><div class="gscrub" id="gscrub"></div>'+
-  '<div class="cap"><div class="eyebrow latin">'+yr+'</div><h1>'+chars('旅行日志',.45)+'</h1><div class="en latin">Somewhere between here and everywhere</div><a class="hero-idx" href="#/trips">'+journeyLine().text+' · 打开索引<svg viewBox="0 0 18 8" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><path d="M1 4h16M13.5 .8 17 4l-3.5 3.2"/></svg></a></div>'+
+  '<div class="cap"><div class="eyebrow latin">'+yr+'</div><h1>'+chars('旅行日志',.45)+'</h1><div class="en latin">Somewhere between here and everywhere</div><div class="hero-actions"><a class="hero-idx" href="#/trips">'+journeyLine().text+' · 探索旅行'+ARROW+'</a><button type="button" data-note-new>'+icon('plus')+'记一笔</button></div></div>'+
   '<div class="gl-card" id="glcard" aria-live="polite"></div>'+
-  '<div class="ghint">拖动地球，点一条线</div><a class="cue" href="#y2026" data-scroll="y2026">往下<i></i></a></section>';
- // A practical index keeps the story-led home useful when the archive grows.
- // Search UI lives in the header popover; keep the narrative home uncluttered.
- // chapters
+  '<div class="ghint">拖动地球，点一条线</div><a class="cue" href="#homeHub" data-scroll="homeHub">我的手账<i></i></a></section>';
+ h+='<section class="home-hub" id="homeHub">'+homeHubHTML()+'</section>';
+ // The editorial archive remains intact on desktop; on a phone it opens on demand instead of forcing forty screens.
+ h+='<details class="home-story" id="homeStory" open><summary><span>旅行编年</span><b>'+journeyLine().text+' · 按年份展开</b><i></i></summary><div class="home-story-body">';
  var real=SEQ.filter(function(t){return t.kind==='trip'}),years={};real.forEach(function(t){(years[t.year]=years[t.year]||[]).push(t)});
  var n=0,lay=['l-a','l-c','l-b','l-d'],li=0,mapFlip=false,metDone=false;
  Object.keys(years).sort().reverse().forEach(function(y){
@@ -1980,7 +2452,6 @@ function renderHome(view){
   while(k<list.length){var t=list[k];
    if(t.id==='2024-morocco'){h+='</div></section>'+turnHTML()+'<section class="chap" style="padding-top:0"><div class="wrap">'}
    if(t.start<MET&&(k===0||list[k-1].start>=MET)){h+=metHTML()}
-   // group consecutive photo-less trips (except the honeymoon) into a compact grid; do not cross the Agadir turn or the 我们认识了 divider
    var grp=[];while(k<list.length){var g=list[k];if(g.cover||g.id==='2026-sea-honeymoon'||g.id==='2024-morocco')break;if(grp.length&&((grp[0].start>=MET)!==(g.start>=MET)))break;grp.push(g);k++}
    if(grp.length>1){h+='<div class="mini-grid">'+grp.map(function(g){n++;return miniCard(g,n)}).join('')+'</div>';continue}
    if(grp.length===1){k--}
@@ -1990,8 +2461,10 @@ function renderHome(view){
  h+='<div class="wrap"><a class="idx-all" href="#/trips">全部 '+SEQ.length+' 段旅行 · 按年份、城市、同行筛选'+ARROW+'</a></div>';
  h+=againHTML();
  h+=archiveHTML();
+ h+='</div></details>';
  h+='<section class="ending"><div class="rule"></div><h2 class="rv">下一站，未完待续</h2><p class="rv d1">'+yr+'，还在路上</p><button class="rand rv d2" data-rand>'+icon('shuffle')+'随便翻到某一天</button>'+footHTML()+'</section>';
  view.innerHTML=h;markLoaded(view);
+ var story=$('#homeStory',view);if(story&&isMob()&&!parse().anchor)story.open=false;
  setupHome(view);
 }
 function metHTML(){return '<div class="met rv" id="met"><span class="ln"></span><span class="tx"><b class="latin">2024.10.13</b>我们认识了</span><span class="ln"></span></div>'}
@@ -2013,8 +2486,8 @@ function againHTML(){
  if(E){var vs=E.visits||[];h+=card('#/trip/edinburgh-again',E.cover,'Edinburgh','爱丁堡',vs.length+' 次','陪妹妹，陪爸妈和弟弟；兴兴也自己来过两次。<span class="note2">八月她来，九月他来，那时还不认识。</span>',vs.map(function(v){return '<span class="'+lineCls(v.who)+'">'+v.start.slice(0,7).replace('-','.')+'</span>'}).join(''))}
  if(U)h+=card('#/trip/uk-years',U.cover,'London · Exeter','在英国的日子',(U.moments||[]).length+' 个片段','伦敦和埃克塞特，下课、买菜、赶车的日常。','',' d1');
  if(C)h+=card('#/trip/china-diary',C.cover,'China',esc(C.title),chinaProvinces().join('、'),esc(C.summary),'',' d2');
- var prov=chinaProvinces();
- return h+'</div>'+(prov.length?'<a class="fp-home" href="#/map">足迹地图 · '+esc(prov.join('、'))+ARROW+'</a>':'')+'</div></section>'}
+ var prov=chinaProvinces(),X=countryIndex();
+ return h+'</div>'+(prov.length?'<a class="fp-home" href="#/map">足迹地图 · '+X.order.length+' 个国家 / 国内 '+chinaPlaces().length+' 座城'+ARROW+'</a>':'')+'</div></section>'}
 /* ---------- countries ---------- */
 function countryTilePhoto(g,c){if(c==='泰国')return null;var ph=null;(g.trips||[]).forEach(function(t){if(!ph&&t&&t.cover&&t.cover.country===c)ph=t.cover});if(!ph){var phs=g.ph||[];ph=phs.filter(function(p){return p.country===c&&p.w>p.h})[0]||phs.filter(function(p){return p.country===c})[0]||null}return ph}
 function countryIndex(){
@@ -2260,7 +2733,7 @@ function idxRow(t){
    '<span class="idx-main"><span class="idx-t">'+esc(t.title)+'</span><span class="idx-m">'+idxMeta(t).map(function(b){return '<span>'+esc(b)+'</span>'}).join('<span class="sep">·</span>')+'</span></span>'+
    (cm?'<span class="idx-w '+cm.cls+'"><i></i>'+esc(cm.txt)+'</span>':'<span class="idx-w"></span>')+
    '<span class="idx-go">'+ARROW+'</span>'+
-  '</a></li>'}
+  '</a>'+favButton(t.id,false)+'</li>'}
 function renderIndex(view){
  IDX=idxReadParams();
  var S=stats(),N=SEQ.length,years=[],cc={};
@@ -2280,8 +2753,10 @@ function renderIndex(view){
    '<div class="idx-stat"><b>'+ALLPH.length+'</b><span>张照片</span></div>'+
    '<div class="idx-stat"><b>'+fmtNum(S.km)+'</b><span>公里</span></div>'+
   '</div></header>';
- h+='<div class="idx-bar">'+
+ h+='<div class="idx-bar"><div class="idx-primary">'+
   '<label class="idx-search">'+icon('search')+'<span class="sr">搜索行程、城市或年份</span><input id="idxQ" type="search" autocomplete="off" placeholder="搜行程、城市、国家、日记…"></label>'+
+  '<button type="button" class="idx-filter-toggle" id="idxFilterToggle" aria-expanded="false" aria-controls="idxFilterBody">筛选<span>'+((IDX.y?1:0)+(IDX.who?1:0)+(IDX.c?1:0))+'</span></button></div>'+
+  '<div class="idx-filter-body" id="idxFilterBody">'+
   '<div class="idx-chips" id="idxYears" role="group" aria-label="按年份筛选">'+
    '<button type="button" class="idx-chip" data-v="" aria-pressed="'+(yl?'false':'true')+'">全部</button>'+
    years.map(function(y){return '<button type="button" class="idx-chip" data-v="'+esc(y)+'" aria-pressed="'+(yl===y?'true':'false')+'">'+esc(y==='合集'?'常驻':y)+'</button>'}).join('')+
@@ -2295,7 +2770,7 @@ function renderIndex(view){
   '<div class="idx-tools">'+
   '<span class="idx-sel"><select id="idxCountry" aria-label="按国家筛选"><option value="">所有国家</option>'+clist.map(function(c){return '<option value="'+esc(c)+'"'+(IDX.c===c?' selected':'')+'>'+esc(c)+'（'+cc[c]+'）</option>'}).join('')+'</select></span>'+'<div class="idx-sort"><span class="lbl">排序</span><button type="button" data-sort="date" aria-pressed="'+(IDX.sort==='date'?'true':'false')+'">时间</button><button type="button" data-sort="days" aria-pressed="'+(IDX.sort==='days'?'true':'false')+'">天数</button></div>'+
   '<button type="button" class="idx-clear" id="idxClear">清除</button></div>'+
- '</div>';
+ '</div></div>';
  h+='<p class="idx-count" id="idxCount" aria-live="polite"></p>';
  h+='<ol class="idx-list" id="idxList">'+SEQ.map(idxRow).join('')+'</ol>';
  h+='<div class="idx-empty" id="idxEmpty">没有找到匹配的旅行。<button type="button" id="idxReset">清除筛选</button></div>';
@@ -2346,6 +2821,7 @@ function wireIndex(view,N){
   apply();if(q)q.focus()}
  var cl=$('#idxClear',view);if(cl)cl.addEventListener('click',reset);
  var rs=$('#idxReset',view);if(rs)rs.addEventListener('click',reset);
+ var bar=$('.idx-bar',view),ft=$('#idxFilterToggle',view);if(bar&&ft){bar.classList.toggle('filters-collapsed',isMob());ft.addEventListener('click',function(){var collapsed=bar.classList.toggle('filters-collapsed');ft.setAttribute('aria-expanded',String(!collapsed))})}
  apply();
  if(IDX.focus&&q){setTimeout(function(){q.focus();q.select()},60)}
 }
@@ -2399,18 +2875,19 @@ function renderDetail(view,id){
   (cm?'<div class="whom '+cm.cls+'"><i></i>'+cm.txt+(dateS?' · '+dateS:'')+'</div>':(dateS?'<div class="whom">'+dateS+'</div>':''))+'</div></section>';
  if(t.kind==='trip'&&t.dayCount){h+='<div class="facts">'+fact(t.dayCount,'天')+fact(t.nights||0,'晚')+fact(t.cityCount||0,'座城')+fact(t.photos.length,'张照片')+(!isMob()&&t.km?fact(fmtNum(t.km),'公里'):'')+'</div>'}
  if(isC){h+='<div class="facts">'+fact(chinaProvinces().length,'个地方')+fact(t.cityCount||0,'座城')+fact(t.photos.length,'张照片')+'</div>'}
+ h+='<div class="trip-actions">'+favButton(t.id,true)+'<button type="button" data-note-new data-trip="'+esc(t.id)+'">'+icon('plus')+'记录这段旅行</button><button type="button" data-share="'+esc(title)+'">'+icon('link')+'分享</button></div>';
  if(t.kind==='trip')h+=timelineHTML(t);
- // places + map
+ // Map first on small screens; the full place list remains available as a native, keyboard-friendly disclosure.
  var places=[],seoul=isSeoulCity(t);
  if(isE)t.visits.forEach(function(v,j){places.push({nm:fmtRange(v.start,v.end),sub:visitWho(v),stop:0,visit:j,link:v.trip})});
  else if(seoul)seoulPois(t).filter(function(s){return s.city!=='仁川机场'}).forEach(function(s,j){places.push({nm:s.city,sub:'',stop:j})});
  else {var seen={};t.stops.forEach(function(s,j){if(s.area)return;var key=s.city;if(seen[key]!=null)return;seen[key]=j;places.push({nm:s.city,sub:s.province||(t.countries.length>1?s.country:''),stop:j})})}
  var start=!isE&&!isC&&!isU&&t.stops.length>2&&t.stops[0].city===t.stops[t.stops.length-1].city?t.stops[0].city:'';
- h+='<nav class="trip-quicknav" aria-label="本次旅行导航"><button type="button" data-trip-target="trip-map">地图</button>'+(days.length?'<button type="button" data-trip-target="trip-days">行程</button>':'')+'<button type="button" data-trip-target="trip-photos">照片</button><button type="button" data-replay-map>重播地图镜头</button></nav>';
- h+='<section class="tp'+(places.length?'':' tp-solo')+'"><div class="tp-pl" id="trip-places"><div class="sec-k">'+(isE?'四次到访':isC?'去过的城市':t.stops.length===1&&t.stops[0].area?'去过的地方':'去过的地方')+'</div><ol>'+
+ h+='<nav class="trip-quicknav" aria-label="本次旅行导航"><button type="button" data-trip-target="trip-map">地图</button>'+(places.length?'<button type="button" data-trip-target="trip-places">地点</button>':'')+(days.length?'<button type="button" data-trip-target="trip-days">行程</button>':'')+'<button type="button" data-trip-target="trip-photos">照片</button><button type="button" data-replay-map>重播镜头</button></nav>';
+ h+='<section class="tp'+(places.length?'':' tp-solo')+'"><div class="dmap'+(isC?' cn':'')+' tp-map"><div class="box" id="dmapbox"><span id="trip-map" class="trip-anchor"></span><div class="zoom"><button data-z="in" aria-label="放大">+</button><button data-z="out" aria-label="缩小">−</button><button data-z="fit" aria-label="'+(isC?'看全部':'全部路线')+'" style="font-size:11px">⤢</button></div><div class="cap"><span>'+(isE?'爱丁堡':isC?'国内':t.unordered?'到访城市':'路线')+'</span><b id="dmapcap"></b></div></div></div>'+
+  '<details class="tp-pl" id="trip-places" open><summary><span>'+(isE?'四次到访':isC?'去过的城市':'去过的地方')+'</span><small>'+places.length+' 个地点</small>'+icon('plus')+'</summary><ol>'+
   places.map(function(pl,j){var nm=isC?'<a class="nm" href="'+chinaLink('diary',pl.sub,pl.nm)+'">'+esc(pl.nm)+'</a>':'<span class="nm">'+esc(pl.nm)+'</span>';var extra=isC?'<a class="vlink" href="'+chinaLink('map',pl.sub,pl.nm)+'">地图'+ARROW+'</a>':(pl.link&&BYID[pl.link]?'<a class="vlink" href="#/trip/'+pl.link+'">那一趟'+ARROW+'</a>':'');return '<li class="st-c" data-stop="'+pl.stop+'" data-prov="'+esc(pl.sub||'')+'"'+(pl.visit!=null?' data-visit="'+pl.visit+'"':'')+' tabindex="0"><span class="n latin">'+(t.unordered?'·':p2(j+1))+'</span>'+nm+(pl.sub?'<span class="sb">'+esc(pl.sub)+'</span>':'')+extra+'</li>'}).join('')+'</ol>'+
-  (start?'<div class="tp-note">从'+esc(start)+'出发，又回到'+esc(start)+'</div>':'')+'</div>'+
-  '<div class="dmap'+(isC?' cn':'')+' tp-map"><div class="box" id="dmapbox"><span id="trip-map" class="trip-anchor"></span><div class="zoom"><button data-z="in" aria-label="放大">+</button><button data-z="out" aria-label="缩小">−</button><button data-z="fit" aria-label="'+(isC?'看全部':'全部路线')+'" style="font-size:11px">⤢</button></div><div class="cap"><span>'+(isE?'爱丁堡':isC?'国内':t.unordered?'到访城市':'路线')+'</span><b id="dmapcap"></b></div></div></div></section>'+(isC?'<p class="cn-jump"><a href="#/map">打开足迹地图'+ARROW+'</a></p>':'');
+  (start?'<div class="tp-note">从'+esc(start)+'出发，又回到'+esc(start)+'</div>':'')+'</details></section>'+(isC?'<p class="cn-jump"><a href="#/map">打开足迹地图'+ARROW+'</a></p>':'');
  h+=travelDirectionHTML(t);
  // published day cards (only days with draft:false; existing trips stay hidden)
  var ctx=t.photos.slice();
@@ -2457,6 +2934,7 @@ function renderDetail(view,id){
  h+='<section class="dfoot"><div class="k">继续看</div><div class="nx">'+nxHTML(prev,'上一站',false)+nxHTML(next,'下一站',true)+'</div><button class="shbtn" type="button" data-share="'+esc(title)+'">'+icon('link')+'分享这趟旅行</button><div class="keys">键盘 <kbd>←</kbd><kbd>→</kbd> 切换旅行，<kbd>Esc</kbd> 回到全部</div>'+
   '<div style="text-align:center"><button class="rand" data-rand>'+icon('shuffle')+'随便翻一段旅行</button></div>'+footHTML()+'</section>';
  view.innerHTML=h;markLoaded(view);
+ var placeDetails=$('#trip-places',view);if(placeDetails&&isMob())placeDetails.open=false;
  $('#dtitle').textContent=title;
  var bk=$('.back');if(bk){var lh='#/trips';try{lh=sessionStorage.getItem('fp-index')||'#/trips'}catch(e){}bk.setAttribute('href',lh)}
  $('#dprev').setAttribute('href','#/trip/'+prev.id);$('#dprev .lbl').textContent=prev.title;
@@ -2569,40 +3047,77 @@ function setupDetailMap(t,view){
  });
 }
 
-/* ---------- footprint: China provinces lit from places already on the diary ---------- */
-function fpRead(){var h=location.hash||'',i=h.indexOf('?'),o={p:'',city:''};if(i<0)return o;var q=new URLSearchParams(h.slice(i+1));o.p=q.get('p')||'';o.city=q.get('city')||'';return o}
-function paintChinaShots(view,prov,city){var box=$('#fpshots',view);if(!box)return;var norm=chinaNorm({p:prov,city:city});prov=norm.p;city=norm.city;if(!prov&&!city){box.hidden=true;box.innerHTML='';return}box.hidden=false;
+/* ---------- footprint: world atlas + the existing China photo drill-down ---------- */
+function fpRead(){var h=location.hash||'',i=h.indexOf('?'),o={p:'',city:'',view:'',country:''};if(i<0)return o;var q=new URLSearchParams(h.slice(i+1));o.p=q.get('p')||'';o.city=q.get('city')||'';o.view=q.get('view')||'';o.country=q.get('country')||'';return o}
+function paintChinaShots(view,prov,city){var box=$('#fpshots',view);if(!box)return;var norm=chinaNorm({p:prov,city:city});prov=norm.p;city=norm.city;if(!prov&&!city){box.hidden=false;box.innerHTML='<div class="fp-guide"><span>从地图开始</span><h2>选一个省份，看看那里的照片。</h2><p>也可以直接点地图；选中的内容会紧跟在地图下方。</p><div>'+chinaProvinces().map(function(p){return '<button type="button" data-fp-quick="'+esc(p)+'">'+esc(p)+ARROW+'</button>'}).join('')+'</div></div>';return}box.hidden=false;
  if(city){var shots=chinaShots(prov,city);box.innerHTML='<div class="fp-shot-h"><div><h2>'+esc(city)+'</h2><p>'+esc(prov)+'</p></div><a href="'+chinaLink('diary',prov,city)+'">国内日记'+ARROW+'</a></div><div class="fp-shotgrid">'+shots.map(function(p,i){return img(p,{lift:true,edge:480,attrs:' data-lbi="'+i+'"',alt:city,sizes:'(max-width:860px) 50vw, 18vw'})}).join('')+'</div>';$$('[data-lbi]',box).forEach(function(el){el.setAttribute('tabindex','0');el.setAttribute('role','button');el.addEventListener('click',function(){openLB(shots.map(function(p){return {p:p,a:city,b:''}}),+el.getAttribute('data-lbi'))});el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}})});return}
  var cities=chinaPlaces().filter(function(s){return s.province===prov});
  box.innerHTML='<div class="fp-shot-h"><div><h2>'+esc(prov)+'</h2><p>'+esc(cities.map(function(s){return s.city}).join('、'))+'</p></div><a href="'+chinaLink('diary',prov,'')+'">国内日记'+ARROW+'</a></div><div class="fp-citycards">'+cities.map(function(s){var cover=chinaShots(prov,s.city)[0];return '<a class="fp-citycard" href="'+chinaLink('map',prov,s.pid)+'">'+(cover?img(cover,{alt:s.city,sizes:'(max-width:860px) 50vw, 22vw',edge:480}):'<div class="ph"></div>')+'<b>'+esc(s.city)+'</b><small>'+chinaPhotoN(s.city)+' 张</small></a>'}).join('')+'</div>';
 }
-function fpWrite(prov,city){var s=chinaByKey(city),p=s?s.province:(prov||''),id=s&&s.pid?s.pid:(city||''),bits=[];if(p)bits.push('p='+encodeURIComponent(p));if(id)bits.push('city='+encodeURIComponent(id));var next='#/map'+(bits.length?'?'+bits.join('&'):'');try{if(location.hash!==next)history.replaceState(null,'',location.pathname+location.search+next)}catch(e){}}
+function fpCountryStops(name){
+ var g=countryIndex().by[name],out=[],seen={};if(!g)return out;
+ if(name==='中国')return chinaPlaces().map(function(s){return {city:s.city,country:'中国',lat:s.lat,lng:s.lng,label:false}});
+ g.trips.forEach(function(t){(t.stops||[]).forEach(function(s){if(s.area||s.lat==null||s.lng==null)return;var c=s.country||(t.id==='china-diary'?'中国':(t.countries.length===1?t.countries[0]:''));if(c!==name)return;var key=s.city+'|'+s.lng+'|'+s.lat;if(seen[key])return;seen[key]=1;out.push({city:s.city,country:name,lat:+s.lat,lng:+s.lng,label:false})})});
+ return out;
+}
+function fpCountryTrips(g){return (g.trips||[]).slice().sort(function(a,b){return (a.start||'')>(b.start||'')?-1:(a.start||'')<(b.start||'')?1:0})}
+function fpTripRows(trips){return '<div class="fp-trip-list">'+trips.map(function(t){var date=t.id==='china-diary'?'国内合集':t.visits?'多次到访':t.moments?'生活片段':fmtRange(t.start,t.end);var places=routeText(t).filter(function(x,i,a){return a.indexOf(x)===i}).slice(0,5).join(' · ');return '<a class="fp-trip-row" href="#/trip/'+t.id+'">'+(t.cover?img(t.cover,{alt:'',edge:480,sizes:'82px'}):'<span class="fp-trip-noimg">'+icon('pin')+'</span>')+'<span class="fp-trip-copy"><b>'+esc(t.title)+'</b><small>'+esc(date)+(places?' · '+esc(places):'')+'</small></span>'+ARROW+'</a>'}).join('')+'</div>'}
+function paintWorldSelection(view,name){
+ var box=$('#fpworld',view);if(!box)return;var X=countryIndex(),g=X.by[name];
+ if(!g){var recent=SEQ.filter(function(t){return t.kind==='trip'}).slice(0,4);box.innerHTML='<div class="fp-guide fp-world-guide"><span>从世界开始</span><h2>点一个国家，打开那里的旅行。</h2><p>地图和右侧国家目录都可以点。选中的旅行会紧跟在地图下方，手机上也不用来回找。</p></div><div class="fp-recent"><div class="fp-k">最近出发</div>'+fpTripRows(recent)+'</div>';return}
+ var cities=g.cities||[],years=yearsTxt(g),tripLab=name==='中国'?'国内合集':g.trips.length+' 段旅行';
+ box.innerHTML='<div class="fp-shot-h fp-world-head"><div><span class="fp-country-en latin">'+esc(COUNTRY_EN[name]||'')+'</span><h2>'+esc(name)+'</h2><p>'+esc([tripLab,years,cities.length?cities.length+' 座城市':'',g.ph.length?g.ph.length+' 张照片':''].filter(Boolean).join(' · '))+'</p></div><a href="#/country/'+encodeURIComponent(name)+'">国家档案'+ARROW+'</a></div>'+
+  (cities.length?'<div class="fp-world-cities">'+cities.slice(0,12).map(function(c){return '<span>'+esc(c)+'</span>'}).join('')+(cities.length>12?'<span>+'+(cities.length-12)+'</span>':'')+'</div>':'')+
+  fpTripRows(fpCountryTrips(g))+(name==='中国'?'<a class="fp-china-entry" href="#/map?view=china">按省份和城市看国内照片'+ARROW+'</a>':'');
+}
+function fpWrite(prov,city){var s=chinaByKey(city),p=s?s.province:(prov||''),id=s&&s.pid?s.pid:(city||''),bits=[];if(p)bits.push('p='+encodeURIComponent(p));if(id)bits.push('city='+encodeURIComponent(id));var next='#/map'+(bits.length?'?'+bits.join('&'):'?view=china');try{if(location.hash!==next)history.replaceState(null,'',location.pathname+location.search+next)}catch(e){}}
+function fpWorldWrite(country){var next='#/map'+(country?'?country='+encodeURIComponent(country):'');try{if(location.hash!==next)history.replaceState(null,'',location.pathname+location.search+next)}catch(e){}}
 function renderFootprint(view){
- var t=BYID['china-diary'],prov=chinaProvinces(),places=chinaPlaces(),sel=chinaNorm(fpRead());
- var groups=[];var gby={};
- places.forEach(function(s){if(!gby[s.province]){gby[s.province]={province:s.province,cities:[]};groups.push(gby[s.province])}gby[s.province].cities.push(s)});
- var countries=countryIndex();
- var h='<section class="fp"><div class="iw">';
- h+='<header class="fp-h"><div><div class="k latin">Atlas</div><h1>足迹</h1>';
- h+='<p class="lede">'+esc(prov.length?('国内去过'+prov.join('、')+'，'+places.length+' 座城'+(t?'，'+t.photos.length+' 张照片':'')):'国内日记里还没有标出的城市。')+'</p></div>';
- h+='<a class="fp-diary" href="#/trip/china-diary">打开国内日记'+ARROW+'</a></header>';
- h+='<div class="fp-grid"><div class="fp-stage" id="fpmap" role="application" aria-label="国内足迹地图"><p class="fp-wait" id="fpwait">地图载入中</p>';
- h+='<div class="zoom" hidden><button type="button" data-z="in" aria-label="放大">+</button><button type="button" data-z="out" aria-label="缩小">−</button><button type="button" data-z="fit" aria-label="看全部">⤢</button></div>';
- h+='<div class="fp-cap"><span id="fpcap">国内</span><b id="fpsub"></b></div>';
- h+='<a class="fp-lic" href="https://github.com/apache/echarts/blob/4.9.0/LICENSE" target="_blank" rel="noopener">ECharts 4.9.0 · Apache-2.0</a></div>';
- h+='<aside class="fp-side"><div class="fp-k">国内去过的地方</div><div class="fp-list" id="fplist" role="list">';
- h+=groups.map(function(g){return '<section class="fp-prov" data-p="'+esc(g.province)+'"><button type="button" class="fp-pb" data-p="'+esc(g.province)+'" aria-pressed="false"><b>'+esc(g.province)+'</b><small>'+g.cities.length+' 座城</small></button><div class="fp-cities">'+g.cities.map(function(c){var n=chinaPhotoN(c.city);return '<button type="button" class="fp-cb" data-p="'+esc(c.province)+'" data-city="'+esc(c.city)+'">'+esc(c.city)+(n?'<em>'+n+' 张</em>':'')+'</button><a class="fp-ph" href="'+chinaLink('diary',c.province,c.city)+'">日记'+ARROW+'</a>'}).join('')+'</div></section>'}).join('');
- h+='</div><button type="button" class="shbtn" data-share="足迹">'+icon('link')+'分享这张地图</button>';
- h+='<div class="fp-k">到过的国家</div><div class="fp-countries">'+countries.order.map(function(c){return '<a href="'+(c==='中国'?'#/trip/china-diary':'#/country/'+encodeURIComponent(c))+'">'+esc(c)+'</a>'}).join('')+'</div></aside></div>';
- h+='<div class="fp-shots" id="fpshots" hidden></div></div></section>';
- view.innerHTML=h;markLoaded(view);reveal(view);
- wireFootprint(view,sel);
- paintChinaShots(view,sel.p,sel.city);
+ var q=fpRead(),domestic=q.view==='china'||!!q.p||!!q.city,t=BYID['china-diary'],prov=chinaProvinces(),places=chinaPlaces(),sel=chinaNorm(q);
+ var countries=countryIndex(),realN=SEQ.filter(function(t){return t.kind==='trip'}).length;
+ var h='<section class="fp"><div class="iw"><header class="fp-h"><div><div class="k latin">Atlas</div><h1>足迹</h1><p class="lede">'+(domestic?esc(prov.length?('国内去过'+prov.join('、')+'，'+places.length+' 座城'+(t?'，'+t.photos.length+' 张照片':'')):'国内日记里还没有标出的城市。'):esc(realN+' 段旅行，'+countries.order.length+' 个国家。点一个国家，接着看那里的旅行。'))+'</p></div>'+
+  '<a class="fp-diary" href="'+(domestic?'#/trip/china-diary':'#/trips')+'">'+(domestic?'打开国内日记':'打开全部旅行')+ARROW+'</a></header>';
+ h+='<nav class="fp-switch" aria-label="足迹范围"><a href="#/map"'+(!domestic?' class="on" aria-current="page"':'')+'><b>全球足迹</b><span>'+countries.order.length+' 国</span></a><a href="#/map?view=china"'+(domestic?' class="on" aria-current="page"':'')+'><b>国内照片</b><span>'+prov.length+' 地 · '+places.length+' 城</span></a></nav>';
+ if(!domestic){
+  h+='<div class="fp-grid fp-global"><div class="fp-stage" id="fpmap" role="application" aria-label="全球足迹地图"><p class="fp-wait" id="fpwait">地图载入中</p><div class="fp-mapnote">点国家或城市</div><div class="zoom" hidden><button type="button" data-z="in" aria-label="放大">+</button><button type="button" data-z="out" aria-label="缩小">−</button><button type="button" data-z="fit" aria-label="看全球">⤢</button></div><div class="fp-cap"><span id="fpcap">全球</span><b id="fpsub">'+countries.order.length+' 个国家</b></div></div><div class="fp-shots fp-world-panel" id="fpworld"></div>'+
+   '<aside class="fp-side"><div class="fp-k">到过的国家 · 全部在这里</div><div class="fp-world-list" id="fpworldlist" role="list">'+countries.order.map(function(c){var g=countries.by[c],n=g.trips.length;return '<button type="button" class="fp-country" data-fp-country="'+esc(c)+'" aria-pressed="false"><span><b>'+esc(c)+'</b><small class="latin">'+esc(COUNTRY_EN[c]||'')+'</small></span><em>'+(c==='中国'?'国内合集':n+' 段旅行')+'</em></button>'}).join('')+'</div><button type="button" class="shbtn" data-share="全球足迹">'+icon('link')+'分享这张地图</button></aside></div></div></section>';
+  view.innerHTML=h;markLoaded(view);reveal(view);paintWorldSelection(view,q.country);wireWorldFootprint(view,q.country);return;
+ }
+ var groups=[];var gby={};places.forEach(function(s){if(!gby[s.province]){gby[s.province]={province:s.province,cities:[]};groups.push(gby[s.province])}gby[s.province].cities.push(s)});
+ h+='<div class="fp-grid fp-domestic"><div class="fp-stage" id="fpmap" role="application" aria-label="国内足迹地图"><p class="fp-wait" id="fpwait">地图载入中</p><div class="zoom" hidden><button type="button" data-z="in" aria-label="放大">+</button><button type="button" data-z="out" aria-label="缩小">−</button><button type="button" data-z="fit" aria-label="看全部">⤢</button></div><div class="fp-cap"><span id="fpcap">国内</span><b id="fpsub"></b></div><a class="fp-lic" href="https://github.com/apache/echarts/blob/4.9.0/LICENSE" target="_blank" rel="noopener">ECharts 4.9.0 · Apache-2.0</a></div><div class="fp-shots" id="fpshots"></div>'+
+  '<aside class="fp-side"><div class="fp-k">国内去过的地方</div><div class="fp-list" id="fplist" role="list">'+groups.map(function(g){return '<section class="fp-prov" data-p="'+esc(g.province)+'"><button type="button" class="fp-pb" data-p="'+esc(g.province)+'" aria-pressed="false"><b>'+esc(g.province)+'</b><small>'+g.cities.length+' 座城</small></button><div class="fp-cities">'+g.cities.map(function(c){var n=chinaPhotoN(c.city);return '<button type="button" class="fp-cb" data-p="'+esc(c.province)+'" data-city="'+esc(c.city)+'">'+esc(c.city)+(n?'<em>'+n+' 张</em>':'')+'</button><a class="fp-ph" href="'+chinaLink('diary',c.province,c.city)+'">日记'+ARROW+'</a>'}).join('')+'</div></section>'}).join('')+'</div><button type="button" class="shbtn" data-share="足迹">'+icon('link')+'分享这张地图</button></aside></div></div></section>';
+ view.innerHTML=h;markLoaded(view);reveal(view);wireFootprint(view,sel);paintChinaShots(view,sel.p,sel.city);
+}
+function wireWorldFootprint(view,initial){
+ var stage=$('#fpmap',view),wait=$('#fpwait',view),cap=$('#fpcap',view),sub=$('#fpsub',view),list=$('#fpworldlist',view),X=countryIndex(),stops=[];X.order.forEach(function(c){stops=stops.concat(fpCountryStops(c))});
+ var gen=++detailMapGen,selected=X.by[initial]?initial:'',worldFrame=[[-175,-58],[175,82]];
+ function show(name,idx,focus,write){
+  selected=X.by[name]?name:'';var g=X.by[selected];
+  $$('.fp-country',list).forEach(function(b){var on=b.getAttribute('data-fp-country')===selected;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
+  if(cap)cap.textContent=selected||'全球';if(sub)sub.textContent=g?((selected==='中国'?'国内合集':g.trips.length+' 段旅行')+(g.cities.length?' · '+g.cities.length+' 座城市':'')):X.order.length+' 个国家';
+  paintWorldSelection(view,selected);document.title=(selected?selected+' · ':'全球足迹 · ')+'旅行日志';
+  if(dMap&&!dMap.dead){dMap.highlight(selected?[selected]:[]);dMap.setActive(idx==null?-1:idx);if(focus&&selected){var pts=selected==='中国'?chinaFramePts():stops.filter(function(s){return s.country===selected}).map(function(s){return [s.lng,s.lat]});if(pts.length){var span=Math.max.apply(null,pts.map(function(p){return p[0]}))-Math.min.apply(null,pts.map(function(p){return p[0]}));dMap.view(pts,{pad:isMob()?[.18,.14,.2,.14]:[.16,.14,.18,.14],minSpan:selected==='中国'?0:Math.min(28,Math.max(10,span*1.25)),dur:RM?0:850})}}}
+  if(write!==false)fpWorldWrite(selected);
+  if(write!==false&&selected&&(focus||isMob())){var panel=$('#fpworld',view);if(panel)panel.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}
+ }
+ view.addEventListener('click',function(e){var b=e.target.closest('[data-fp-country]');if(b)show(b.getAttribute('data-fp-country'),-1,true)});
+ if(list)list.addEventListener('keydown',function(e){if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;var bs=$$('.fp-country',list),i=bs.indexOf(document.activeElement);if(i<0)return;e.preventDefault();var n=bs[i+(e.key==='ArrowDown'?1:-1)];if(n)n.focus()});
+ loadDetailHi().then(function(){
+  if(gen!==detailMapGen||!stage.isConnected)return;if(dMap){try{dMap.destroy()}catch(e){}dMap=null}
+  dMap=new FlatMap(stage,{base:grow(bboxOf(worldFrame),1,0),highlight:allVisited(),useWorld:true,graticule:true,goldDots:true,kmin:1,kmax:8,lblSize:13,ctyAreaMin:isMob()?6500:3600,seaLabels:false,dotR:3.4,countryLabels:true,capH:46,onStop:function(city,idx){var s=stops[idx];if(s)show(s.country,idx,false)}});
+  dMap.setRoutes([],stops);dMap.view(worldFrame,{pad:isMob()?[.08,.03,.13,.03]:[.07,.04,.12,.04],minSpan:0,instant:true});dMap.worldFrame=worldFrame;
+  if(wait)wait.hidden=true;var zoom=$('.zoom',stage);if(zoom)zoom.hidden=false;show(selected,-1,false,false);
+  $$('.zoom button',stage).forEach(function(b){b.addEventListener('click',function(){var z=b.getAttribute('data-z');if(!dMap)return;if(z==='in')dMap.zoomBy(1.6);else if(z==='out')dMap.zoomBy(1/1.6);else{show('',-1,false);dMap.view(worldFrame,{pad:isMob()?[.08,.03,.13,.03]:[.07,.04,.12,.04],minSpan:0,dur:RM?0:800})}})});
+  stage.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.zoom,.mp-dot,.mp-hit'))return;var rc=stage.getBoundingClientRect(),name=dMap&&dMap.hitCountry(e.clientX-rc.left,e.clientY-rc.top);if(!name){show('',-1,false);return}if(!X.by[name]){if(cap)cap.textContent=name;if(sub)sub.textContent='还没有旅行记录';return}show(name,-1,false)});
+  stage.addEventListener('dblclick',function(e){if(!dMap||e.target.closest&&e.target.closest('.zoom'))return;dMap.zoomBy(1.5)});
+  stage.addEventListener('wheel',function(e){if(!dMap||!(e.ctrlKey||e.metaKey))return;e.preventDefault();dMap.zoomBy(e.deltaY<0?1.2:1/1.2)},{passive:false});
+ }).catch(function(){if(wait)wait.textContent='加载失败，请刷新一下。'});
 }
 function wireFootprint(view,sel){
  var stage=$('#fpmap',view),wait=$('#fpwait',view),cap=$('#fpcap',view),sub=$('#fpsub',view),list=$('#fplist',view);
  if(!stage)return;
  var gen=++detailMapGen,pinned={p:sel.p||'',city:sel.city||''},hoverP='';
+ view.addEventListener('click',function(e){var b=e.target.closest('[data-fp-quick]');if(b)pin(b.getAttribute('data-fp-quick'),'')});
  function show(p,city){
   if(!cap)return;
   if(city){cap.textContent=city;sub.textContent=(p||'')+(chinaPhotoN(city)?' · '+chinaPhotoN(city)+' 张照片':'');}
@@ -2922,10 +3437,79 @@ function makeFlatGlobe(host,view){ // canvas globe: phones and software WebGL
  return {pickTrip:pickTrip,setTime:setTime,busy:function(){held=true;lastUser=performance.now()},idle:function(){held=false;lastUser=performance.now();kick()},resize:function(){size();kick()},destroy:function(){alive=false;if(raf)cancelAnimationFrame(raf);clearTimeout(scrT);tip.destroy();window.removeEventListener('scroll',onScr);document.removeEventListener('visibilitychange',vh)}};
 }
 
+/* ---------- shared CloudBase trips & website manager ---------- */
+var FP_CLOUD={config:null,client:null,promise:null,records:[],ready:false},FP_STATIC={},FP_MANAGER=null,FP_MANAGER_BUSY=false;
+function fpClone(v){return v==null?v:JSON.parse(JSON.stringify(v))}
+function fpCaptureStatic(){if(Object.keys(FP_STATIC).length)return;TRIPS.forEach(function(t){FP_STATIC[t.id]=fpClone(t)})}
+function fpWebPhoto(p,i){var id=String(p.id||p.key||'photo-'+i),src=p.src||p.path||p.large||p.thumb||'';return Object.assign({},fpClone(p),{id:id,key:String(p.key||id),src:src,thumb:p.thumb||src,large:p.large||src,fy:p.focusY!=null?p.focusY:(p.fy!=null?p.fy:.5),pid:p.placeId||p.pid||'',w:+p.w||0,h:+p.h||0})}
+function fpSharedPhoto(p,i){var id=String(p.id||p.key||'photo-'+i),src=p.src||p.path||p.large||p.thumb||'';return Object.assign({},fpClone(p),{id:id,key:String(p.key||id),path:src,src:src,thumb:p.thumb||src,large:p.large||src,focusY:p.focusY!=null?p.focusY:(p.fy!=null?p.fy:.5),placeId:p.placeId||p.pid||'',w:+p.w||0,h:+p.h||0})}
+function fpToWeb(raw){
+ var t=fpClone(raw);t.kind=t.kind==='local'?'trip':(t.kind||'trip');t.countries=t.countries||[];t.stops=t.stops||[];t.legs=t.legs||[];t.highlights=t.highlights||[];t.transport=t.transport||[];
+ t.photos=(t.photos||[]).map(fpWebPhoto);t.cover=t.photos.filter(function(p){return p.key===(raw.coverKey||(raw.cover&&raw.cover.key))})[0]||t.photos[0]||null;t.second=t.photos.filter(function(p){return p!==t.cover})[0]||null;t.coverKey=t.cover?t.cover.key:'';t.portrait=!!(t.cover&&t.cover.h>t.cover.w);
+ t.days=(t.days||[]).map(function(d){d.pk=(d.photoKeys||d.pk||[]).slice();return d});t.moments=t.moments||null;t.visits=t.visits||null;t.unordered=!!t.unordered;
+ t.dayCount=+t.dayCount||(t.kind==='trip'&&t.start&&t.end?daysIncl(t.start,t.end):0);t.nights=+t.nights||0;t.km=+t.km||0;t.cityCount=+t.cityCount||t.stops.filter(function(s){return !s.area}).length;
+ t.together=t.kind==='trip'?(t.who?(t.who==='tg'||t.who==='fam'):true):null;t.lc=lineCls(t.who,t.together);return t
+}
+function fpToShared(raw){
+ var t=fpClone(raw);t.kind=t.kind==='local'?'trip':(t.kind||'trip');t.custom=!!t.custom||!FP_STATIC[t.id];t.photos=(t.photos||[]).map(fpSharedPhoto);t.coverKey=t.cover?t.cover.key:(t.coverKey||(t.photos[0]&&t.photos[0].key)||'');
+ t.days=(t.days||[]).map(function(d,i){return Object.assign({},d,{day:+d.day||i+1,photoKeys:(d.photoKeys||d.pk||[]).slice()})});t.summary=t.summary||'';t.description=t.summary;t.location=t.location||'';return t
+}
+function fpReindexTrips(){
+ BYID={};TRIPS.forEach(function(t){BYID[t.id]=t});var real=TRIPS.filter(function(t){return t.kind==='trip'}).sort(function(a,b){return (b.start||'').localeCompare(a.start||'')});
+ SEQ=real.concat(['uk-years','china-diary'].map(function(id){return BYID[id]}).filter(Boolean));TRIPS.filter(function(t){return t.kind!=='trip'&&['uk-years','china-diary'].indexOf(t.id)<0}).forEach(function(t){if(SEQ.indexOf(t)<0)SEQ.push(t)});
+ ALLPH=[];TRIPS.forEach(function(t){(t.photos||[]).forEach(function(p){ALLPH.push(p)})});ALLPH_X=LOOSE
+}
+function fpRenderCloudTrips(){
+ fpCaptureStatic();TRIPS=Object.keys(FP_STATIC).map(function(id){return fpClone(FP_STATIC[id])});
+ FP_CLOUD.records.forEach(function(r){var i=TRIPS.findIndex(function(t){return t.id===r.id});if(r.deleted){if(i>=0)TRIPS.splice(i,1);return}if(!r.trip)return;var t=fpToWeb(r.trip);if(i>=0)TRIPS[i]=t;else TRIPS.push(t)});fpReindexTrips()
+}
+function fpMergeCloudRecord(record){var i=FP_CLOUD.records.findIndex(function(r){return r.id===record.id});if(i>=0)FP_CLOUD.records[i]=record;else FP_CLOUD.records.push(record);fpRenderCloudTrips()}
+function fpLoadScript(src){return new Promise(function(resolve,reject){var s=document.createElement('script');s.src=src;s.onload=resolve;s.onerror=function(){reject(new Error('云连接组件加载失败'))};document.head.appendChild(s)})}
+function fpCloudConfig(){return J('public/data/sync-config.json').catch(function(){return {resourceAppid:'wx8c2b08a9b79b642a',envId:''}}).then(function(c){var local='';try{local=localStorage.getItem('fp-cloud-env-v1')||''}catch(e){}return {resourceAppid:c.resourceAppid||'wx8c2b08a9b79b642a',envId:local||c.envId||''}})}
+function fpCloudInit(){
+ if(FP_CLOUD.promise)return FP_CLOUD.promise;
+ FP_CLOUD.promise=fpCloudConfig().then(function(c){FP_CLOUD.config=c;if(!c.envId)return null;return fpLoadScript('public/lib/cloudbase-1.4.0.js').then(function(){if(!window.cloud||!cloud.Cloud)throw new Error('云连接组件不可用');var client=new cloud.Cloud({identityless:true,resourceAppid:c.resourceAppid,resourceEnv:c.envId});return client.init().then(function(){FP_CLOUD.client=client;FP_CLOUD.ready=true;return client})})}).catch(function(e){FP_CLOUD.promise=null;throw e});return FP_CLOUD.promise
+}
+function fpCloudCall(action,data){return fpCloudInit().then(function(client){if(!client)throw new Error('请先填写云环境 ID');return client.callFunction({name:'footprints',data:Object.assign({action:action},data||{})})}).then(function(response){var result=response&&response.result||response;if(!result||result.ok===false)throw new Error(result&&result.error||'云端操作失败');return result})}
+function fpCloudKey(){try{return sessionStorage.getItem('fp-cloud-key-v1')||''}catch(e){return ''}}
+function fpLoadCloudTrips(){return fpCloudInit().then(function(client){if(!client)return false;return fpCloudCall('list').then(function(r){FP_CLOUD.records=r.records||[];fpRenderCloudTrips();return true})})}
+function fpManagerStatus(s){var el=$('#tmStatus');if(el)el.textContent=s||''}
+function fpManagerBlank(){var d=todayLocal();return {id:uid('trip'),title:'',kind:'trip',custom:true,start:d,end:d,location:'',countries:[],summary:'',description:'',photos:[],days:[],stops:[],timeline:[],legs:[],highlights:[],transport:[],who:'tg',companion:'兴兴嘉怡一起',dayCount:1,nights:0,cityCount:0,km:0,unordered:false}}
+function fpManagerPaintPhotos(){
+ var box=$('#tmPhotos');if(!box||!FP_MANAGER)return;var ps=FP_MANAGER.photos||[];box.innerHTML=ps.map(function(p,i){return '<div class="tm-photo"><img src="'+esc(p.thumb||p.src)+'" alt="照片 '+(i+1)+'"><button type="button" class="tm-p-x" data-mp-remove="'+i+'" aria-label="删除照片 '+(i+1)+'">×</button>'+(i===0?'<span>封面</span>':'')+'<div class="tm-p-tools"><button type="button" data-mp-move="'+i+'" data-dir="-1" '+(i===0?'disabled':'')+' aria-label="前移">‹</button>'+(i?'<button type="button" data-mp-cover="'+i+'">设为封面</button>':'')+'<button type="button" data-mp-move="'+i+'" data-dir="1" '+(i===ps.length-1?'disabled':'')+' aria-label="后移">›</button></div></div>'}).join('');$('#tmPhotoCount').textContent=ps.length+' 张'
+}
+function fpManagerPaintDays(){
+ var box=$('#tmDays');if(!box||!FP_MANAGER)return;box.innerHTML=(FP_MANAGER.days||[]).map(function(d,i){return '<section class="tm-day" data-day-block="'+i+'"><div><b>DAY '+(i+1)+'</b><input data-day-date type="date" value="'+esc(d.date||FP_MANAGER.start)+'"><button type="button" data-mp-day-remove="'+i+'">删除</button></div><input data-day-title type="text" maxlength="80" placeholder="标题" value="'+esc(d.title||'')+'"><input data-day-city type="text" maxlength="60" placeholder="地点" value="'+esc(d.city||'')+'"><textarea data-day-text rows="4" maxlength="8000" placeholder="正文">'+esc(d.text||'')+'</textarea></section>'}).join('')
+}
+function fpManagerReadDays(){if(!FP_MANAGER)return;FP_MANAGER.days=$$('#tmDays [data-day-block]').map(function(el,i){var old=(FP_MANAGER.days||[])[i]||{};return Object.assign({},old,{day:i+1,date:$('[data-day-date]',el).value,city:$('[data-day-city]',el).value.trim(),title:$('[data-day-title]',el).value.trim(),text:$('[data-day-text]',el).value.trim()})})}
+function fpManagerShowEditor(id){
+ FP_MANAGER=id&&BYID[id]?fpToShared(BYID[id]):fpManagerBlank();$('#tmSetup').hidden=true;$('#tmEditor').hidden=false;$('#tmTitle').value=FP_MANAGER.title||'';$('#tmStart').value=FP_MANAGER.start||todayLocal();$('#tmEnd').value=FP_MANAGER.end||FP_MANAGER.start||todayLocal();$('#tmLocation').value=FP_MANAGER.location||'';$('#tmSummary').value=FP_MANAGER.summary||'';$('#tmDelete').hidden=!id;$('#tmReset').hidden=!(id&&FP_STATIC[id]);fpManagerPaintPhotos();fpManagerPaintDays();fpManagerStatus('')
+}
+function fpManagerOpen(id){
+ var ed=$('#tripManager');if(!ed)return;FP_MANAGER=id||'';$('#tmEnv').value=(FP_CLOUD.config&&FP_CLOUD.config.envId)||'';try{if(!$('#tmEnv').value)$('#tmEnv').value=localStorage.getItem('fp-cloud-env-v1')||'';$('#tmKey').value=fpCloudKey()}catch(e){}$('#tmSetup').hidden=false;$('#tmEditor').hidden=true;$('#tmConnect').textContent=FP_CLOUD.ready?'打开管理':'连接并管理';fpManagerStatus('');if(!ed.open)ed.showModal();if(FP_CLOUD.ready)fpManagerShowEditor(id)
+}
+function fpManagerConnect(){var env=$('#tmEnv').value.trim(),key=$('#tmKey').value,id=typeof FP_MANAGER==='string'?FP_MANAGER:(FP_MANAGER&&FP_MANAGER.id||'');if(!env){fpManagerStatus('请填写云环境 ID');return}try{localStorage.setItem('fp-cloud-env-v1',env);sessionStorage.setItem('fp-cloud-key-v1',key)}catch(e){}FP_CLOUD.config=null;FP_CLOUD.client=null;FP_CLOUD.promise=null;FP_CLOUD.ready=false;FP_MANAGER=id;fpManagerStatus('正在连接…');fpCloudInit().then(function(){return fpCloudCall('list')}).then(function(r){FP_CLOUD.records=r.records||[];fpRenderCloudTrips();fpManagerShowEditor(id)}).catch(function(e){fpManagerStatus(e.message||'连接失败')})}
+function fpManagerUpload(files){
+ if(!FP_MANAGER||FP_MANAGER_BUSY)return;var list=Array.from(files||[]);if(!list.length)return;FP_MANAGER_BUSY=true;fpManagerStatus('正在上传照片…');var chain=Promise.resolve();list.forEach(function(file){chain=chain.then(function(){return shrinkPhoto(file)}).then(function(p){return blobDataURL(p.blob).then(function(data){return fpCloudCall('upload',{key:fpCloudKey(),tripId:FP_MANAGER.id,photoId:p.id,data:data.split(',')[1],contentType:'image/jpeg'}).then(function(r){r.photo.w=p.w||0;r.photo.h=p.h||0;FP_MANAGER.photos.push(r.photo);fpManagerPaintPhotos()})})})});chain.then(function(){fpManagerStatus('')}).catch(function(e){fpManagerStatus(e.message||'上传失败')}).finally(function(){FP_MANAGER_BUSY=false})
+}
+function fpManagerSave(){
+ if(!FP_MANAGER||FP_MANAGER_BUSY)return;fpManagerReadDays();var title=$('#tmTitle').value.trim(),start=$('#tmStart').value||todayLocal(),end=$('#tmEnd').value||start;if(!title){fpManagerStatus('请填写旅行名称');$('#tmTitle').focus();return}if(end<start){fpManagerStatus('结束日期不能早于开始日期');return}
+ FP_MANAGER.title=title;FP_MANAGER.start=start;FP_MANAGER.end=end;FP_MANAGER.location=$('#tmLocation').value.trim();FP_MANAGER.summary=$('#tmSummary').value.trim();FP_MANAGER.description=FP_MANAGER.summary;FP_MANAGER.coverKey=FP_MANAGER.photos[0]?FP_MANAGER.photos[0].key:'';FP_MANAGER.dayCount=daysIncl(start,end);FP_MANAGER.year=+start.slice(0,4);FP_MANAGER.updatedAt=Date.now();
+ if(!FP_MANAGER.countries.length){var loc=FP_MANAGER.location;Object.keys(COUNTRY_EN).forEach(function(c){if(loc.indexOf(c)>=0)FP_MANAGER.countries.push(c)})}
+ FP_MANAGER_BUSY=true;fpManagerStatus('正在保存…');fpCloudCall('save',{key:fpCloudKey(),trip:FP_MANAGER}).then(function(r){var record={id:r.id,updatedAt:r.updatedAt,deleted:false,trip:r.trip};fpMergeCloudRecord(record);FP_MANAGER_BUSY=false;$('#tripManager').close();toast('已同步到小程序和官网');location.hash='#/trip/'+r.id;route(false)}).catch(function(e){FP_MANAGER_BUSY=false;fpManagerStatus(e.message||'保存失败')})
+}
+function fpManagerDelete(){if(!FP_MANAGER||FP_MANAGER_BUSY||!window.confirm('确定删除这趟旅行吗？'))return;FP_MANAGER_BUSY=true;fpCloudCall('remove',{key:fpCloudKey(),tripId:FP_MANAGER.id}).then(function(r){fpMergeCloudRecord({id:r.id,updatedAt:r.updatedAt,deleted:true,trip:null});FP_MANAGER_BUSY=false;$('#tripManager').close();location.hash='#/trips';route(false);toast('已删除')}).catch(function(e){FP_MANAGER_BUSY=false;fpManagerStatus(e.message||'删除失败')})}
+function fpManagerReset(){if(!FP_MANAGER||!FP_STATIC[FP_MANAGER.id]||!window.confirm('恢复原站最初版本？当前修改会被移除。'))return;FP_MANAGER_BUSY=true;fpCloudCall('reset',{key:fpCloudKey(),tripId:FP_MANAGER.id}).then(function(){FP_CLOUD.records=FP_CLOUD.records.filter(function(r){return r.id!==FP_MANAGER.id});var id=FP_MANAGER.id;fpRenderCloudTrips();FP_MANAGER_BUSY=false;$('#tripManager').close();location.hash='#/trip/'+id;route(false);toast('已恢复原版本')}).catch(function(e){FP_MANAGER_BUSY=false;fpManagerStatus(e.message||'恢复失败')})}
+function initTripManager(){
+ var ed=$('#tripManager');if(!ed)return;
+ document.addEventListener('click',function(e){var b=e.target.closest('[data-manage-trip]');if(b){e.preventDefault();closeSheet();fpManagerOpen(curRoute&&curRoute.v==='trip'?curRoute.id:'');return}b=e.target.closest('[data-mp-remove]');if(b){FP_MANAGER.photos.splice(+b.getAttribute('data-mp-remove'),1);fpManagerPaintPhotos();return}b=e.target.closest('[data-mp-cover]');if(b){var ci=+b.getAttribute('data-mp-cover'),cp=FP_MANAGER.photos.splice(ci,1)[0];FP_MANAGER.photos.unshift(cp);fpManagerPaintPhotos();return}b=e.target.closest('[data-mp-move]');if(b){var mi=+b.getAttribute('data-mp-move'),md=+b.getAttribute('data-dir'),mp=FP_MANAGER.photos[mi];FP_MANAGER.photos[mi]=FP_MANAGER.photos[mi+md];FP_MANAGER.photos[mi+md]=mp;fpManagerPaintPhotos();return}b=e.target.closest('[data-mp-day-remove]');if(b){fpManagerReadDays();FP_MANAGER.days.splice(+b.getAttribute('data-mp-day-remove'),1);fpManagerPaintDays();return}b=e.target.closest('[data-mp-day-add]');if(b){fpManagerReadDays();FP_MANAGER.days.push({day:FP_MANAGER.days.length+1,date:FP_MANAGER.start,title:'',city:'',text:'',photoKeys:[]});fpManagerPaintDays()}});
+ $('#tmConnect').addEventListener('click',fpManagerConnect);$('#tmAddDay').addEventListener('click',function(){fpManagerReadDays();FP_MANAGER.days.push({day:FP_MANAGER.days.length+1,date:$('#tmStart').value,title:'',city:'',text:'',photoKeys:[]});fpManagerPaintDays()});$('#tmDelete').addEventListener('click',fpManagerDelete);$('#tmReset').addEventListener('click',fpManagerReset);$('#tmPhotosInput').addEventListener('change',function(){var fs=this.files;this.value='';fpManagerUpload(fs)});$('#tripManagerForm').addEventListener('submit',function(e){e.preventDefault();fpManagerSave()});$$('[data-manager-close]').forEach(function(b){b.addEventListener('click',function(){if(!FP_MANAGER_BUSY)ed.close()})});ed.addEventListener('cancel',function(e){if(FP_MANAGER_BUSY)e.preventDefault()});ed.addEventListener('click',function(e){if(e.target!==ed||FP_MANAGER_BUSY)return;var r=ed.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)ed.close()})
+}
+
 /* ---------- lightbox ---------- */
-var LB={list:[],i:0};
-function openLB(list,i){LB.list=list;LB.i=i||0;var lb=$('#lb');lb.classList.add('open');document.documentElement.style.overflow='hidden';showLB();duck(true)}
-function closeLB(){$('#lb').classList.remove('open');document.documentElement.style.overflow='';duck(false)}
+var LB={list:[],i:0,trigger:null};
+function openLB(list,i){var lb=$('#lb');if(!lb.classList.contains('open'))LB.trigger=document.activeElement;LB.list=list;LB.i=i||0;lb.classList.add('open');document.documentElement.style.overflow='hidden';showLB();duck(true);$('.x',lb).focus()}
+function closeLB(){var lb=$('#lb');if(!lb.classList.contains('open'))return;lb.classList.remove('open');document.documentElement.style.overflow='';duck(false);if(LB.trigger&&LB.trigger.isConnected)LB.trigger.focus();LB.trigger=null}
 function showLB(){var it=LB.list[LB.i];if(!it)return;var im=$('#lb img');im.classList.remove('ld');var n=new Image();n.onload=function(){im.src=n.src;im.alt=it.b||'';requestAnimationFrame(function(){im.classList.add('ld')})};n.src=it.p.src;
  $('#lb .cap').innerHTML='<b>'+esc(it.a||'')+'</b>'+esc(it.b||'')+'<span>'+(LB.i+1)+' / '+LB.list.length+'</span>'+(it.d?'<span class="d">'+esc(it.d)+'</span>':'');
  [LB.i+1,LB.i-1].forEach(function(j){var x=LB.list[(j+LB.list.length)%LB.list.length];if(x){var q=new Image();q.src=x.p.src}})}
@@ -2948,11 +3532,8 @@ function updTip(){var tip=$('#music .tip');if(!tip)return;tip.innerHTML=MU.on?('
 function updMusic(){var b=$('#music');b.classList.toggle('on',MU.on);b.setAttribute('aria-pressed',MU.on?'true':'false');updTip()}
 function duck(d){MU.duck=d;if(MU.on&&MU.a)fadeTo(musicTarget(),900)}
 function initMusic(){var b=$('#music');b.addEventListener('click',function(e){e.stopPropagation();disarm();MU.want=false;if(MU.on){musicOff()}else{musicOn()}b.classList.add('flash');clearTimeout(b._ft);b._ft=setTimeout(function(){b.classList.remove('flash')},2600)});
- var saved=null;try{saved=localStorage.getItem('fp-music')}catch(e){}
- // default on: only an explicit mute ('off') keeps it quiet on later visits
- if(saved!=='off'){MU.want=true;arm();
-  // autoplay attempt waits until the page has loaded, so the mp3 never competes with the hero photo and fonts
-  }
+ // Quiet by default. Only the dedicated music control may start playback; browsing never enables sound.
+ MU.want=false;disarm();
  document.addEventListener('visibilitychange',function(){if(!MU.a||!MU.on)return;if(document.hidden)fadeTo(0,500,function(){if(document.hidden)MU.a.pause()});else{MU.a.play().catch(function(){});fadeTo(musicTarget(),1500)}});
  updMusic()}
 var ARM_EV=['pointerdown','touchend','click','keydown'];
@@ -2963,23 +3544,109 @@ function disarm(){ARM_EV.forEach(function(n){window.removeEventListener(n,onArm,
 function tryStart(){if(MU.on||MU.trying)return;var a=ensureAudio();MU.trying=true;a.volume=0;var p;try{p=a.play()}catch(e){MU.trying=false;return}
  var ok=function(){MU.trying=false;MU.on=true;MU.want=false;disarm();fadeTo(musicTarget(),2000);updMusic()};
  if(p&&p.then)p.then(ok,function(){MU.trying=false;try{a.pause()}catch(_){}});else ok()}
+/* ---------- local-first notebook & favourites ---------- */
+var NOTES_KEY='fp-notes-v1',FAVS_KEY='fp-favs-v1',notePending=[],noteURLCache={},noteDBP=null,noteSession=0,noteBusy=0,noteSaving=false;
+function uid(prefix){return (prefix||'n')+'_'+Date.now().toString(36)+'_'+(window.crypto&&crypto.randomUUID?crypto.randomUUID().slice(0,8):Math.random().toString(36).slice(2,10))}
+function todayLocal(){var d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())}
+function readNotes(){try{var a=JSON.parse(localStorage.getItem(NOTES_KEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
+function writeNotes(a){try{localStorage.setItem(NOTES_KEY,JSON.stringify(a));return true}catch(e){toast('保存失败：浏览器存储空间不足，请先导出备份');return false}}
+function sortedNotes(){return readNotes().sort(function(a,b){return (b.date||'').localeCompare(a.date||'')||(b.createdAt||0)-(a.createdAt||0)})}
+function readFavs(){try{var a=JSON.parse(localStorage.getItem(FAVS_KEY)||'[]');return Array.isArray(a)?a.filter(function(id){return BYID[id]}):[]}catch(e){return []}}
+function favButton(id,withText){var on=readFavs().indexOf(id)>=0,t=BYID[id];return '<button type="button" class="fav-btn'+(withText?' with-text':'')+(on?' on':'')+'" data-fav="'+esc(id)+'" aria-pressed="'+on+'" aria-label="'+(on?'取消收藏 ':'收藏 ')+esc(t?t.title:id)+'" title="'+(on?'取消收藏':'收藏')+'">'+icon('bookmark')+(withText?'<span>'+(on?'已收藏':'收藏')+'</span>':'')+'</button>'}
+function syncFavButtons(){$$('[data-fav]').forEach(function(b){var id=b.getAttribute('data-fav'),on=readFavs().indexOf(id)>=0,title=(BYID[id]||{}).title||'';b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',(on?'取消收藏 ':'收藏 ')+title);b.title=on?'取消收藏':'收藏';var s=$('span',b);if(s)s.textContent=on?'已收藏':'收藏'})}
+function toggleFav(id){if(!BYID[id])return;var a=readFavs(),i=a.indexOf(id),on=i<0;if(on)a.push(id);else a.splice(i,1);try{localStorage.setItem(FAVS_KEY,JSON.stringify(a))}catch(e){toast('收藏未能保存');return}syncFavButtons();refreshLocalSurfaces(false);toast(on?'已收藏，可在首页和手记里找到':'已取消收藏')}
+function noteTrip(n){return n&&n.tripId&&BYID[n.tripId]?BYID[n.tripId]:null}
+function noteExcerpt(n,limit){var s=(n.text||'').replace(/\s+/g,' ').trim();return s.length>(limit||100)?s.slice(0,limit||100)+'…':s}
+function homeHubHTML(){
+ var notes=sortedNotes(),favs=readFavs(),latest=notes[0],progress=readTripProgress(),last=progress&&BYID[progress.id];
+ var h='<div class="hub-head"><div><div class="sec-k">Your travel space</div><h2>不只回看，也随时记下。</h2><p>找一个地方，留下一句话。下回打开，从这里继续。</p></div><button class="hub-record" type="button" data-note-new>'+icon('plus')+'<span>记一笔</span><small>文字与照片，只存本机</small></button></div>';
+ h+='<div class="hub-grid"><section class="hub-panel hub-notes"><div class="hub-panel-h"><span>我的手记</span><a href="#/notes">全部 '+notes.length+' 条'+ARROW+'</a></div>';
+ if(latest)h+='<button class="hub-latest" type="button" data-note-edit="'+esc(latest.id)+'"><span class="hub-date">'+esc(fmtRange(latest.date,latest.date))+(latest.place?' · '+esc(latest.place):'')+'</span><strong>'+esc(noteExcerpt(latest,86)||'未命名片段')+'</strong><span class="hub-edit">继续写'+ARROW+'</span></button>';
+ else h+='<div class="hub-empty"><p>第一条手记，不需要是一篇完整日记。</p><button type="button" data-note-new>从现在的一句话开始'+ARROW+'</button></div>';
+ h+='</section><section class="hub-panel"><div class="hub-panel-h"><span>快速回去</span><span>'+favs.length+' 段收藏</span></div><div class="hub-links">';
+ if(last)h+='<a href="#/trip/'+esc(last.id)+'"><span>继续阅读</span><b>'+esc(last.title)+'</b>'+ARROW+'</a>';
+ var ft=favs.slice(0,2);ft.forEach(function(t){h+='<a href="#/trip/'+esc(t)+'"><span>已收藏</span><b>'+esc(BYID[t].title)+'</b>'+ARROW+'</a>'});
+ if(!last&&!favs.length)h+='<div class="hub-empty"><p>读过的行程会出现在这里；点一下书签，就能留下想反复看的旅行。</p><a href="#/trips">去找一段旅行'+ARROW+'</a></div>';
+ h+='<a href="#/map"><span>按地点</span><b>打开足迹地图</b>'+ARROW+'</a></div></section></div>';
+ return h
+}
+function noteCardHTML(n){
+ var t=noteTrip(n),photos=n.photos||[];
+ return '<article class="note-card" data-note-search="'+esc([n.date,n.place,n.text,t?t.title:''].join(' ').toLocaleLowerCase())+'"><div class="note-card-top"><time>'+esc(fmtRange(n.date,n.date))+'</time><button type="button" data-note-edit="'+esc(n.id)+'" aria-label="编辑这条手记">编辑'+ARROW+'</button></div>'+
+ (n.place?'<h3>'+icon('pin')+esc(n.place)+'</h3>':'')+'<p class="note-text">'+esc(n.text)+'</p>'+
+ (photos.length?'<div class="note-photos">'+photos.slice(0,3).map(function(p,i){return '<button type="button" class="note-photo" data-note-photo="'+esc(p.id)+'" data-note-place="'+esc(n.place||'我的手记')+'" aria-label="查看照片 '+(i+1)+'"><img data-photo-ref="'+esc(p.id)+'" alt="'+esc(n.place||'手记照片')+' '+(i+1)+'"></button>'}).join('')+'</div>':'')+
+ '<div class="note-card-foot">'+(t?'<a href="#/trip/'+esc(t.id)+'">'+icon('book')+'<span>'+esc(t.title)+'</span>'+ARROW+'</a>':'<span>未关联旅行</span>')+'<span>'+(photos.length?photos.length+' 张照片':'文字记录')+'</span></div></article>'
+}
+function renderNotebook(view){
+ var notes=sortedNotes(),favs=readFavs();
+ var h='<section class="notebook"><div class="iw"><header class="nb-head"><div><div class="k latin">My notebook</div><h1>我的手记</h1><p>不为发表，先把那一刻留下来。内容只保存在当前浏览器，不会上传。</p></div><button type="button" class="nb-new" data-note-new>'+icon('plus')+'记一笔</button></header>';
+ h+='<div class="nb-tools"><label class="nb-search">'+icon('search')+'<span class="sr">搜索我的手记</span><input id="noteSearch" type="search" placeholder="搜地点、内容或关联旅行…" autocomplete="off"></label><div class="nb-backup"><button type="button" data-note-export="md" '+(notes.length?'':'disabled')+'>'+icon('download')+'导出文字</button><button type="button" data-note-export="json" '+(notes.length?'':'disabled')+'>'+icon('download')+'完整备份</button><button type="button" data-note-import>'+icon('upload')+'导入备份</button></div></div>';
+ if(favs.length)h+='<section class="nb-favs"><div class="sec-k">收藏的旅行</div><div>'+favs.map(function(id){var t=BYID[id];return '<a href="#/trip/'+esc(id)+'"><span>'+esc(t.title)+'</span><small>'+esc(fmtRange(t.start,t.end))+'</small>'+ARROW+'</a>'}).join('')+'</div></section>';
+ h+='<div class="nb-summary"><span id="noteCount">'+notes.length+' 条手记</span><span>建议定期下载“完整备份”，其中包含照片。</span></div>';
+ h+='<div class="notes-list" id="notesList">'+notes.map(noteCardHTML).join('')+'</div><div class="nb-none" id="notesEmpty" '+(notes.length?'hidden':'')+'><span class="nb-none-mark">'+icon('note')+'</span><h2>第一段记忆，从一句话开始。</h2><p>不用选模板，也不用补齐整天。一个地点、一个瞬间，就是一条。</p><button type="button" data-note-new>'+icon('plus')+'写第一条手记</button></div><div class="nb-no-result" id="noteNoResult" hidden>没有匹配的手记，换个关键词试试。</div>';
+ h+='<div class="nb-data-note"><b>关于你的数据</b><p>手记、收藏和阅读进度都仅存于这台设备的当前浏览器。清除浏览器数据会删除它们；换设备前请先导出完整备份，再在新设备导入。</p></div></div></section>';
+ view.innerHTML=h;
+ var q=$('#noteSearch',view);if(q)q.addEventListener('input',function(){var s=q.value.trim().toLocaleLowerCase(),shown=0;$$('.note-card',view).forEach(function(c){var ok=!s||c.getAttribute('data-note-search').indexOf(s)>-1;c.hidden=!ok;if(ok)shown++});$('#noteCount').textContent=s?'找到 '+shown+' 条':'共 '+notes.length+' 条';$('#noteNoResult').hidden=shown>0||!notes.length});
+ refreshNoteImages(view)
+}
+function refreshLocalSurfaces(includeNotebook){var hub=$('#homeHub');if(hub)hub.innerHTML=homeHubHTML();syncFavButtons();if(includeNotebook!==false&&curRoute&&curRoute.v==='notes')renderNotebook($('#view'))}
+function noteDB(){if(noteDBP)return noteDBP;noteDBP=new Promise(function(resolve,reject){if(!window.indexedDB){reject(new Error('IndexedDB unavailable'));return}var r=indexedDB.open('fp-local-notebook',1);r.onupgradeneeded=function(){r.result.createObjectStore('photos')};r.onsuccess=function(){var db=r.result;db.onversionchange=function(){db.close();noteDBP=null};resolve(db)};r.onerror=function(){noteDBP=null;reject(r.error)};r.onblocked=function(){noteDBP=null;reject(new Error('照片数据库正被另一个窗口占用，请关闭其他旅行日志窗口后重试'))}});return noteDBP}
+function photoPut(p){return noteDB().then(function(db){return new Promise(function(resolve,reject){var tx=db.transaction('photos','readwrite');tx.objectStore('photos').put(p.blob,p.id);tx.oncomplete=resolve;tx.onerror=function(){reject(tx.error)}})})}
+function photoGet(id){return noteDB().then(function(db){return new Promise(function(resolve,reject){var r=db.transaction('photos','readonly').objectStore('photos').get(id);r.onsuccess=function(){resolve(r.result)};r.onerror=function(){reject(r.error)}})})}
+function photoDelete(id){return noteDB().then(function(db){return new Promise(function(resolve){var tx=db.transaction('photos','readwrite');tx.objectStore('photos').delete(id);tx.oncomplete=resolve;tx.onerror=function(){resolve()}})}).catch(function(){})}
+function notePhotoURL(id){if(noteURLCache[id])return Promise.resolve(noteURLCache[id]);return photoGet(id).then(function(blob){if(!blob)throw new Error('Photo missing');var u=URL.createObjectURL(blob);noteURLCache[id]=u;return u})}
+function refreshNoteImages(root){$$('[data-photo-ref]',root).forEach(function(im){var id=im.getAttribute('data-photo-ref');notePhotoURL(id).then(function(u){if(!im.isConnected)return;im.onload=function(){im.classList.add('ld')};im.src=u}).catch(function(){if(im.parentNode)im.parentNode.classList.add('missing')})})}
+function clearPending(){notePending.forEach(function(p){if(p.owned&&p.url)URL.revokeObjectURL(p.url)});notePending=[];var pv=$('#notePhotoPreview');if(pv)pv.innerHTML=''}
+function paintPending(){var pv=$('#notePhotoPreview'),busy=noteBusy>0||noteSaving;if(!pv)return;pv.innerHTML=notePending.map(function(p,i){return '<div class="ne-thumb"><img src="'+p.url+'" alt="待保存照片 '+(i+1)+'"><button type="button" data-note-remove-photo="'+esc(p.id)+'" aria-label="移除照片 '+(i+1)+'" '+(busy?'disabled':'')+'>'+icon('x')+'</button></div>'}).join('');var save=$('#noteSave'),file=$('#notePhotos'),del=$('#noteDelete');if(save)save.disabled=busy;if(file)file.disabled=busy;if(del)del.disabled=busy}
+function shrinkPhoto(file){return new Promise(function(resolve,reject){if(!/^image\//.test(file.type)||file.size>20*1024*1024){reject(new Error('不支持或超过 20 MB'));return}var url=URL.createObjectURL(file),im=new Image();im.onload=function(){var max=1600,k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.max(1,Math.round(im.naturalWidth*k)),h=Math.max(1,Math.round(im.naturalHeight*k)),cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(im,0,0,w,h);URL.revokeObjectURL(url);cv.toBlob(function(blob){if(!blob){reject(new Error('照片处理失败'));return}resolve({id:uid('p'),name:(file.name||'photo').replace(/\.[^.]+$/,'')+'.jpg',type:'image/jpeg',blob:blob,w:w,h:h})},'image/jpeg',.84)};im.onerror=function(){URL.revokeObjectURL(url);reject(new Error('无法读取照片'))};im.src=url})}
+function openNoteEditor(id,preset){
+ var ed=$('#noteEditor'),form=$('#noteForm');if(!ed||!form||noteSaving)return;noteSession++;var session=noteSession;noteBusy=0;clearPending();form.reset();$('#noteStatus').textContent='';$('#noteId').value='';$('#noteDelete').hidden=true;$('#noteEditorTitle').textContent='记一笔';$('#noteSave').textContent='保存到手记';
+ var sel=$('#noteTrip');sel.innerHTML='<option value="">不关联已有旅行</option>'+SEQ.map(function(t){return '<option value="'+esc(t.id)+'">'+esc(t.title)+'</option>'}).join('');
+ $('#noteDate').value=todayLocal();if(preset){if(preset.trip)sel.value=preset.trip;if(preset.place)$('#notePlace').value=preset.place}
+ var n=id?readNotes().filter(function(x){return x.id===id})[0]:null;
+ if(n){$('#noteId').value=n.id;$('#noteEditorTitle').textContent='编辑手记';$('#noteSave').textContent='保存修改';$('#noteDate').value=n.date||todayLocal();$('#notePlace').value=n.place||'';sel.value=n.tripId||'';$('#noteText').value=n.text||'';$('#noteDelete').hidden=false}
+ if(!ed.open)ed.showModal();paintPending();setTimeout(function(){if(session===noteSession)$('#noteText').focus()},60);
+ if(n&&(n.photos||[]).length){noteBusy=1;paintPending();Promise.all(n.photos.map(function(p){return photoGet(p.id).then(function(blob){if(!blob)return null;var url=noteURLCache[p.id];if(!url){url=URL.createObjectURL(blob);noteURLCache[p.id]=url}return {id:p.id,name:p.name,type:p.type,blob:blob,url:url,owned:false}}).catch(function(){return null})})).then(function(items){if(session!==noteSession)return;notePending=items.filter(function(p){return !!p});if(notePending.length!==n.photos.length)$('#noteStatus').textContent='有原照片读取失败；保存后，缺失照片将从这条手记移除。'}).finally(function(){if(session===noteSession){noteBusy=0;paintPending()}})}
+}
+function saveNoteFromForm(){
+ var form=$('#noteForm');if(noteBusy||noteSaving||!form.reportValidity())return;var id=$('#noteId').value,text=$('#noteText').value.trim();if(!text){$('#noteText').focus();return}
+ var notes=readNotes(),old=id?notes.filter(function(n){return n.id===id})[0]:null,pending=notePending.slice(),session=noteSession,ed=$('#noteEditor');noteSaving=true;paintPending();$('#noteStatus').textContent='正在保存文字与照片…';
+ Promise.all(pending.map(photoPut)).then(function(){var now=Date.now(),n={id:id||uid('n'),date:$('#noteDate').value||todayLocal(),place:$('#notePlace').value.trim(),tripId:$('#noteTrip').value,text:text,createdAt:old?old.createdAt:now,updatedAt:now,photos:pending.map(function(p){return {id:p.id,name:p.name,type:p.type}})};if(old)notes[notes.indexOf(old)]=n;else notes.push(n);if(!writeNotes(notes))throw new Error('metadata');var keep={};pending.forEach(function(p){keep[p.id]=1});if(old)(old.photos||[]).forEach(function(p){if(!keep[p.id]){photoDelete(p.id);if(noteURLCache[p.id]){URL.revokeObjectURL(noteURLCache[p.id]);delete noteURLCache[p.id]}}});noteSaving=false;if(ed.open)ed.close();refreshLocalSurfaces(true);toast(old?'修改已保存':'已保存到我的手记')}).catch(function(){noteSaving=false;if(session===noteSession&&ed.open){paintPending();$('#noteStatus').textContent='保存失败。请减少照片或先导出备份后再试。'}else toast('保存失败，请导出备份后再试')})
+}
+function downloadBlob(blob,name){var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},1500)}
+function blobDataURL(blob){return new Promise(function(resolve,reject){var r=new FileReader();r.onload=function(){resolve(r.result)};r.onerror=reject;r.readAsDataURL(blob)})}
+async function exportNotes(kind){var notes=sortedNotes();if(!notes.length){toast('还没有可以导出的手记');return}if(kind==='md'){var md='# 我的旅行手记\n\n导出于 '+todayLocal()+'\n\n';notes.forEach(function(n){var t=noteTrip(n);md+='## '+(n.date||'')+(n.place?' · '+n.place:'')+'\n\n'+(n.text||'')+'\n\n'+(t?'关联旅行：'+t.title+'\n\n':'')+((n.photos||[]).length?'照片：'+n.photos.length+' 张（照片请见 JSON 完整备份）\n\n':'')+'---\n\n'});downloadBlob(new Blob([md],{type:'text/markdown;charset=utf-8'}),'my-travel-notes-'+todayLocal()+'.md');toast('文字已导出');return}
+ try{toast('正在打包文字与照片…');var out=[];for(var i=0;i<notes.length;i++){var n=notes[i],copy={id:n.id,date:n.date,place:n.place,tripId:n.tripId,text:n.text,createdAt:n.createdAt,updatedAt:n.updatedAt,photos:[]};for(var j=0;j<(n.photos||[]).length;j++){var p=n.photos[j],blob=await photoGet(p.id);if(blob)copy.photos.push({name:p.name,type:p.type,data:await blobDataURL(blob)})}out.push(copy)}downloadBlob(new Blob([JSON.stringify({kind:'our-footprints.local-notes',version:1,exportedAt:new Date().toISOString(),notes:out},null,2)],{type:'application/json'}),'my-travel-notes-'+todayLocal()+'.json');toast('完整备份已导出')}catch(e){toast('备份失败，请确认照片仍在此浏览器中')}
+}
+async function importNoteFile(file){if(!file)return;try{var data=JSON.parse(await file.text());if(data.kind!=='our-footprints.local-notes'||!Array.isArray(data.notes))throw new Error('format');if(data.notes.length>500)throw new Error('too many');var imported=[];for(var i=0;i<data.notes.length;i++){var raw=data.notes[i],n={id:uid('n'),date:/^\d{4}-\d{2}-\d{2}$/.test(raw.date||'')?raw.date:todayLocal(),place:String(raw.place||'').slice(0,80),tripId:BYID[raw.tripId]?raw.tripId:'',text:String(raw.text||'').slice(0,4000),createdAt:+raw.createdAt||Date.now(),updatedAt:Date.now(),photos:[]};if(!n.text&&!n.place)continue;var ps=Array.isArray(raw.photos)?raw.photos.slice(0,3):[];for(var j=0;j<ps.length;j++){var p=ps[j];if(!p.data||!/^data:image\//.test(p.data))continue;var blob=await (await fetch(p.data)).blob(),rec={id:uid('p'),name:String(p.name||'photo.jpg').slice(0,120),type:blob.type,blob:blob};await photoPut(rec);n.photos.push({id:rec.id,name:rec.name,type:rec.type})}imported.push(n)}var all=readNotes().concat(imported);if(!writeNotes(all))throw new Error('storage');refreshLocalSurfaces(true);toast('已导入 '+imported.length+' 条手记')}catch(e){toast('导入失败：请选择由本网站导出的完整备份')}}
+function initToolkit(){
+ var form=$('#noteForm'),ed=$('#noteEditor'),file=$('#notePhotos'),imp=$('#noteImportFile');if(!form||!ed)return;
+ form.addEventListener('submit',function(e){e.preventDefault();saveNoteFromForm()});
+ file.addEventListener('change',async function(){if(noteSaving)return;var files=Array.from(file.files||[]),session=noteSession;file.value='';for(var i=0;i<files.length;i++){if(session!==noteSession||!ed.open)return;if(notePending.length>=3){toast('每条手记最多 3 张照片');break}noteBusy++;paintPending();$('#noteStatus').textContent='正在处理照片…';try{var p=await shrinkPhoto(files[i]);p.url=URL.createObjectURL(p.blob);p.owned=true;if(session!==noteSession||!ed.open){URL.revokeObjectURL(p.url);return}notePending.push(p);$('#noteStatus').textContent=''}catch(e){if(session===noteSession)$('#noteStatus').textContent='有一张照片无法读取，请换 JPG、PNG 或 WebP。'}finally{if(session===noteSession){noteBusy=Math.max(0,noteBusy-1);paintPending()}}}});
+ $('#noteDelete').addEventListener('click',function(){if(noteBusy||noteSaving)return;var id=$('#noteId').value,n=readNotes().filter(function(x){return x.id===id})[0];if(!n||!window.confirm('确定删除这条手记吗？照片也会一起删除。'))return;if(!writeNotes(readNotes().filter(function(x){return x.id!==id})))return;ed.close();(n.photos||[]).forEach(function(p){photoDelete(p.id);if(noteURLCache[p.id]){URL.revokeObjectURL(noteURLCache[p.id]);delete noteURLCache[p.id]}});refreshLocalSurfaces(true);toast('手记已删除')});
+ ed.addEventListener('cancel',function(e){if(noteSaving)e.preventDefault()});ed.addEventListener('close',function(){noteSession++;noteBusy=0;noteSaving=false;clearPending()});ed.addEventListener('click',function(e){if(e.target!==ed||noteSaving)return;var r=ed.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)ed.close()});
+ imp.addEventListener('change',function(){var f=imp.files&&imp.files[0];imp.value='';if(f)toast('正在导入备份…');importNoteFile(f)});
+ document.addEventListener('click',function(e){var b=e.target.closest('[data-note-new]');if(b){e.preventDefault();closeSheet();openNoteEditor('',{trip:b.getAttribute('data-trip')||(curRoute&&curRoute.v==='trip'?curRoute.id:''),place:b.getAttribute('data-place')||''});return}b=e.target.closest('[data-note-edit]');if(b){e.preventDefault();openNoteEditor(b.getAttribute('data-note-edit'));return}b=e.target.closest('[data-fav]');if(b){e.preventDefault();toggleFav(b.getAttribute('data-fav'));return}b=e.target.closest('[data-note-cancel]');if(b){e.preventDefault();if(!noteSaving)ed.close();return}b=e.target.closest('[data-note-remove-photo]');if(b){e.preventDefault();if(noteBusy||noteSaving)return;var id=b.getAttribute('data-note-remove-photo'),p=notePending.filter(function(x){return x.id===id})[0];if(p&&p.owned)URL.revokeObjectURL(p.url);notePending=notePending.filter(function(x){return x.id!==id});paintPending();return}b=e.target.closest('[data-note-export]');if(b){e.preventDefault();exportNotes(b.getAttribute('data-note-export'));return}b=e.target.closest('[data-note-import]');if(b){e.preventDefault();imp.click();return}b=e.target.closest('[data-note-photo]');if(b){e.preventDefault();notePhotoURL(b.getAttribute('data-note-photo')).then(function(u){openLB([{p:{src:u},a:b.getAttribute('data-note-place')||'我的手记',b:''}],0)}).catch(function(){toast('照片读取失败')})}})
+}
+
 /* ---------- router ---------- */
-var homeY=0,idxY=0,curRoute=null,navJump=false,lastTripKey='fp-last-trip-v1',resumeAfterRoute=null,progressSaveTimer=0;
+var homeY=0,idxY=0,curRoute=null,navJump=false,lastTripKey='fp-last-trip-v1',resumeAfterRoute=null,progressSaveTimer=0,routeRequest=0;
 function readTripProgress(){try{return JSON.parse(localStorage.getItem(lastTripKey)||'null')}catch(e){return null}}
 function saveTripProgress(){if(!curRoute||curRoute.v!=='trip'||scrollY<80)return;var r={id:curRoute.id,y:Math.round(scrollY),label:'继续这段旅行'};
  var cards=$$('.itin-d');for(var i=0;i<cards.length;i++){if(cards[i].getBoundingClientRect().top<innerHeight*.55){var cue=cards[i].querySelector('h3')||cards[i].querySelector('.itin-k');r.label=cue?cue.textContent:'继续这段旅行'}}
  try{localStorage.setItem(lastTripKey,JSON.stringify(r))}catch(e){}
 }
 function refreshResume(){var b=$('#resumeJourney');if(!b)return;var off=false;try{off=sessionStorage.getItem('fp-resume-hide')==='1'}catch(e){}var p=readTripProgress(),t=p&&BYID[p.id],show=!!(t&&curRoute&&curRoute.v==='home'&&!off);b.hidden=!show;if(t){var tx=$('.rj-t',b);if(tx)tx.textContent='继续上次 · '+t.title+(p.label&&p.label!=='继续这段旅行'?' · '+p.label:'')}if(show)placeResume()}
-function placeResume(){var b=$('#resumeJourney');if(!b||b.hidden)return;var hero=document.querySelector('.hero'),foot=document.querySelector('.foot'),onHero=hero&&hero.getBoundingClientRect().bottom>72,onFoot=foot&&foot.getBoundingClientRect().top<innerHeight-8;b.classList.toggle('park',!!(onHero||onFoot));if(onHero||onFoot){b.style.bottom='';return}var lift=16;var br=b.getBoundingClientRect();$$('.rthumb,.ctile .ci,.ag h4').forEach(function(el){var r=el.getBoundingClientRect();if(br.right<r.left||br.left>r.right||br.bottom<r.top||br.top>r.bottom)return;var need=Math.round(innerHeight-r.top+10);if(need>lift&&need<innerHeight*.55)lift=need});b.style.bottom='calc('+lift+'px + env(safe-area-inset-bottom))'}
+function placeResume(){var b=$('#resumeJourney');if(!b||b.hidden)return;var hero=document.querySelector('.hero'),foot=document.querySelector('.foot'),hub=$('#homeHub'),hr=hub&&hub.getBoundingClientRect(),atHub=hr&&hr.top<innerHeight-90&&hr.bottom>100;b.classList.toggle('at-hub',!!atHub);if(atHub){b.style.bottom='';return}var onHero=hero&&hero.getBoundingClientRect().bottom>72,onFoot=foot&&foot.getBoundingClientRect().top<innerHeight-8;b.classList.toggle('park',!!(onHero||onFoot));if(onHero||onFoot){b.style.bottom='';return}var lift=16;var br=b.getBoundingClientRect();$$('.rthumb,.ctile .ci,.ag h4').forEach(function(el){var r=el.getBoundingClientRect();if(br.right<r.left||br.left>r.right||br.bottom<r.top||br.top>r.bottom)return;var need=Math.round(innerHeight-r.top+10);if(need>lift&&need<innerHeight*.55)lift=need});b.style.bottom='calc('+lift+'px + env(safe-area-inset-bottom))'}
 function placeQuicknav(){var nav=document.querySelector('.trip-quicknav'),foot=document.querySelector('.dfoot');if(!nav)return;if(!foot){nav.classList.remove('away');return}nav.classList.toggle('away',foot.getBoundingClientRect().top<72)}
 var ALIAS={again:'again',places:'again',archive:'archive',countries:'archive',globe:'globe',earth:'globe',intro:'globe'};
-function parse(){var h=location.hash.replace(/^#\/?/,'');if(/^trips(\?|$)/.test(h))return {v:'trips'};if(/^map(\?|$)/.test(h))return {v:'map'};var m=h.match(/^trip\/([^\/?]+)(?:\/(\d+))?/);if(m){var tid=decodeURIComponent(m[1]);if(tid==='china')tid='china-diary';return {v:'trip',id:tid,day:m[2]?+m[2]:0}}
+function parse(){var h=location.hash.replace(/^#\/?/,'');if(/^trips(\?|$)/.test(h))return {v:'trips'};if(/^map(\?|$)/.test(h))return {v:'map'};if(/^notes(\?|$)/.test(h))return {v:'notes'};var m=h.match(/^trip\/([^\/?]+)(?:\/(\d+))?/);if(m){var tid=decodeURIComponent(m[1]);if(tid==='china')tid='china-diary';return {v:'trip',id:tid,day:m[2]?+m[2]:0}}
  var c=h.match(/^country\/([^?]+)/);if(c){var nm;try{nm=decodeURIComponent(c[1])}catch(e){nm=c[1]}return {v:'country',id:nm}}
  if(/^china/.test(h)||/^trip\/china(\/|$)/.test(h))return {v:'trip',id:'china-diary'};var an=h&&!/^trip\//.test(h)?h:'';if(an&&ALIAS[an])an=ALIAS[an];return {v:'home',anchor:an}}
-function cleanup(){routeGen++;if($('#lb').classList.contains('open'))closeLB();homeIO.forEach(function(o){o.disconnect()});homeIO=[];dIO.forEach(function(o){o.disconnect()});dIO=[];
+function cleanup(){routeGen++;if($('#lb').classList.contains('open'))closeLB();var ne=$('#noteEditor');if(ne&&ne.open)ne.close();homeIO.forEach(function(o){o.disconnect()});homeIO=[];dIO.forEach(function(o){o.disconnect()});dIO=[];
  [ovMap,dMap].concat(homeMaps).forEach(function(m){if(m&&m.destroy)try{m.destroy()}catch(e){}});
- if(globeCtl){globeCtl.destroy();globeCtl=null}homeMaps=[];ovMap=null;dMap=null;actTrip=null;closeSheet()}
+ if(globeCtl){globeCtl.destroy();globeCtl=null}homeMaps=[];ovMap=null;dMap=null;actTrip=null;closeSheet();
+ $('#dtitle').textContent='';$('#top').classList.remove('show-title');$('.back').setAttribute('href','#/trips');$('#dprev').setAttribute('href','#/');$('#dnext').setAttribute('href','#/')}
 function errHTML(){return '<section class="miss"><p>这一页加载出了点问题。</p><a href="#/">回到首页'+ARROW+'</a></section>'}
 // old trip ids and unknown routes: old ids open their new trip, anything else goes home (replaceState, never the not-found page)
 var TRIP_ALIAS={'2019-korea':'2026-korea','2026-seoul':'2026-korea','edinburgh-again':'','china':'china-diary'};
@@ -2989,34 +3656,37 @@ function fixRoute(r){var to=null;
  else if(r.v==='country'&&!countryIndex().by[r.id])to='#/';
  else if(r.v==='home'&&!knownAnchor(r.anchor))to='#/';
  if(to==null)return r;history.replaceState(null,'',location.pathname+location.search+to);return parse()}
+function syncDock(r){$$('[data-dock]').forEach(function(a){var k=a.getAttribute('data-dock'),on=(r.v===k)||(r.v==='trip'&&k==='trips')||(r.v==='country'&&k==='trips');a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 function route(first){
- var r=fixRoute(parse()),view=$('#view');
+ var request=++routeRequest,r=fixRoute(parse()),view=$('#view');
  if(curRoute&&curRoute.v==='home'&&r.v==='home'&&!r.anchor&&!location.hash.replace(/^#\/?/,'')){window.scrollTo(0,0)}
  if(curRoute&&curRoute.v==='home'&&r.v!=='home')homeY=scrollY;
  if(curRoute&&curRoute.v==='trips'&&r.v!=='trips')idxY=scrollY;
  if(curRoute&&r.v==='home'&&curRoute.v==='home'){if(r.anchor)scrollToId(r.anchor);return}
  var jump=navJump;navJump=false;
- var go=function(){cleanup();
-  document.body.classList.toggle('is-detail',r.v!=='home'&&r.v!=='trips'&&r.v!=='map');
+ var go=function(){if(request!==routeRequest)return;cleanup();
+  document.body.classList.toggle('is-detail',r.v==='trip'||r.v==='country');
   document.body.classList.toggle('is-index',r.v==='trips');
   document.body.classList.toggle('is-map',r.v==='map');
+  document.body.classList.toggle('is-notes',r.v==='notes');
   try{
    if(r.v==='trip'){renderDetail(view,r.id);window.scrollTo(0,0);document.title=(BYID[r.id]?BYID[r.id].title+' · ':'')+'旅行日志';if(r.id==='china-diary'){var cq=chinaNorm(fpRead());if(cq.city||cq.p)document.title=(cq.city||cq.p)+' · '+document.title}}
    else if(r.v==='country'){renderCountry(view,r.id);window.scrollTo(0,0);document.title=r.id+' · 旅行日志'}
    else if(r.v==='map'){renderFootprint(view);document.title='足迹 · 旅行日志';window.scrollTo(0,0)}
    else if(r.v==='trips'){renderIndex(view);document.title='全部旅行 · 旅行日志';window.scrollTo(0,curRoute&&(curRoute.v==='trip'||curRoute.v==='country')?idxY:0)}
+   else if(r.v==='notes'){renderNotebook(view);document.title='我的手记 · 旅行日志';window.scrollTo(0,0)}
    else{renderHome(view);document.title='旅行日志';
     if(r.anchor&&!document.getElementById(r.anchor)){cleanup();view.innerHTML=missHTML();document.body.classList.add('is-detail');window.scrollTo(0,0)}
     else if(r.anchor&&(jump||!curRoute||curRoute.v==='home'||!homeY)){var an=r.anchor;requestAnimationFrame(function(){scrollToId(an,true)})}
     else window.scrollTo(0,curRoute&&curRoute.v!=='home'?homeY:0)}
   }catch(err){console.error(err);try{cleanup()}catch(_){}view.innerHTML=errHTML()}
-  curRoute=r;onScroll();refreshResume();
+  curRoute=r;syncDock(r);onScroll();refreshResume();
   if(resumeAfterRoute&&r.v==='trip'&&resumeAfterRoute.id===r.id){var saved=resumeAfterRoute;resumeAfterRoute=null;requestAnimationFrame(function(){window.scrollTo({top:saved.y,behavior:'auto'});onScroll()})}
   if(MU.on&&MU.a)fadeTo(musicTarget(),1500);
-  requestAnimationFrame(function(){view.classList.remove('out')})};
+  view.classList.remove('out')};
  if(first||RM){go()}else{view.classList.add('out');setTimeout(go,300)}
 }
-function scrollToId(id,instant,sec){id=ALIAS[id]||id;var el=document.getElementById(id);if(!el)return;
+function scrollToId(id,instant,sec){id=ALIAS[id]||id;var el=document.getElementById(id);if(!el)return;var details=el.tagName==='DETAILS'?el:el.closest('details');while(details){details.open=true;details=details.parentElement?details.parentElement.closest('details'):null}
  var off=id==='intro'?0:(id==='met'?innerHeight*.3:40);function tgt(){return el.getBoundingClientRect().top+scrollY-off}
  var y=tgt(),far=Math.abs(y-scrollY)>1.2*innerHeight,v=$('#view');
  if(RM||instant||far){
@@ -3035,13 +3705,14 @@ var ticking=false;
 function onScroll(){
  if(ticking)return;ticking=true;
  requestAnimationFrame(function(){
-  ticking=false;var y=scrollY,H=document.documentElement.scrollHeight-innerHeight;
+  ticking=false;var y=scrollY,H=document.documentElement.scrollHeight-innerHeight,body=document.body;
   $('#progress').style.transform='scaleX('+(H>0?y/H:0)+')';
-  var top=$('#top');top.classList.toggle('solid',y>innerHeight*0.45||document.body.classList.contains('is-detail')||document.body.classList.contains('is-index')||document.body.classList.contains('is-map'));
-  top.classList.toggle('show-title',document.body.classList.contains('is-detail')&&y>innerHeight*0.7);
-  if(document.body.classList.contains('is-index')){$$('.nav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#/trips')})}
-  else if(document.body.classList.contains('is-map')){$$('.nav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('data-sec')==='map')})}
-  if(!document.body.classList.contains('is-detail')&&!document.body.classList.contains('is-index')&&!document.body.classList.contains('is-map')){var secs=['globe','y2026','y2025','y2024','again','archive'],on='';secs.forEach(function(s){var el=document.getElementById(s);if(el&&el.getBoundingClientRect().top<innerHeight*.5)on=s});$$('.nav a').forEach(function(a){var k=a.getAttribute('data-sec');a.classList.toggle('on',k===on||(k==='trips'&&/^y/.test(on)))})}
+  var top=$('#top');top.classList.toggle('solid',y>innerHeight*0.45||body.classList.contains('is-detail')||body.classList.contains('is-index')||body.classList.contains('is-map')||body.classList.contains('is-notes'));
+  top.classList.toggle('show-title',body.classList.contains('is-detail')&&y>innerHeight*0.7);
+  if(body.classList.contains('is-index')){$$('.nav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#/trips')})}
+  else if(body.classList.contains('is-map')){$$('.nav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('data-sec')==='map')})}
+  else if(body.classList.contains('is-notes')){$$('.nav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#/notes')})}
+  if(!body.classList.contains('is-detail')&&!body.classList.contains('is-index')&&!body.classList.contains('is-map')&&!body.classList.contains('is-notes')){var secs=['globe','y2026','y2025','y2024','again','archive'],on='';secs.forEach(function(s){var el=document.getElementById(s);if(el&&el.getBoundingClientRect().top<innerHeight*.5)on=s});$$('.nav a').forEach(function(a){var k=a.getAttribute('data-sec');a.classList.toggle('on',k===on||(k==='trips'&&/^y/.test(on)))})}
   if(curRoute&&curRoute.v==='trip'){clearTimeout(progressSaveTimer);progressSaveTimer=setTimeout(saveTripProgress,450);placeQuicknav()}
   if(curRoute&&curRoute.v==='home')placeResume()
  });
@@ -3066,25 +3737,26 @@ function init(){
  var q=new URLSearchParams(location.search),storyURL=q.get('story')||'data/trips-story.json';
  Promise.all([J('public/data/trips.json'),J('public/data/places.json'),J(storyURL).catch(function(){return {trips:[]}}),J('public/v9/world.topo.json').then(function(t){return topojson.feature(t,t.objects.c)}),null]).then(function(r){
   WORLD=prepGeo(r[3]);build(r[0],r[1],r[2]);
-  initLB();initMusic();initShare();
+  initLB();initMusic();initShare();initToolkit();initTripManager();
   window.addEventListener('hashchange',function(){try{route(false)}catch(err){console.error(err);$('#view').innerHTML=errHTML()}});
   window.addEventListener('error',function(e){console.error('[fp]',e.message)});
   window.addEventListener('scroll',onScroll,{passive:true});
   var scrC=0,de=document.documentElement;window.addEventListener('scroll',function(){if(!scrC)de.classList.add('scr');clearTimeout(scrC);scrC=setTimeout(function(){scrC=0;de.classList.remove('scr')},160)},{passive:true});
-  var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){[ovMap,dMap].concat(homeMaps).forEach(function(m){if(m&&m.el.clientWidth)m.resize()});if(globeCtl)globeCtl.resize()},200)});
+  var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){[ovMap,dMap].concat(homeMaps).forEach(function(m){if(m&&m.el.clientWidth&&typeof m.resize==='function')m.resize()});if(globeCtl&&typeof globeCtl.resize==='function')globeCtl.resize()},200)});
   var tsEl=$('#tripSearch');if(tsEl)tsEl.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();var v=tsEl.value.trim();location.hash='#/trips'+(v?'?q='+encodeURIComponent(v):'')}});
   document.addEventListener('click',function(e){var st=e.target.closest('#searchToggle');if(st){e.preventDefault();var panel=$('#tripSearchPanel'),open=st.getAttribute('aria-expanded')==='true';st.setAttribute('aria-expanded',String(!open));panel.classList.toggle('open',!open);panel.setAttribute('aria-hidden',String(open));if(!open)$('#tripSearch').focus();return}var r=e.target.closest('[data-rand]');if(r){e.preventDefault();randomDay();return}var s=e.target.closest('[data-scroll]');if(s){e.preventDefault();scrollToId(s.getAttribute('data-scroll'))}
-   var tripTarget=e.target.closest('[data-trip-target]');if(tripTarget){e.preventDefault();var anchor=$('#'+tripTarget.getAttribute('data-trip-target'));if(anchor)anchor.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});return}
+   var tripTarget=e.target.closest('[data-trip-target]');if(tripTarget){e.preventDefault();var anchor=$('#'+tripTarget.getAttribute('data-trip-target'));if(anchor){if(anchor.tagName==='DETAILS')anchor.open=true;anchor.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}return}
    var resume=e.target.closest('#resumeJourney');if(resume){e.preventDefault();if(e.target.closest('[data-resume-dismiss]')){try{sessionStorage.setItem('fp-resume-hide','1')}catch(err){}resume.hidden=true;return}var p=readTripProgress();if(p&&BYID[p.id]){if(curRoute&&curRoute.v==='trip'&&curRoute.id===p.id)window.scrollTo({top:p.y,behavior:RM?'auto':'smooth'});else{resumeAfterRoute=p;location.hash='#/trip/'+p.id}}return}
    var mb=e.target.closest('#menub');if(mb){e.preventDefault();$('#sheet').classList.contains('open')?closeSheet():openSheet();return}
    var a=e.target.closest('a[data-sec]');if(a){e.preventDefault();closeSheet();var sec=a.getAttribute('data-sec');if(sec==='map'){location.hash='#/map';return}if(parse().v!=='home'){navJump=true;if(location.hash==='#/'+sec){route(false)}else location.hash='#/'+sec}else scrollToId(sec,false,sec);return}
    if($('#sheet').classList.contains('open')&&!e.target.closest('#sheet'))closeSheet()});
-  document.addEventListener('keydown',function(e){if(e.metaKey||e.ctrlKey||e.altKey)return;var lb=$('#lb').classList.contains('open');if(e.key==='Escape'&&$('#sheet').classList.contains('open')){closeSheet();return}
-   if(lb){if(e.key==='Escape')closeLB();else if(e.key==='ArrowRight')lbStep(1);else if(e.key==='ArrowLeft')lbStep(-1);return}
+  document.addEventListener('keydown',function(e){if(e.metaKey||e.ctrlKey||e.altKey)return;if($('#noteEditor').open||$('#tripManager').open)return;var lb=$('#lb').classList.contains('open');if(e.key==='Escape'&&$('#sheet').classList.contains('open')){closeSheet();return}
+   if(lb){if(e.key==='Tab'){var f=$$('#lb button'),first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}else if(e.key==='Escape')closeLB();else if(e.key==='ArrowRight'){e.preventDefault();lbStep(1)}else if(e.key==='ArrowLeft'){e.preventDefault();lbStep(-1)}return}
    var typing=e.target&&e.target.closest&&e.target.closest('input,textarea,select');
    if(e.key==='/'&&!typing&&!document.body.classList.contains('is-detail')){e.preventDefault();if(curRoute&&curRoute.v==='trips')focusIndexSearch();else location.hash='#/trips?focus=1';return}
    if(document.body.classList.contains('is-detail')){if(e.key==='Escape'){location.hash='#/'}else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var nx=$(e.key==='ArrowRight'?'#dnext':'#dprev');if(nx)location.hash=nx.getAttribute('href')}}});
   try{route(true)}catch(err){console.error(err);$('#view').innerHTML=errHTML()}
+  fpLoadCloudTrips().then(function(changed){if(changed)route(false)}).catch(function(e){console.warn('[fp cloud]',e.message||e)});
   setTimeout(function(){$('#veil').classList.add('gone')},60);
   var idleGeo=function(){if(parse().v==='home')loadDetail();else loadDetailHi()};if('requestIdleCallback' in window)requestIdleCallback(idleGeo);else setTimeout(idleGeo,1500);
  }).catch(function(err){console.error(err);$('#view').innerHTML='<div style="padding:30vh 8vw;color:#8C8378;letter-spacing:.2em">加载失败，请刷新一下。</div>';$('#veil').classList.add('gone')});

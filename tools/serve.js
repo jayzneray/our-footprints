@@ -2,7 +2,10 @@
 // ROOT defaults to the repository root (parent of tools/). Override with ROOT=... or SITE_ROOT=...
 const http = require('http'), fs = require('fs'), path = require('path'), zlib = require('zlib');
 const ROOT = path.resolve(process.env.ROOT || process.env.SITE_ROOT || path.join(__dirname, '..'));
-const PORT = +process.env.PORT || 8809;
+const argv = process.argv.slice(2);
+function arg(name) { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1] : ''; }
+const PORT = +arg('--port') || +process.env.PORT || 8809;
+const HOST = arg('--host') || process.env.HOST || '127.0.0.1';
 const T = {'.html':'text/html; charset=utf-8','.js':'application/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png','.woff2':'font/woff2','.woff':'font/woff','.mp3':'audio/mpeg','.md':'text/plain; charset=utf-8'};
 http.createServer((q, r) => {
   let u = decodeURIComponent(q.url.split('?')[0]);
@@ -35,4 +38,4 @@ http.createServer((q, r) => {
       fs.createReadStream(f).pipe(r);
     }
   });
-}).listen(PORT, () => console.log('serving', PORT, 'root', ROOT));
+}).listen(PORT, HOST, () => console.log('serving', 'http://' + HOST + ':' + PORT + '/', 'root', ROOT));

@@ -1,0 +1,33 @@
+{
+  "pages": [
+    "pages/trips/index",
+    "pages/atlas/index",
+    "pages/notes/index",
+    "pages/trip/detail",
+    "pages/trip/editor",
+    "pages/settings/index",
+    "pages/atlas/country",
+    "pages/notes/editor"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#171410",
+    "navigationBarTitleText": "我们的足迹",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#171410",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#a99f91",
+    "selectedColor": "#d7b982",
+    "backgroundColor": "#1d1914",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/trips/index", "text": "旅行" },
+      { "pagePath": "pages/atlas/index", "text": "足迹" },
+      { "pagePath": "pages/notes/index", "text": "手记" }
+    ]
+  },
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,30 @@
+.notes-page { padding-top: 28rpx; }
+.notes-heading { display: flex; align-items: center; justify-content: space-between; padding: 4rpx 0 28rpx; }
+.notes-title { font-size: 40rpx; font-weight: 600; }
+.notes-actions { display: flex; align-items: center; gap: 12rpx; }
+.notes-actions button { min-width: 72rpx; min-height: 60rpx; padding: 0 12rpx; color: #a99f91; font-size: 24rpx; }
+.notes-actions .notes-create { color: #d7b982; }
+.backup-panel { margin-bottom: 18rpx; padding: 16rpx; border: 1rpx solid #352e26; border-radius: 16rpx; background: #1d1915; }
+.backup-buttons { display: flex; gap: 10rpx; }
+.backup-buttons button { flex: 1; min-height: 72rpx; padding: 0 8rpx; border-radius: 12rpx; font-size: 22rpx; }
+.notes-search { margin-top: 0; }
+.notes-scopes { display: flex; margin: 18rpx 0 4rpx; padding: 4rpx; border-radius: 14rpx; background: #211c17; }
+.notes-scopes button { flex: 1; min-width: 0; min-height: 64rpx; border-radius: 11rpx; color: #9f9588; font-size: 24rpx; text-align: center; }
+.notes-scopes button.active { background: #d7b982; color: #211a12; }
+.notes-error { margin-top: 24rpx; padding: 20rpx; border-radius: 14rpx; background: #3a2921; color: #efb4a7; font-size: 23rpx; }
+.notes-list { margin-top: 20rpx; }
+.note-card { margin-bottom: 18rpx; overflow: hidden; border: 1rpx solid #352e26; border-radius: 18rpx; background: #1d1915; }
+.note-main { display: block; width: 100%; padding: 24rpx; text-align: left; }
+.note-meta { display: flex; align-items: center; gap: 16rpx; color: #a99f91; font-size: 21rpx; }
+.note-meta text + text::before { margin-right: 16rpx; content: "·"; }
+.note-meta .note-edit { margin-left: auto; color: #d7b982; }
+.note-meta .note-edit::before { display: none; }
+.note-text { display: -webkit-box; overflow: hidden; margin-top: 16rpx; color: #e4dcd0; font-size: 28rpx; line-height: 1.8; white-space: pre-wrap; -webkit-box-orient: vertical; -webkit-line-clamp: 6; }
+.note-trip-label { margin-top: 16rpx; color: #d7b982; font-size: 22rpx; }
+.note-photos { display: flex; gap: 8rpx; padding: 0 24rpx 22rpx; }
+.note-photos button { flex: 1; height: 190rpx; overflow: hidden; border-radius: 12rpx; background: #30291f; }
+.note-photos image { width: 100%; height: 100%; }
+.note-photos button > view { display: flex; align-items: center; justify-content: center; height: 100%; color: #a99f91; font-size: 20rpx; }
+.note-open-trip { display: block; width: 100%; padding: 18rpx 24rpx; border-top: 1rpx solid #352e26; color: #d7b982; font-size: 23rpx; text-align: left; }
+.notes-empty { padding-top: 120rpx; }
+.notes-empty .primary-button { width: 280rpx; margin: 30rpx auto 0; }

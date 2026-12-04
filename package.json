@@ -1,0 +1,10 @@
+{
+  "name": "our-footprints",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A personal travel atlas and local-first journal.",
+  "scripts": {
+    "dev": "node tools/serve.js",
+    "build": "python3 build.py"
+  }
+}

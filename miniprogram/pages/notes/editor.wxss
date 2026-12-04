@@ -1,0 +1,26 @@
+.note-editor-page { padding-top: 34rpx; }
+.editor-intro { padding: 12rpx 4rpx 36rpx; }
+.editor-intro .display-title { font-size: 43rpx; }
+.form-section { margin-top: 22rpx; padding: 28rpx; border: 1rpx solid #40372d; border-radius: 20rpx; background: #1d1914; }
+.form-label { margin-bottom: 14rpx; color: #d7b982; font-size: 23rpx; }
+.form-section .form-label:not(:first-child) { margin-top: 28rpx; }
+.date-picker, .trip-picker { display: flex; align-items: center; justify-content: space-between; min-height: 84rpx; padding: 0 22rpx; border: 1rpx solid #4b4135; border-radius: 14rpx; background: #26211b; font-size: 27rpx; }
+.date-picker text, .trip-picker text:last-child { color: #a99f91; font-size: 22rpx; }
+.trip-picker text:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.text-input { height: 84rpx; padding: 0 22rpx; border: 1rpx solid #4b4135; border-radius: 14rpx; background: #26211b; color: #f5f0e8; font-size: 27rpx; }
+.writing-section .form-label { margin-top: 0; }
+.note-textarea { width: 100%; min-height: 320rpx; padding: 22rpx; border: 1rpx solid #4b4135; border-radius: 14rpx; background: #26211b; color: #f5f0e8; font-size: 28rpx; line-height: 1.9; }
+.photo-form-heading { display: flex; justify-content: space-between; }
+.photo-form-heading > text { color: #a99f91; font-size: 22rpx; }
+.editor-photos { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14rpx; }
+.editor-photo { position: relative; height: 210rpx; overflow: hidden; border-radius: 14rpx; background: #30291f; }
+.editor-photo > button:first-child { width: 100%; height: 100%; }
+.editor-photo image { width: 100%; height: 100%; }
+.editor-photo > button:first-child > view { display: flex; align-items: center; justify-content: center; height: 100%; color: #a99f91; font-size: 19rpx; }
+.remove-photo { position: absolute; top: 8rpx; right: 8rpx; width: 48rpx; height: 48rpx; border-radius: 50%; background: rgba(23,20,16,.85); color: #f5f0e8; font-size: 30rpx; line-height: 48rpx; }
+.add-photo { display: flex; height: 210rpx; flex-direction: column; align-items: center; justify-content: center; border: 1rpx dashed #6c593b; border-radius: 14rpx; color: #d7b982; }
+.add-photo > text { font-size: 42rpx; }
+.add-photo small { margin-top: 8rpx; color: #a99f91; font-size: 20rpx; }
+.save-note { margin-top: 30rpx; }
+.delete-note { margin-top: 16rpx; }
+.editor-privacy { margin-top: 24rpx; text-align: center; }

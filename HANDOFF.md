@@ -4,10 +4,10 @@
 
 - 仓库：https://github.com/jayzneray/our-footprints
 - 正式站（GitHub Pages）：https://jayzneray.github.io/our-footprints/
-- 正式首页 = 仓库根 `index.html`（生成物）。当前版本：文件 296709 字节，sha256 `748bf70d53b4895f0931e221e9acb433a581958c0e1bb8aa4236db477255908d`（`python3 build.py` 打印字符数 291842）。
+- 正式首页 = 仓库根 `index.html`（生成物）。当前版本：文件 386367 字节，sha256 `4158dc1005744061e679dd2524aed69dedd5e9c69cada7e80d0dfbf4da61b166`（`python3 build.py` 打印字符数 378314）。
 - 不写死 commit hash：提交本身会让 hash 变化，写死必然过时。用 `git log -1` 查当前 HEAD。另有 WorkBuddy 分享链接渠道，见第 9 节。
 
-规则摘要见 [AGENTS.md](AGENTS.md)。**接手前先读第 9 节「接手状态快照」。**
+规则摘要见 [AGENTS.md](AGENTS.md)。**接手先读第 9 节「接手状态快照」；改小程序、统一相册或云同步时必须继续读第 11 节，当前边界以第 11 节为准。**
 
 ## 1. 已测与未测
 
@@ -17,11 +17,12 @@
 - 桌面视觉复验：「去见她之前」地图在 1320×743 已画出国家轮廓、格拉斯哥—爱丁堡路线和地名；双列大照片；高地行程 7 段路线正常。
 - 正式 Pages 已 success；2026-11-24 11:28（Asia/Shanghai）线上浏览器抽检通过，26 张主图 HTTP 200。
 - **2026-11-24 / 12-02 补测**：390 宽手机视口已验——首尔城市图点/标签可读、OSM 署名完整换行（旧版被裁成 `contribut`）、索引筛选条不吸顶遮挡；桌面索引页、详情页、地图联动、缩放/复位/重播均通过，控制台 0 报错。逐页清单见第 9 节。
+- **2026-12-04 本机手账改造**：61 项浏览器断言通过，覆盖新建／附图／刷新／搜索／编辑／删除／JSON 与 Markdown 导出／删除后导入恢复、收藏与继续阅读，以及 375、390、768、1024、1440px 视口。详见第 10 节。
 
 未测：
 
 - 早期记录的两项（390 宽手机视口、OSM 署名贴边）已在上面补测并确认修复，不再是未测项。
-- 仍未做：真机验证（iOS Safari / Android Chrome）。自动化只覆盖 Chrome headless 的 1440px 与 390px 视口。
+- 仍未做：真机验证（iOS Safari / Android Chrome）。本轮自动化覆盖 Chrome headless 的 375、390、768、1024、1440px 视口。
 
 ## 2. 仓库里什么是源码、什么是生成物
 
@@ -79,7 +80,7 @@ OUT=/tmp/our-footprints-rebuild-index.html python3 build.py
 sha256sum /tmp/our-footprints-rebuild-index.html index.html
 # OUT 必须写在命令前面（环境变量）。写在 python3 后面会被当成参数并忽略，还会覆盖根目录 index.html。
 # 源码与 brief 未改时，两者都应是
-# 748bf70d53b4895f0931e221e9acb433a581958c0e1bb8aa4236db477255908d
+# 4158dc1005744061e679dd2524aed69dedd5e9c69cada7e80d0dfbf4da61b166
 ```
 
 可选环境变量：
@@ -94,9 +95,10 @@ sha256sum /tmp/our-footprints-rebuild-index.html index.html
 本地预览（`tools/serve.js` 是 Node 脚本，不是 Python）：
 
 ```bash
-node tools/serve.js
-# http://127.0.0.1:8809/
-# 默认站点根 = tools/ 的上一级（仓库根）。可用 PORT、ROOT 或 SITE_ROOT 覆盖。
+npm run dev -- --host 127.0.0.1 --port 7100
+# 也可直接运行：node tools/serve.js
+# 默认 http://127.0.0.1:8809/；支持 --host、--port 参数。
+# 默认站点根 = tools/ 的上一级（仓库根）。也可用 PORT、HOST、ROOT 或 SITE_ROOT 覆盖。
 # 文本会 gzip，Cache-Control: no-store，避免改完还看到旧页。
 ```
 
@@ -201,8 +203,8 @@ node tools/serve.js
 
 ### 当前版本
 
-- 根目录 `index.html`：文件 296709 字节，sha256 `748bf70d53b4895f0931e221e9acb433a581958c0e1bb8aa4236db477255908d`（`python3 build.py` 打印 291842），由 `python3 build.py` 从 `src/` 生成。改 `src/` 后必须重建再提交，**不要手改 `index.html`**。
-- **`#/map` 是足迹页，不再是地球的别名。** `#/globe` 仍滚到首页地球。足迹页用已有 `places.json` 点亮山东、河北、江苏、江西，城市来自国内日记的 6 个地点，不编路线、不写日记。省界仍是仓库里的 ECharts 4.9.0 `public/data/china-provinces.json`（Apache-2.0），这次没有新增地图文件。中国地图的 `FlatMap.base` 是固定全国窗口，不要改回东部城市 bbox。
+- 根目录 `index.html`：文件 386367 字节，sha256 `4158dc1005744061e679dd2524aed69dedd5e9c69cada7e80d0dfbf4da61b166`（`python3 build.py` 打印 378314），由 `python3 build.py` 从 `src/` 生成。改 `src/` 后必须重建再提交，**不要手改 `index.html`**。
+- **`#/map` 默认是全球足迹，`#/map?view=china` 是国内照片。** `#/globe` 仍滚到首页地球。全球页显示 17 国及对应行程，点击国家或城市后在地图下展示旅行，不编国家间路线；`?country=法国` 可分享所选国家。国内页继续用已有 `places.json` 点亮山东、河北、江苏、江西和 6 个城市，旧 `#/map?p=山东&city=济南` 会自动进入国内视图并恢复照片。省界仍是 ECharts 4.9.0 `public/data/china-provinces.json`（Apache-2.0）。中国地图的 `FlatMap.base` 是固定全国窗口，不要改回东部城市 bbox。
 - 本文与 AGENTS.md 不写死 commit hash：提交本身会让 hash 变化，写死必然过时。用 `git log -1` 查当前 HEAD。
 - 本次提交含第 7、8 节全部改动、更新的说明书与生成物；正常情况下 `git status` 是干净的。改动集中在 `src/app1~5.js`、`src/body.html`、`src/style.css`、`AGENTS.md`、`HANDOFF.md`、`index.html`，**未改任何数据、照片、`public/` 资源**。
 
@@ -251,3 +253,156 @@ node tools/serve.js
 - **内容层原样未动**：26 段行程里 25 段的按天日记仍是 `draft: true`（约 114 天），照片说明默认关闭。这是本人真实经历，需本人提供素材才能补；不要代写旅行经历、不要自动公开草稿。
 - `USE_CAPTIONS=1` 默认关闭，仓库里没有 `data/photo-captions.draft.json`。
 - 未重构站点、未改数据结构、未新增或删减行程。要继续做产品增强，优先级建议：先补 3–5 段重要行程的公开日记与照片说明，再考虑 OG 图、年份折叠、音乐默认关等。
+
+
+## 10. 2026-12-04 本机手账与移动工作区
+
+### 功能与数据边界
+
+- `#/notes` 是用户自己的本机手账：日期、地点、正文、关联已有行程，以及每条最多 3 张照片。支持搜索、编辑和删除。
+- 手记元数据存 `localStorage['fp-notes-v1']`；收藏存 `localStorage['fp-favs-v1']`；继续阅读沿用 `localStorage['fp-last-trip-v1']`。
+- 照片 Blob 存 IndexedDB：`fp-local-notebook` / `photos`。上传照片会压缩为最长边 1600 的 JPEG（质量 0.84），单张原图限制 20 MB。
+- “导出文字”生成 Markdown；“完整备份”生成 `kind: our-footprints.local-notes` 的 JSON，照片以 data URL 包含在文件中。“导入备份”把内容追加到当前手账，不覆盖已有手记。
+- **没有账号、云同步或服务端持久化。** 数据只属于当前设备的当前浏览器；清缓存会丢失，换设备必须导出／导入。公开行程数据、照片和草稿规则均未改变。
+- 首页新增工作区；手机提供首页／旅行／记一笔／足迹／手记固定入口。手机编年、索引筛选和详情地点列表默认折叠，地图与选中照片前置。
+- 音乐默认关闭，只有专用音乐按钮可以播放。灯箱有关闭焦点、Tab 约束和焦点返回；路由渲染不再依赖动画帧恢复可见性，过期导航渲染会被丢弃。
+- `#/map` 默认显示全球 17 国及全部国外、国内入口；点击国家或城市会在地图下直接列出对应行程，手机自动定位到结果且保留顶栏间距。国内照片独立为 `#/map?view=china`，旧省份／城市深链继续可用。全球国家选择写入 `?country=`，不虚构国家间路线。
+
+### 实际验证
+
+- Chrome headless 独立浏览器配置中，本机手账 61 项断言全部通过；测试数据未写入用户日常浏览器。
+- 已触发并读回：文字与照片保存、刷新持久化、搜索、编辑、删除、Markdown 下载、含照片的 JSON 下载、错误导入拒绝、删除后导入恢复。
+- 收藏刷新后保留，收藏按钮不误触跳转；首尔搜索仍为 2 条；行程进度能回到首页“继续阅读”。
+- 全球／国内地图新增 72 项断言全部通过：17 国、法国 2 段、英国 9 段、韩国 2 段、国家轮廓与城市点、国家目录键盘操作、手机结果自动定位、国内默认页、山东济南旧深链、灯箱开关、双视图往返。
+- 375／390／768／1024／1440px 下，首页、手账、索引、全球／国内足迹、首尔详情均无页面横向溢出。国内日记 6 城照片容器恢复非零；地图选中内容紧跟地图。
+- 整包语法通过，浏览器控制台 0 error，本站请求 0 404。截图已人工复核。
+- 本轮只生成本地 `index.html`，没有提交、推送或发布；正式站和 WorkBuddy 链接不会因这次本地修改自动更新。
+
+
+## 11. 2026-12-04 微信小程序、统一相册与双端云同步
+
+本节是当前小程序和官网管理功能的维护入口；与第 9、10 节早期“没有接 SDK／没有云同步”的历史描述冲突时，以本节为准。第 10 节所述官网私人手记仍是本机 IndexedDB 数据，不进入旅行云同步。
+
+### 11.1 当前边界
+
+- 小程序已迁入公开目录的 26 个条目：24 段普通旅行及 `uk-years`、`china-diary` 两个合集；基线统计为 17 国、56 城、256 张行程公开照片。
+- 原站和新增旅行共用同一个编辑器，可修改名称、日期、地点、正文和按天日记。原照片与新照片共用同一相册，可上传、删除、排序和换封面；不要再拆出独立“补充照片”。
+- 旧版 `our-footprints.trips.v1` 和补充记录会迁入 `our-footprints.content.v2`。旧 `store.js`、`contributions.js` 仍承担迁移和受管照片路径判断，不要因新统一模型出现就直接删掉。
+- 统计由 `content.stats()` 根据当前旅行重新计算，不在界面里写死“24 段”等需要人工维护的数字。
+- 官网和小程序的旅行云同步代码已接好，但 `public/data/sync-config.json` 的 `envId` 仍为空，云环境没有联通，不能声称双端已同步或已上线。
+- 云端记录是运行时覆盖层，不会自动回写 `public/data/trips.json`、`places.json` 或 `data/trips-story.json`。若要把云端修改固化为新的静态基线，必须另行导出、审核并修改这些数据文件，再重新生成小程序目录；不要假设 commit 会包含用户在云端新增的旅行。
+
+### 11.2 文件职责
+
+| 路径 | 维护内容 |
+| --- | --- |
+| `src/app1.js` … `app5.js`、`style.css`、`body.html` | 官网公开页面、手账、地图和路由 |
+| `src/sync.js`、`src/manager.css` | 官网云连接及旅行管理弹窗；由 `build.py` 打入首页 |
+| `public/data/sync-config.json` | 官网 CloudBase 的 `resourceAppid` 与 `envId`；当前环境 ID 为空 |
+| `public/lib/cloudbase-1.4.0.js` | 官网 CloudBase Web SDK 本地副本，不要换成来路不明的脚本 |
+| `miniprogram/data/catalog.js` | 从官网已批准公开数据生成的只读基线，含公开照片 URL；草稿被排除 |
+| `tools/generate_miniprogram_catalog.py` | 重新生成上述目录；已改为仓库相对路径 |
+| `miniprogram/utils/content.js` | 统一旅行模型、旧数据迁移、编辑／删除／恢复、远端记录合并和自动统计 |
+| `miniprogram/utils/cloud.js` | 小程序云初始化、照片压缩上传、单趟／全部同步 |
+| `miniprogram/pages/trip/editor.*` | 原站与新增旅行共用的编辑器及统一相册 |
+| `miniprogram/pages/settings/*` | 云环境 ID、管理密码和手动同步界面 |
+| `miniprogram/utils/notes.js`、`backup.js` | 手记与 JSON／Markdown 备份；备份不含照片二进制 |
+| `cloudfunctions/footprints/index.js` | 旅行记录 list／save／remove／reset、照片 upload、管理密码校验 |
+| `cloudfunctions/cloudbase_auth/index.js` | 官网网页云连接所需的鉴权云函数 |
+
+### 11.3 修改官网
+
+界面、文案结构或样式只改 `src/`，不要手改根目录生成物：
+
+```bash
+cd our-footprints
+python3 build.py
+npm run dev -- --host 127.0.0.1 --port 7100
+# 也可：node tools/serve.js
+```
+
+修改公开静态旅行数据时：
+
+1. 行程骨架、照片归属改 `public/data/trips.json`、`public/data/places.json`。
+2. 路线、公开日记改 `data/trips-story.json`；`draft: true` 不得公开。
+3. 首页短句改 `data/trips-brief.kimi.json`。
+4. 执行 `python3 tools/generate_miniprogram_catalog.py`，让小程序公开基线同步变化。
+5. 执行 `python3 build.py`，再做官网和小程序测试。
+
+新增中文只有出现缺字时才按第 3 节处理字体子集；不要例行重写字体。公开照片继续使用已批准的 WebP 变体，私人原片不进入仓库。
+
+### 11.4 修改小程序
+
+这是原生小程序，不是 `web-view`。保留 AppID `wx8c2b08a9b79b642a` 和现有 WXML / WXSS / JavaScript 技术栈。
+
+```bash
+cd our-footprints
+python3 tools/generate_miniprogram_catalog.py  # 仅公开基线数据变化时需要
+cd miniprogram
+node tests/store.test.js
+node tests/catalog.test.js
+node tests/page-flow.test.js
+```
+
+用微信开发者工具导入仓库的 `miniprogram/`；云函数目录由 `project.config.json` 指向同级 `../cloudfunctions/`。`project.private.config.json` 是本机配置，已被 `.gitignore` 排除，不能提交。
+
+常见修改入口：
+
+- 改列表、筛选和统计：`pages/trips/*`、`utils/content.js`。
+- 改详情、地图和相册展示：`pages/trip/detail.*`、`pages/atlas/*`、`utils/catalog.js`。
+- 改编辑、上传、删除、排序和恢复：`pages/trip/editor.*`、`utils/content.js`、`utils/store.js`。
+- 改同步：`utils/cloud.js`、`pages/settings/*`、`src/sync.js`、`cloudfunctions/footprints/index.js`，两端必须一起检查数据字段。
+- 改手记和备份：`pages/notes/*`、`utils/notes.js`、`utils/backup.js`。
+
+每趟最多 120 张照片，每批选择最多 9 张；云端上传单张压缩后不得超过 5 MB。删除文件前必须确认它不再被其他记录引用，外部公开 URL 不能当本机文件删除。
+
+### 11.5 开通和部署云同步
+
+先在当前 AppID 下开通微信云开发并创建环境。然后在仓库根目录执行（把 `ENV_ID` 换成真实环境 ID）：
+
+```bash
+CLI="/Applications/wechatwebdevtools.app/Contents/MacOS/cli"
+"$CLI" cloud env list --project "$PWD/miniprogram"
+"$CLI" cloud functions deploy \
+  --project "$PWD/miniprogram" \
+  --env ENV_ID \
+  --names footprints cloudbase_auth \
+  --remote-npm-install
+```
+
+也可以在开发者工具里分别上传并部署两个云函数，选择“云端安装依赖”。随后：
+
+1. 在云函数 `footprints` 的环境变量中配置 `FOOTPRINTS_MANAGER_KEY`。真实密码不写入源码、Git、ZIP 或网页配置。
+2. 官网把同一环境 ID 写入 `public/data/sync-config.json` 的 `envId`，再运行 `python3 build.py`。
+3. 按微信云开发控制台要求开启网页未登录访问，并将 `cloudbase_auth` 配置为网页鉴权云函数。
+4. 小程序“同步”页填写环境 ID 和管理密码，连接后执行“立即同步”。
+5. 用一条专门的测试旅行验证小程序新增／上传／保存、官网读取／修改、再次同步和删除；通过后再用于真实内容。
+
+读取记录不要求管理密码；写操作由云函数校验密码。当前冲突策略不是实时多人协同：本地 dirty 记录优先，远端较旧记录不会覆盖较新本地记录。两人应避免同时离线修改同一趟旅行，并先备份。
+
+**2026-12-04 实际状态：**开发者工具 `islogin` 返回 `login: true`，但 `cloud env list` 通过项目和 AppID 查询均返回微信侧 `ret: 1000, errmsg: system error`。这不是编译错误，也没有获得环境 ID。后续应先在云开发控制台确认开通状态、账号权限和套餐，再继续部署；不要循环重试同一命令或伪称云端连通。
+
+### 11.6 验证与交付
+
+官网整包语法：
+
+```bash
+cd our-footprints
+python3 build.py
+node -e "const s=require('fs').readFileSync('index.html','utf8');const m=s.match(/<script>([\s\S]*)<\/script>/);if(!m)throw new Error('bundle missing');new Function(m[1]);console.log('bundle ok')"
+```
+
+小程序额外检查：
+
+```bash
+cd our-footprints
+for f in miniprogram/utils/*.js miniprogram/pages/*/*.js cloudfunctions/*/*.js; do node --check "$f"; done
+```
+
+需要交付可移植源码时，ZIP 必须同时包含 `miniprogram/`、`cloudfunctions/` 和根级 `project.config.json`，并让 `miniprogramRoot`、`cloudfunctionRoot` 分别指向包内目录。编译 ZIP 只是证据，不能代替源码。不得包含 `project.private.config.json`、AppSecret、管理密码、IDE 本机存储、QA 截图或私人原片。
+
+当前已通过：数据层 22 项断言、公开目录测试、统一编辑页面流程测试、全部小程序／云函数 JS 语法检查、原项目和便携源码结构编译、官网构建与整包语法检查。
+
+**仍未通过：**真实微信界面的“原 4 张删第 1 张、再加 2 张、保存及重进均为 5 张”完整流程；自动化模型覆盖了同一场景，但不能替代真实界面。真实正文输入和“恢复原站版本”按钮也未完成验收。本机 IDE 里仍有首尔、巴黎和一条新增旅行的验收修改，它们不在源码或 Git 中；后续应通过真实界面清理，不要直接改写存储来制造通过结果。
+
+未做真机验证、云函数实际部署、双端真实同步和小程序发布。Git commit、Git push、GitHub Pages 发布、WorkBuddy 发布和微信小程序发布是不同步骤，任何一步都不能由另一步的成功来推断。

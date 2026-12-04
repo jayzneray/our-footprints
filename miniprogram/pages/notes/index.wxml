@@ -1,0 +1,18 @@
+<view class="page notes-page">
+  <view class="notes-heading"><view class="notes-title">手记</view><view class="notes-actions"><button bindtap="toggleBackup">备份</button><button class="notes-create" bindtap="createNote">＋ 写一篇</button></view></view>
+
+  <view wx:if="{{showBackup}}" class="backup-panel"><view class="backup-buttons"><button class="secondary-button" bindtap="exportMarkdown">导出文字</button><button class="secondary-button" bindtap="exportJson">导出备份</button><button class="secondary-button" bindtap="importJson">导入</button></view></view>
+
+  <view class="search-field notes-search"><text class="search-symbol">⌕</text><input value="{{query}}" bindinput="onSearchInput" placeholder="搜索手记" placeholder-class="placeholder" confirm-type="search" /><button wx:if="{{query}}" class="search-clear" bindtap="clearSearch">×</button></view>
+  <view class="notes-scopes"><button class="{{scope === 'all' ? 'active' : ''}}" data-value="all" bindtap="setScope">全部</button><button class="{{scope === 'linked' ? 'active' : ''}}" data-value="linked" bindtap="setScope">旅行</button><button class="{{scope === 'unlinked' ? 'active' : ''}}" data-value="unlinked" bindtap="setScope">随手记</button></view>
+
+  <view wx:if="{{loadError}}" class="notes-error">{{loadError}}</view>
+  <view wx:if="{{notes.length}}" class="notes-list">
+    <view wx:for="{{notes}}" wx:key="id" wx:for-index="noteIndex" class="note-card">
+      <button class="note-main" data-id="{{item.id}}" bindtap="editNote"><view class="note-meta"><text>{{item.dateLabel}}</text><text wx:if="{{item.location}}">{{item.location}}</text><text class="note-edit">编辑</text></view><text class="note-text" user-select>{{item.text || '照片手记'}}</text><view wx:if="{{item.tripTitle}}" class="note-trip-label">{{item.tripTitle}}</view></button>
+      <view wx:if="{{item.photos.length}}" class="note-photos"><button wx:for="{{item.photos}}" wx:for-item="photo" wx:for-index="photoIndex" wx:key="id" data-note-index="{{noteIndex}}" data-photo-index="{{photoIndex}}" bindtap="previewPhoto"><image wx:if="{{!photo.error}}" src="{{photo.path}}" mode="aspectFill" data-note-index="{{noteIndex}}" data-photo-index="{{photoIndex}}" binderror="onPhotoError" /><view wx:else>照片不可用</view></button></view>
+      <button wx:if="{{item.tripId && item.tripTitle}}" class="note-open-trip" data-id="{{item.tripId}}" bindtap="openTrip">查看旅行 →</button>
+    </view>
+  </view>
+  <view wx:elif="{{!loadError}}" class="empty-state notes-empty"><text class="empty-title">{{totalCount ? '没有找到' : '还没有手记'}}</text><button wx:if="{{!totalCount}}" class="primary-button" bindtap="createNote">＋ 写一篇</button></view>
+</view>

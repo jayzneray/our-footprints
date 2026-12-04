@@ -1,0 +1,17 @@
+<view class="page note-editor-page">
+  <view class="editor-intro"><view class="eyebrow">{{id ? 'EDIT FIELD NOTE' : 'NEW FIELD NOTE'}}</view><view class="display-title">{{id ? '把这篇手记，改得更好。' : '此刻，想记住什么？'}}</view></view>
+
+  <view class="form-section">
+    <view class="form-label">日期</view><picker mode="date" value="{{date}}" end="{{today}}" bindchange="onDateChange"><view class="date-picker">{{date}}<text>选择日期 →</text></view></picker>
+    <view class="form-label">地点</view><input class="text-input" value="{{location}}" data-field="location" bindinput="onFieldInput" maxlength="80" placeholder="比如：首尔 · 圣水" placeholder-class="placeholder" />
+    <view class="form-label">关联旅行</view><picker mode="selector" range="{{tripNames}}" value="{{tripIndex}}" bindchange="onTripChange"><view class="trip-picker"><text>{{tripNames[tripIndex]}}</text><text>⌄</text></view></picker>
+  </view>
+
+  <view class="form-section writing-section"><view class="form-label">正文</view><textarea class="note-textarea" value="{{text}}" data-field="text" bindinput="onFieldInput" maxlength="5000" auto-height placeholder="吃了什么、走到哪里、当时的天气和心情……不用写成文章，真实就好。" placeholder-class="placeholder" /></view>
+
+  <view class="form-section"><view class="photo-form-heading"><view class="form-label">照片</view><text>{{photos.length}} / 3</text></view><view class="editor-photos"><view wx:for="{{photos}}" wx:key="id" class="editor-photo"><button data-index="{{index}}" bindtap="previewPhoto"><image wx:if="{{!item.error}}" src="{{item.path}}" mode="aspectFill" data-index="{{index}}" binderror="onPhotoError" /><view wx:else>照片暂不可用</view></button><button class="remove-photo" data-id="{{item.id}}" bindtap="removePhoto" aria-label="移除照片">×</button></view><button wx:if="{{photos.length < 3}}" class="add-photo" bindtap="choosePhotos" disabled="{{adding || saving}}"><text>＋</text><small>{{adding ? '保存中' : '相册／拍摄'}}</small></button></view></view>
+
+  <button class="primary-button save-note" bindtap="saveNote" disabled="{{saving || adding}}">{{saving ? '正在保存……' : '保存手记'}}</button>
+  <button wx:if="{{id}}" class="danger-button delete-note" bindtap="deleteNote" disabled="{{saving}}">删除这篇手记</button>
+  <view class="local-note editor-privacy">手记与新增旅行都只保存在当前微信设备。清除微信数据前，请先导出备份；JSON 备份不包含照片文件本身。</view>
+</view>

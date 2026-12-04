@@ -1,12 +1,12 @@
 /* ---------- image helper ---------- */
-function vsrc(p,w){return p.src.replace(/\.webp$/,'-'+w+'.webp')}
+function vsrc(p,w){if(p.fileID||!/\.webp(?:$|\?)/.test(p.src||''))return w<=480?(p.thumb||p.src):(p.large||p.src);return p.src.replace(/\.webp(?=$|\?)/,'-'+w+'.webp')}
 // variants are sized by LONG edge (480/960/1600); the srcset w descriptor is the real pixel width of each file
 function vw(p,e){var L=Math.max(p.w||e,p.h||e),s=Math.min(1,e/L);return Math.round((p.w||e)*s)}
-function img(p,o){o=o||{};if(!p)return '';var fy=p.fy!=null?p.fy:0.5;
- var ss=[480,960,1600].map(function(e){return vsrc(p,e)+' '+vw(p,e)+'w'}).join(', '),sz=o.sizes||'(max-width:860px) 88vw, 40vw',def=vsrc(p,o.edge||(o.big?1600:960));
+function img(p,o){o=o||{};if(!p)return '';var fy=p.fy!=null?p.fy:0.5,variants=!p.fileID&&/\.webp(?:$|\?)/.test(p.src||'');
+ var ss=variants?[480,960,1600].map(function(e){return vsrc(p,e)+' '+vw(p,e)+'w'}).join(', '):'',sz=o.sizes||'(max-width:860px) 88vw, 40vw',def=variants?vsrc(p,o.edge||(o.big?1600:960)):(o.edge===480?p.thumb||p.src:p.large||p.src);
  var keyPrefix=(p.key||'').split('/')[0];var isIberia=keyPrefix.indexOf('iberia-t56-')===0;
  var alt=isIberia?(p.place||p.country||''):(MIXED_FOLDERS.indexOf(keyPrefix)>-1)?(p.place||p.country||''):(o.alt||p.place||'');
- return '<div class="ph'+(o.lift?' lift':'')+(o.cls?' '+o.cls:'')+'" style="background-color:'+(p.bg||'#1b1814')+';'+(o.style||'')+'" data-k="'+esc(p.key)+'"'+(o.attrs||'')+'><img alt="'+esc(alt)+'" '+(o.eager?'fetchpriority="high" ':'loading="lazy" ')+'decoding="async"'+(p.w&&p.h?' width="'+p.w+'" height="'+p.h+'"':'')+' src="'+def+'" srcset="'+ss+'" sizes="'+sz+'" style="object-position:50% '+(fy*100).toFixed(0)+'%"></div>'}
+ return '<div class="ph'+(o.lift?' lift':'')+(o.cls?' '+o.cls:'')+'" style="background-color:'+(p.bg||'#1b1814')+';'+(o.style||'')+'" data-k="'+esc(p.key)+'"'+(o.attrs||'')+'><img alt="'+esc(alt)+'" '+(o.eager?'fetchpriority="high" ':'loading="lazy" ')+'decoding="async"'+(p.w&&p.h?' width="'+p.w+'" height="'+p.h+'"':'')+' src="'+def+'"'+(ss?' srcset="'+ss+'" sizes="'+sz+'"':'')+' style="object-position:50% '+(fy*100).toFixed(0)+'%"></div>'}
 document.addEventListener('load',function(e){var t=e.target;if(t&&t.tagName==='IMG')t.classList.add('ld')},true);
 function markLoaded(r){$$('img',r).forEach(function(i){if(i.complete&&i.naturalWidth)i.classList.add('ld')})}
 function chars(s,d0){return s.split('').map(function(c,i){return '<span style="animation-delay:'+((d0||0.5)+i*0.11).toFixed(2)+'s">'+esc(c)+'</span>'}).join('')}
@@ -30,12 +30,12 @@ function renderHome(view){
  var nc=isMob()?3:6,cols=[];for(var c=0;c<nc;c++)cols.push(MOS.filter(function(p,k){return k%nc===c}).slice(0,2));
  h+='<section class="hero hero-m" id="globe"><div class="mosaic" aria-hidden="true">'+cols.map(function(col,c){return '<div class="mc mc'+c+'">'+col.map(function(p){return img(p,{eager:true,alt:'',sizes:isMob()?'34vw':'17vw'})}).join('')+'</div>'}).join('')+'</div>'+
   '<div class="hglobe"><div class="gl-canvas" id="gl"></div></div><div class="gscrub" id="gscrub"></div>'+
-  '<div class="cap"><div class="eyebrow latin">'+yr+'</div><h1>'+chars('旅行日志',.45)+'</h1><div class="en latin">Somewhere between here and everywhere</div><a class="hero-idx" href="#/trips">'+journeyLine().text+' · 打开索引<svg viewBox="0 0 18 8" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><path d="M1 4h16M13.5 .8 17 4l-3.5 3.2"/></svg></a></div>'+
+  '<div class="cap"><div class="eyebrow latin">'+yr+'</div><h1>'+chars('旅行日志',.45)+'</h1><div class="en latin">Somewhere between here and everywhere</div><div class="hero-actions"><a class="hero-idx" href="#/trips">'+journeyLine().text+' · 探索旅行'+ARROW+'</a><button type="button" data-note-new>'+icon('plus')+'记一笔</button></div></div>'+
   '<div class="gl-card" id="glcard" aria-live="polite"></div>'+
-  '<div class="ghint">拖动地球，点一条线</div><a class="cue" href="#y2026" data-scroll="y2026">往下<i></i></a></section>';
- // A practical index keeps the story-led home useful when the archive grows.
- // Search UI lives in the header popover; keep the narrative home uncluttered.
- // chapters
+  '<div class="ghint">拖动地球，点一条线</div><a class="cue" href="#homeHub" data-scroll="homeHub">我的手账<i></i></a></section>';
+ h+='<section class="home-hub" id="homeHub">'+homeHubHTML()+'</section>';
+ // The editorial archive remains intact on desktop; on a phone it opens on demand instead of forcing forty screens.
+ h+='<details class="home-story" id="homeStory" open><summary><span>旅行编年</span><b>'+journeyLine().text+' · 按年份展开</b><i></i></summary><div class="home-story-body">';
  var real=SEQ.filter(function(t){return t.kind==='trip'}),years={};real.forEach(function(t){(years[t.year]=years[t.year]||[]).push(t)});
  var n=0,lay=['l-a','l-c','l-b','l-d'],li=0,mapFlip=false,metDone=false;
  Object.keys(years).sort().reverse().forEach(function(y){
@@ -44,7 +44,6 @@ function renderHome(view){
   while(k<list.length){var t=list[k];
    if(t.id==='2024-morocco'){h+='</div></section>'+turnHTML()+'<section class="chap" style="padding-top:0"><div class="wrap">'}
    if(t.start<MET&&(k===0||list[k-1].start>=MET)){h+=metHTML()}
-   // group consecutive photo-less trips (except the honeymoon) into a compact grid; do not cross the Agadir turn or the 我们认识了 divider
    var grp=[];while(k<list.length){var g=list[k];if(g.cover||g.id==='2026-sea-honeymoon'||g.id==='2024-morocco')break;if(grp.length&&((grp[0].start>=MET)!==(g.start>=MET)))break;grp.push(g);k++}
    if(grp.length>1){h+='<div class="mini-grid">'+grp.map(function(g){n++;return miniCard(g,n)}).join('')+'</div>';continue}
    if(grp.length===1){k--}
@@ -54,8 +53,10 @@ function renderHome(view){
  h+='<div class="wrap"><a class="idx-all" href="#/trips">全部 '+SEQ.length+' 段旅行 · 按年份、城市、同行筛选'+ARROW+'</a></div>';
  h+=againHTML();
  h+=archiveHTML();
+ h+='</div></details>';
  h+='<section class="ending"><div class="rule"></div><h2 class="rv">下一站，未完待续</h2><p class="rv d1">'+yr+'，还在路上</p><button class="rand rv d2" data-rand>'+icon('shuffle')+'随便翻到某一天</button>'+footHTML()+'</section>';
  view.innerHTML=h;markLoaded(view);
+ var story=$('#homeStory',view);if(story&&isMob()&&!parse().anchor)story.open=false;
  setupHome(view);
 }
 function metHTML(){return '<div class="met rv" id="met"><span class="ln"></span><span class="tx"><b class="latin">2024.10.13</b>我们认识了</span><span class="ln"></span></div>'}
@@ -77,8 +78,8 @@ function againHTML(){
  if(E){var vs=E.visits||[];h+=card('#/trip/edinburgh-again',E.cover,'Edinburgh','爱丁堡',vs.length+' 次','陪妹妹，陪爸妈和弟弟；兴兴也自己来过两次。<span class="note2">八月她来，九月他来，那时还不认识。</span>',vs.map(function(v){return '<span class="'+lineCls(v.who)+'">'+v.start.slice(0,7).replace('-','.')+'</span>'}).join(''))}
  if(U)h+=card('#/trip/uk-years',U.cover,'London · Exeter','在英国的日子',(U.moments||[]).length+' 个片段','伦敦和埃克塞特，下课、买菜、赶车的日常。','',' d1');
  if(C)h+=card('#/trip/china-diary',C.cover,'China',esc(C.title),chinaProvinces().join('、'),esc(C.summary),'',' d2');
- var prov=chinaProvinces();
- return h+'</div>'+(prov.length?'<a class="fp-home" href="#/map">足迹地图 · '+esc(prov.join('、'))+ARROW+'</a>':'')+'</div></section>'}
+ var prov=chinaProvinces(),X=countryIndex();
+ return h+'</div>'+(prov.length?'<a class="fp-home" href="#/map">足迹地图 · '+X.order.length+' 个国家 / 国内 '+chinaPlaces().length+' 座城'+ARROW+'</a>':'')+'</div></section>'}
 /* ---------- countries ---------- */
 function countryTilePhoto(g,c){if(c==='泰国')return null;var ph=null;(g.trips||[]).forEach(function(t){if(!ph&&t&&t.cover&&t.cover.country===c)ph=t.cover});if(!ph){var phs=g.ph||[];ph=phs.filter(function(p){return p.country===c&&p.w>p.h})[0]||phs.filter(function(p){return p.country===c})[0]||null}return ph}
 function countryIndex(){
@@ -324,7 +325,7 @@ function idxRow(t){
    '<span class="idx-main"><span class="idx-t">'+esc(t.title)+'</span><span class="idx-m">'+idxMeta(t).map(function(b){return '<span>'+esc(b)+'</span>'}).join('<span class="sep">·</span>')+'</span></span>'+
    (cm?'<span class="idx-w '+cm.cls+'"><i></i>'+esc(cm.txt)+'</span>':'<span class="idx-w"></span>')+
    '<span class="idx-go">'+ARROW+'</span>'+
-  '</a></li>'}
+  '</a>'+favButton(t.id,false)+'</li>'}
 function renderIndex(view){
  IDX=idxReadParams();
  var S=stats(),N=SEQ.length,years=[],cc={};
@@ -344,8 +345,10 @@ function renderIndex(view){
    '<div class="idx-stat"><b>'+ALLPH.length+'</b><span>张照片</span></div>'+
    '<div class="idx-stat"><b>'+fmtNum(S.km)+'</b><span>公里</span></div>'+
   '</div></header>';
- h+='<div class="idx-bar">'+
+ h+='<div class="idx-bar"><div class="idx-primary">'+
   '<label class="idx-search">'+icon('search')+'<span class="sr">搜索行程、城市或年份</span><input id="idxQ" type="search" autocomplete="off" placeholder="搜行程、城市、国家、日记…"></label>'+
+  '<button type="button" class="idx-filter-toggle" id="idxFilterToggle" aria-expanded="false" aria-controls="idxFilterBody">筛选<span>'+((IDX.y?1:0)+(IDX.who?1:0)+(IDX.c?1:0))+'</span></button></div>'+
+  '<div class="idx-filter-body" id="idxFilterBody">'+
   '<div class="idx-chips" id="idxYears" role="group" aria-label="按年份筛选">'+
    '<button type="button" class="idx-chip" data-v="" aria-pressed="'+(yl?'false':'true')+'">全部</button>'+
    years.map(function(y){return '<button type="button" class="idx-chip" data-v="'+esc(y)+'" aria-pressed="'+(yl===y?'true':'false')+'">'+esc(y==='合集'?'常驻':y)+'</button>'}).join('')+
@@ -359,7 +362,7 @@ function renderIndex(view){
   '<div class="idx-tools">'+
   '<span class="idx-sel"><select id="idxCountry" aria-label="按国家筛选"><option value="">所有国家</option>'+clist.map(function(c){return '<option value="'+esc(c)+'"'+(IDX.c===c?' selected':'')+'>'+esc(c)+'（'+cc[c]+'）</option>'}).join('')+'</select></span>'+'<div class="idx-sort"><span class="lbl">排序</span><button type="button" data-sort="date" aria-pressed="'+(IDX.sort==='date'?'true':'false')+'">时间</button><button type="button" data-sort="days" aria-pressed="'+(IDX.sort==='days'?'true':'false')+'">天数</button></div>'+
   '<button type="button" class="idx-clear" id="idxClear">清除</button></div>'+
- '</div>';
+ '</div></div>';
  h+='<p class="idx-count" id="idxCount" aria-live="polite"></p>';
  h+='<ol class="idx-list" id="idxList">'+SEQ.map(idxRow).join('')+'</ol>';
  h+='<div class="idx-empty" id="idxEmpty">没有找到匹配的旅行。<button type="button" id="idxReset">清除筛选</button></div>';
@@ -410,6 +413,7 @@ function wireIndex(view,N){
   apply();if(q)q.focus()}
  var cl=$('#idxClear',view);if(cl)cl.addEventListener('click',reset);
  var rs=$('#idxReset',view);if(rs)rs.addEventListener('click',reset);
+ var bar=$('.idx-bar',view),ft=$('#idxFilterToggle',view);if(bar&&ft){bar.classList.toggle('filters-collapsed',isMob());ft.addEventListener('click',function(){var collapsed=bar.classList.toggle('filters-collapsed');ft.setAttribute('aria-expanded',String(!collapsed))})}
  apply();
  if(IDX.focus&&q){setTimeout(function(){q.focus();q.select()},60)}
 }
