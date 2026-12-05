@@ -35,6 +35,7 @@
       </view>
 
       <view wx:if="{{selectedMark}}" class="mark-detail">
+        <image wx:if="{{selectedMark.cover}}" class="mark-detail-photo" src="{{selectedMark.cover}}" mode="aspectFill" />
         <view class="mark-detail-top">
           <view class="mark-detail-left">
             <view class="mark-detail-no">留下的标记 · {{selectedMark.firstLabel}}</view>
@@ -47,6 +48,7 @@
       </view>
 
       <view class="hero-foot">{{stats.countries}} 个国家，按到访顺序一个个亮起来</view>
+      <button class="poster-entry" bindtap="openPoster">生成足迹海报 <text class="poster-entry-arrow">↗</text></button>
     </view>
 
     <view class="region-switch" role="tablist">
@@ -94,3 +96,22 @@
     <button class="page-footer-link" bindtap="openSync">同步与备份 ›</button>
   </view>
 </scroll-view>
+
+<view wx:if="{{posterVisible}}" class="poster-mask" catchtap="closePoster">
+  <!-- 画布随弹层一起挂载，保证渲染；移到屏外但不用 display:none -->
+  <canvas type="2d" id="posterCanvas" class="poster-canvas"></canvas>
+  <view class="poster-panel" catchtap="noop">
+    <view class="poster-panel-head">
+      <text class="poster-panel-title">足迹海报</text>
+      <text class="poster-panel-close" catchtap="closePoster" aria-label="关闭">×</text>
+    </view>
+    <scroll-view scroll-y enhanced show-scrollbar="{{false}}" class="poster-preview">
+      <image wx:if="{{posterPath}}" class="poster-image" src="{{posterPath}}" mode="widthFix" />
+      <view wx:else class="poster-loading">{{posterBusy ? '正在生成…' : '生成失败，关掉重试'}}</view>
+    </scroll-view>
+    <view class="poster-panel-foot">
+      <text class="poster-hint">存到相册就能直接发朋友圈 / 抖音</text>
+      <button class="poster-save" disabled="{{!posterPath || posterBusy}}" bindtap="savePoster">保存到相册</button>
+    </view>
+  </view>
+</view>

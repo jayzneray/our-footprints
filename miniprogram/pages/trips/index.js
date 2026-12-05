@@ -3,6 +3,7 @@ const preferences = require('../../utils/preferences');
 const tabSwipe = require('../../utils/tabSwipe');
 const COVERS = require('../../data/covers');
 const WORLD_MAP = require('../../data/world-map');
+const poster = require('../../utils/poster');
 
 // 与 tools/generate_miniprogram_worldmap.py 的投影参数完全一致，
 // 否则金色标记会偏离地图上的真实位置。
@@ -43,12 +44,15 @@ function buildMarks(countries, trips) {
     if ((!lat || !lng) && fallback) { lat = fallback.lat; lng = fallback.lng; }
     const point = projectPoint(lat, lng);
     const visit = first[country.name] || '';
+    // 只存代表照的 key，避免把 base64 大图塞进首屏 setData
+    const coverTrip = (trips || []).find((trip) => (trip.countries || []).includes(country.name) && COVERS[trip.id]);
     return {
       index,
       name: country.name,
       x: point.x,
       y: point.y,
       delay: index * 75,
+      coverKey: coverTrip ? coverTrip.id : '',
       cityCount: country.cityCount || 0,
       photoCount: country.photoCount || 0,
       tripCount: country.tripCount || 0,
@@ -72,7 +76,8 @@ Page({
     countryNames: ['所有国家'].concat(content.countrySummary().map((country) => country.name)),
     query: '', year: '', who: '', country: '', countryIndex: 0,
     sort: 'date', scope: 'all', region: 'all', showFilters: false,
-    resultCount: 0, localCount: 0, loadError: ''
+    resultCount: 0, localCount: 0, loadError: '',
+    posterVisible: false, posterBusy: false, posterPath: ''
   },
 
   onShow() {
@@ -161,7 +166,7 @@ Page({
     const index = Number(event.currentTarget.dataset.index);
     const mark = this.data.marks[index];
     if (!mark) return;
-    this.setData({ selected: index, selectedMark: mark });
+    this.setData({ selected: index, selectedMark: { ...mark, cover: COVERS[mark.coverKey] || '' } });
   },
   clearMark() { this.setData({ selected: -1, selectedMark: null }); },
   openCountry(event) {
@@ -177,6 +182,80 @@ Page({
       this.applyFilters();
     } catch (error) { wx.showToast({ title: '收藏未能保存', icon: 'none' }); }
   },
+
+  // 足迹海报：一次生成静态长图，不做动画
+  openPoster() {
+    if (this.data.posterBusy) return;
+    // 弹层里的 canvas 要等渲染完成才能取到节点
+    this.setData({ posterVisible: true, posterBusy: true, posterPath: '' }, () => {
+      const run = () => this.buildPoster();
+      if (wx.nextTick) wx.nextTick(run); else setTimeout(run, 60);
+    });
+  },
+
+  buildPoster(retry) {
+    const query = wx.createSelectorQuery ? wx.createSelectorQuery() : null;
+    if (!query) { this.setData({ posterBusy: false }); return; }
+    query.select('#posterCanvas').fields({ node: true, size: true }).exec((res) => {
+      const canvas = res && res[0] && res[0].node;
+      if (!canvas) {
+        // 弹层刚挂载时节点可能还没进渲染树，等一帧再取一次
+        if (!retry) { setTimeout(() => this.buildPoster(true), 120); return; }
+        this.setData({ posterBusy: false });
+        wx.showToast({ title: '画布未就绪，请重试', icon: 'none' });
+        return;
+      }
+      const now = new Date();
+      const date = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')}`;
+      const seen = {};
+      const covers = (this.data.marks || [])
+        .filter((mark) => {
+          if (!COVERS[mark.coverKey] || seen[mark.coverKey]) return false;
+          seen[mark.coverKey] = true;
+          return true;
+        })
+        .slice(0, 4)
+        .map((mark) => COVERS[mark.coverKey]);
+      poster.render(canvas, {
+        worldMap: WORLD_MAP,
+        stats: this.data.stats,
+        marks: this.data.marks || [],
+        covers,
+        date
+      }).then(() => poster.exportImage(canvas))
+        .then((filePath) => this.setData({ posterPath: filePath, posterBusy: false }))
+        .catch(() => {
+          this.setData({ posterBusy: false });
+          wx.showToast({ title: '海报生成失败', icon: 'none' });
+        });
+    });
+  },
+
+  closePoster() { this.setData({ posterVisible: false }); },
+
+  savePoster() {
+    const path = this.data.posterPath;
+    if (!path) return;
+    wx.saveImageToAlbum({
+      filePath: path,
+      success: () => wx.showToast({ title: '已存到相册', icon: 'success' }),
+      fail: (error) => {
+        const message = (error && error.errMsg) || '';
+        if (/auth|deny|permission/i.test(message)) {
+          wx.showModal({
+            title: '需要相册权限',
+            content: '开启后就能把足迹海报存到相册，发朋友圈或抖音。',
+            confirmText: '去设置',
+            success: (result) => { if (result.confirm && wx.openSetting) wx.openSetting(); }
+          });
+        } else {
+          wx.showToast({ title: '保存失败，请重试', icon: 'none' });
+        }
+      }
+    });
+  },
+
+  noop() {},
 
   createTrip() { wx.navigateTo({ url: '/pages/trip/editor' }); },
   openTrip(event) {

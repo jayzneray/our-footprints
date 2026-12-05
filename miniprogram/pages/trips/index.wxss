@@ -29,6 +29,8 @@
 
 .mark-detail { margin-top: 20rpx; padding: 22rpx 24rpx; border: 1rpx solid #4b4135; border-radius: 16rpx; background: #241f19; animation: detailIn .28s ease-out; }
 @keyframes detailIn { from { opacity: 0; transform: translateY(14rpx); } to { opacity: 1; transform: none; } }
+/* 点选国家出现该国代表照，不铺满地图 */
+.mark-detail-photo { width: 100%; height: 200rpx; margin-bottom: 18rpx; border-radius: 10rpx; background: #2b251e; }
 .mark-detail-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16rpx; }
 .mark-detail-left { flex: 1; min-width: 0; }
 .mark-detail-no { color: #a99f91; font-size: 20rpx; letter-spacing: 1rpx; }
@@ -77,3 +79,23 @@
 .trip-card-meta { margin-top: 8rpx; color: #8f8579; font-size: 21rpx; }
 .empty-reset { margin: 30rpx auto 0; }
 .add-trip-button { display: flex; align-items: center; justify-content: center; width: 100% !important; min-height: 104rpx; margin-top: 64rpx; border-radius: 20rpx; background: #d7b982; color: #211a12; font-size: 30rpx; font-weight: 600; letter-spacing: 1rpx; }
+
+/* 足迹海报入口：低调的描边文字按钮，不抢地图 */
+.poster-entry { display: flex; align-items: center; justify-content: center; gap: 12rpx; width: 100% !important; min-height: 76rpx; margin-top: 22rpx; border: 1rpx solid #4b4135; border-radius: 14rpx; background: transparent; color: #d7b982; font-size: 24rpx; letter-spacing: 2rpx; }
+.poster-entry-arrow { font-size: 22rpx; }
+
+/* 离屏画布：必须有布局尺寸，不能 display:none */
+.poster-canvas { position: fixed; left: -9999px; top: 0; width: 750px; height: 1240px; }
+
+.poster-mask { position: fixed; z-index: 100; top: 0; right: 0; bottom: 0; left: 0; display: flex; align-items: center; justify-content: center; padding: 40rpx; background: rgba(10, 9, 7, .88); }
+.poster-panel { display: flex; flex-direction: column; width: 100%; max-height: 100%; padding: 26rpx; border: 1rpx solid #4b4135; border-radius: 22rpx; background: #1d1914; }
+.poster-panel-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 18rpx; }
+.poster-panel-title { color: #f5f0e8; font-size: 28rpx; letter-spacing: 2rpx; }
+.poster-panel-close { width: 48rpx; height: 48rpx; color: #a99f91; font-size: 38rpx; line-height: 44rpx; text-align: center; }
+.poster-preview { flex: 1; min-height: 0; height: 720rpx; border-radius: 12rpx; background: #171410; }
+.poster-image { display: block; width: 100%; }
+.poster-loading { display: flex; align-items: center; justify-content: center; height: 720rpx; color: #a99f91; font-size: 24rpx; }
+.poster-panel-foot { padding-top: 20rpx; }
+.poster-hint { display: block; margin-bottom: 16rpx; color: #8f8579; font-size: 21rpx; text-align: center; }
+.poster-save { width: 100% !important; min-height: 88rpx; border-radius: 14rpx; background: #d7b982; color: #211a12; font-size: 28rpx; font-weight: 600; }
+.poster-save[disabled] { opacity: .5; }

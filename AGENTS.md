@@ -72,6 +72,8 @@ public/photos/*  ───────→ 官网展示 + 小程序远程图片 U
 - 首屏下是**全部 / 国际旅行 / 国内旅行**切换（`region` + `isChina`），搜索＋筛选面板（已移除重复的「国内旅行」chip），**单列大图卡片**（420rpx 封面 + 日期/标题/一句话/元信息含照片数），右上角只保留收藏小标志，**图片上不再有「N 张」椭圆徽章**，「新增」改成纯文字。
 - 列表底部有醒目的金色「＋ 留下一段新旅程」大按钮（`createTrip`），页头右上 ＋ 保留。
 - **封面加载（零网络）**：26 张封面压成 400px JPEG q42 后以 base64 内联进 `miniprogram/data/covers.js`（`tools/generate_miniprogram_covers.py` 生成，勿手改），`pages/trips/index.js` 在 `loadTrips()` 给每条旅行加 `coverInline`；WXML `src="{{item.coverInline || item.coverUrl}}"`，失败降级远程 thumb、再失败显示「留标」占位。**原因**：CLI upload/preview 走编译缓存，`assets/` 静态资源不保证进包，1.2.2 的「本地封面」真机实测无效、仍走 GitHub Pages 远程图，国内很慢。`utils/catalog.js` 的 `decorate` 只保留 `coverUrl`/`coverLarge`/`thumbUrl`/`isChina`，已删 `coverLocal`；`packOptions.include` 改回 `[]`，`miniprogram/assets/covers/` 为废弃生成物、不再引用。1.2.3 上传包 898.4 KB（1.2.2 为 308 KB），增量即内联资源，可据此验证是否进包。
+- **足迹海报（1.2.4）**：首屏「生成足迹海报 ↗」按钮 → 弹层预览 → 保存到相册。`utils/poster.js` 用 canvas 2d 画 750×1240 设计稿（2 倍输出 1500×2480 JPG）：品牌、三列数字、世界地图+17 国金色光点与连线、4 张代表照、17 国名单、落款。**静态出图，不加动画**。图片走 `wx.getFileSystemManager().writeFile` 落临时文件再 `createImage`（data URI 在部分基础库不支持），失败自动降级仍出图；导出显式传 `width/height = canvas.width/height` 避免裁切。`pages/trips/index.js` 的 `openPoster/buildPoster/savePoster` + `poster.test.js`（假 canvas 单测，含图片全失败降级）。
+- **点选国家代表照**：`buildMarks` 只存 `coverKey`（不把 base64 塞进首屏 setData），`onMarkTap` 时才把单张 `COVERS[coverKey]` 放进 `selectedMark.cover`，详情卡顶部显示。
 - 「足迹」分 **国际旅行 / 国内旅行**：国际按国家 → 该国旅行与照片；国内按**省份 → 城市 → 照片**。无原生 `<map>` 组件，路线用文字呈现。
 - 「随记」只放还没整理成旅行的一句话 + 一张照片。
 - 备份、云同步、恢复原版收在「设置」页，不占主标签。
@@ -91,6 +93,7 @@ public/photos/*  ───────→ 官网展示 + 小程序远程图片 U
 - **交付**：上传 1.2.0、1.2.1 开发版；`git push` 推上 7 个提交（含二进制 `marker.png` 与完整历史）；官网 Pages 新版上线；凭据托管进钥匙串；`HANDOFF.md` 增补 13.7–13.10 交接记录。
 - **1.2.2（2026-12-05 晚，按本人反馈改版）**：首屏加「留标 / 留下标记」点亮统计 hero；旅行页加国内/国际切换；列表底部加金色大号「留下一段新旅程」；去掉卡片图片上的椭圆「N 张」徽章与「新增」椭圆，照片数并入文字元信息；封面由 960px 远程大图改为本地 480px 打包封面 + 远程 thumb 两级降级（`decorate` 新增 `coverLocal`/`coverLarge`/`isChina`，`onCoverError` 两级降级）；`project.config.json` 加 `packOptions.include` 强制打包 assets；新增 `tools/generate_miniprogram_covers.py`。
 - **1.2.3（2026-12-05 深夜，按本人第二轮反馈重做首屏）**：本人反馈「方块点阵不知道啥意思、没有留标的感觉、交互不行」，且图片仍慢、收藏星标是丑椭圆。① 首屏换成真实经纬度驱动的**点亮地图**（暗色欧亚非底图 + 17 国金色标记 + 依次点亮 + 点选详情 + 跳国家页），数字 count-up，slogan 改「每走过一处，就在这里留一个标」；② 收藏 `<button>` 改 `<view>`（全局 `button { width:auto }` 把圆标撑成横向椭圆），只留右上角无底小星标 + 文字阴影；③ 封面改为 base64 内联进代码包，彻底零网络。新增 `tools/generate_miniprogram_worldmap.py`、`miniprogram/data/world-map.js`；`tools/generate_miniprogram_covers.py` 改为输出 `data/covers.js`。静态预览页同步内嵌封面与地图。验证 8 组测试、JS 语法、WXML 20 个事件绑定、官网 build.py sha256 一致全绿。
+- **1.2.4（2026-12-06 凌晨，按对象反馈做「可分享的一张图」）**：对象看完在线预览后认可「可以上架了」，并提后续想法「主页大图能不能生成动画 / 每个国家有图片出现」（她自己说明是后续精进）。本人拍板「继续搞」。判断：截图是静帧，动画对传播无益，改为**一键生成足迹海报**；「每国图片」落在点选国家详情卡与海报代表照，不铺满地图。新增 `miniprogram/utils/poster.js`、`miniprogram/tests/poster.test.js`；静态预览页 `preview-ui.html` 与 `share/index.html` 同步浏览器版海报生成 + PNG 下载 + 点选国家代表照，在线链接重新发布（链接不变）。11 组测试、JS 语法、118 个 WXML 绑定、官网 build.py sha256 一致全绿。
 
 ## 5. 标准作业流程（以后怎么改）
 
@@ -194,7 +197,7 @@ node -e "const s=require('fs').readFileSync('index.html','utf8');const m=s.match
 
 - **代码**：小程序与官网改动全部落地；`git status -sb` 干净，本地 = 远程。
 - **官网**：线上新版已上线，线上 `index.html` 与本地 sha256 一致。
-- **小程序**：1.2.3 开发版已上传（代码包 898.4 KB，含 26 张内联封面 565 KB + 地图 27 KB），**未提交审核、未上架**。线上无发布版本。封面已零网络，1.2.2 的「本地静态资源」方案作废。
+- **小程序**：1.2.4 开发版已上传（代码包 910.8 KB = 898.4 KB + 海报代码），**未提交审核、未上架**。线上无发布版本。1.2.4 新增一键足迹海报与点选国家代表照；封面仍零网络。
 - **GitHub**：推送完成，凭据已托管，本环境可直接 `git push`。
 - **云同步**：未联通。`public/data/sync-config.json` 的 `envId` 为空，云函数未部署，此前 `cloud env list` 返回 `ret: 1000`。
 - **第二条渠道**：WorkBuddy 分享链接独立、未同步新版，需单独重新发布。

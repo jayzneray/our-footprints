@@ -652,3 +652,15 @@ node tests/navigation.test.js
 - **验证**：8 组 node 测试全过；全部 JS `node --check` 通过（含 565 KB 内联文件）；WXML 20 个事件 handler 全部有对应 JS 函数；官网 `build.py` 前后 sha256 一致（`ca4aa515…`）。
 - **交付**：CLI `upload -v 1.2.3` 成功；`preview -f image -o` 生成 `../deliverables/wechat-release/preview-1.2.3.png`（QR payload 有效）；静态预览页 `preview-ui.html` 同步新首屏、内嵌 26 张封面与地图、可点光点看详情，右侧二维码换成 1.2.3。
 - 仍是开发版，未审核未上架；§9 外部待办不变。
+
+
+## 13.13 2026-12-06 凌晨（1.2.4：一键足迹海报）
+
+- 背景：对象（嘉怡）看完在线预览链接后反馈「我觉得很好」「可以上架了」，并提出后续精进想法：主页点亮大图希望能生成动画、或每个国家不只是光点还有图片出现（动机是别人截图发抖音表达去过很多国家）。本人「行，你继续搞吧」。
+- 判断（有主见、不 A/B 端水）：截图是静帧，动画截不下来 → 不加动画；做**一键生成足迹海报**（静态长图，直接存相册/发朋友圈/抖音）。「每国图片」不铺满地图，落在点选国家详情卡 + 海报 4 张代表照（去重，避免同一次旅行的封面重复）。
+- 小程序：`miniprogram/utils/poster.js` canvas 2d 画 750×1240（2 倍输出 1500×2480 JPG）：「留下标记/留标」品牌、17/56/26 三列数字、世界地图底图 + 17 国金色光点与到访连线、4 张代表照、17 国名单（自动折行）、日期与「兴兴 & 嘉怡」落款。图片先 `writeFile` 落 USER_DATA_PATH 临时文件再 `createImage`（canvas 2d 对 data URI 支持不稳），全部失败仍出图不白屏。导出显式传 `x/y/width/height = 0,0,canvas.width,canvas.height`，避开基础库按 CSS 尺寸裁切左上角的坑。
+- `pages/trips/index.js`：`openPoster`（setData 回调 + wx.nextTick 等 canvas 节点挂载，失败重试一次）→ `buildPoster` → `savePoster`（相册权限拒绝时引导 openSetting）；`buildMarks` 只存 `coverKey`，`onMarkTap` 才注入单张 `cover`，避免 17 张 base64 进首屏 setData。WXML 加离屏 canvas、海报入口、预览弹层与点选国家代表照；WXSS 全套样式。
+- 静态预览页：`deliverables/wechat-release/preview-ui.html` 与 `share/index.html` 注入浏览器版同款绘制 + 「下载海报 PNG」+ 点选国家代表照；二维码与文案同步 1.2.4；在线链接 https://liubiao-preview.app.workbuddy.host/?sharecode=PTGJQKUKIP 重新发布（链接不变，curl 验证含 posterEntry/1.2.4）。
+- 验证：11 组 node 测试（新增 `poster.test.js` 3 组：正常绘制/图片全失败降级/空数据）、全部 JS `node --check`、118 个 WXML 事件绑定、官网 `build.py` sha256 一致（`ca4aa515…`）；并用真实 Chrome 打开本地服务点击「生成足迹海报」，截图确认海报完整出图（地图光点、连线、4 张照片、17 国名单、落款全部可见）。
+- 交付：CLI `upload -v 1.2.4` 成功（910.8 KB）；`preview -f image -o` 生成 `preview-1.2.4.png`（QR payload 有效）。
+- 仍是开发版，未审核未上架；§9 外部待办不变。名称「兴兴嘉怡旅行日志」未改（本人中途叫停），但公众平台已用 Chrome 记住的账号快捷登录成功、标签页保留登录态。
