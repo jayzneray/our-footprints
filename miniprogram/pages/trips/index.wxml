@@ -1,26 +1,52 @@
 <scroll-view scroll-y enhanced show-scrollbar="{{false}}" class="page-scroll">
   <view class="page index-page" bindtouchstart="onTabTouchStart" bindtouchend="onTabTouchEnd">
-    <!-- 首屏：留标 = 留下标记，走过的地方都亮着 -->
+    <!-- 首屏：留标 = 走过一处，就在地图上留一个标记 -->
     <view class="hero">
       <view class="hero-top">
         <view class="hero-top-main">
           <view class="hero-eyebrow">留下标记</view>
           <view class="hero-title">留标</view>
-          <view class="hero-sub">走过的地方，都在这里亮着</view>
+          <view class="hero-sub">每走过一处，就在这里留一个标</view>
         </view>
         <button class="head-action" bindtap="createTrip" aria-label="记一段旅行">＋</button>
       </view>
 
       <view class="hero-stats">
-        <view class="hero-stat"><text class="hero-num">{{stats.countries}}</text><text class="hero-unit">个国家</text></view>
-        <view class="hero-stat"><text class="hero-num">{{stats.cities}}</text><text class="hero-unit">座城市</text></view>
-        <view class="hero-stat"><text class="hero-num">{{stats.entries}}</text><text class="hero-unit">段旅行</text></view>
+        <view class="hero-stat"><text class="hero-num">{{displayCountries}}</text><text class="hero-unit">个国家</text></view>
+        <view class="hero-stat"><text class="hero-num">{{displayCities}}</text><text class="hero-unit">座城市</text></view>
+        <view class="hero-stat"><text class="hero-num">{{displayEntries}}</text><text class="hero-unit">段旅行</text></view>
       </view>
 
-      <view class="hero-marks">
-        <view wx:for="{{marks}}" wx:key="id" class="mark {{item.big ? 'big' : ''}}" style="opacity:{{item.opacity}}"></view>
+      <view class="map-head">
+        <text class="map-head-label">我们的足迹</text>
+        <text class="map-head-count">{{stats.countries}} 个标记</text>
       </view>
-      <view class="hero-foot">已点亮 {{stats.cities}} 处 · {{stats.photos}} 张照片 · 每一处都是留下的标记</view>
+
+      <view class="map-frame">
+        <image class="map-bg" src="{{worldMap}}" mode="aspectFill" />
+        <view wx:for="{{marks}}" wx:key="index"
+              class="mark-node {{selected === index ? 'selected' : ''}}"
+              style="left:{{item.x}}%;top:{{item.y}}%;animation-delay:{{item.delay}}ms"
+              bindtap="onMarkTap" data-index="{{index}}" aria-label="{{item.name}}的标记">
+          <view class="mark-halo"></view>
+          <view class="mark-dot"></view>
+        </view>
+        <view wx:if="{{!selectedMark}}" class="map-hint">点一个标记，看看那一站</view>
+      </view>
+
+      <view wx:if="{{selectedMark}}" class="mark-detail">
+        <view class="mark-detail-top">
+          <view class="mark-detail-left">
+            <view class="mark-detail-no">留下的标记 · {{selectedMark.firstLabel}}</view>
+            <view class="mark-detail-name">{{selectedMark.name}}</view>
+          </view>
+          <view class="mark-detail-close" bindtap="clearMark" aria-label="关闭">×</view>
+        </view>
+        <view class="mark-detail-meta">{{selectedMark.cityCount}} 座城市 · {{selectedMark.photoCount}} 张照片 · {{selectedMark.tripCount}} 段旅行</view>
+        <view class="mark-detail-go" bindtap="openCountry" data-name="{{selectedMark.name}}">看看这一站 ›</view>
+      </view>
+
+      <view class="hero-foot">{{stats.countries}} 个国家，按到访顺序一个个亮起来</view>
     </view>
 
     <view class="region-switch" role="tablist">
@@ -48,10 +74,12 @@
     <view wx:if="{{trips.length}}" class="trip-grid">
       <view wx:for="{{trips}}" wx:key="id" class="trip-card">
         <view class="trip-card-media" bindtap="openTrip" data-id="{{item.id}}" role="button" aria-label="查看{{item.title}}">
-          <image wx:if="{{(item.coverLocal || item.coverUrl) && !item.coverError}}" src="{{item.coverLocal || item.coverUrl}}" mode="aspectFill" lazy-load binderror="onCoverError" data-index="{{index}}" class="trip-card-photo" />
+          <image wx:if="{{(item.coverInline || item.coverUrl) && !item.coverError}}" src="{{item.coverInline || item.coverUrl}}" mode="aspectFill" lazy-load binderror="onCoverError" data-index="{{index}}" class="trip-card-photo" />
           <view wx:else class="trip-card-fallback"><text>留标</text></view>
         </view>
-        <button class="bookmark-button {{item.favorite ? 'active' : ''}}" catchtap="toggleFavorite" data-id="{{item.id}}" aria-label="{{item.favorite ? '取消收藏' : '收藏'}}{{item.title}}">{{item.favorite ? '★' : '☆'}}</button>
+        <view class="bookmark" catchtap="toggleFavorite" data-id="{{item.id}}" aria-label="{{item.favorite ? '取消收藏' : '收藏'}}{{item.title}}">
+          <text class="bookmark-star {{item.favorite ? 'active' : ''}}">{{item.favorite ? '★' : '☆'}}</text>
+        </view>
         <view class="trip-card-body" bindtap="openTrip" data-id="{{item.id}}">
           <view class="trip-card-date">{{item.dateLabel}}<text wx:if="{{item.custom}}" class="local-badge">· 新增</text></view>
           <view class="trip-card-title">{{item.title}}</view>

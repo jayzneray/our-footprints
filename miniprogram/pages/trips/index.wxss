@@ -1,18 +1,42 @@
-/* 首屏：留标 = 留下标记，点亮统计 */
-.hero { padding: 36rpx 32rpx 30rpx; border: 1rpx solid #40372d; border-radius: 28rpx; background: #1d1914; }
+/* 首屏：留标 = 走过一处，就在地图上留一个标记 */
+.hero { padding: 36rpx 32rpx 28rpx; border: 1rpx solid #40372d; border-radius: 28rpx; background: #1d1914; }
 .hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 20rpx; }
 .hero-top-main { flex: 1; min-width: 0; }
 .hero-eyebrow { color: #d7b982; font-size: 22rpx; letter-spacing: 6rpx; }
 .hero-title { margin-top: 8rpx; color: #f5f0e8; font-size: 62rpx; font-weight: 600; line-height: 1.1; letter-spacing: 4rpx; }
 .hero-sub { margin-top: 12rpx; color: #a99f91; font-size: 24rpx; }
-.hero-stats { display: flex; margin-top: 40rpx; }
+.hero-stats { display: flex; margin-top: 36rpx; }
 .hero-stat { flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
-.hero-num { color: #d7b982; font-family: Georgia, serif; font-size: 66rpx; font-weight: 500; line-height: 1; }
+.hero-num { color: #d7b982; font-family: Georgia, serif; font-size: 64rpx; font-weight: 500; line-height: 1; }
 .hero-unit { margin-top: 12rpx; color: #a99f91; font-size: 22rpx; }
-.hero-marks { display: grid; grid-template-columns: repeat(14, 1fr); gap: 12rpx; margin-top: 36rpx; padding-top: 26rpx; border-top: 1rpx solid #332c23; }
-.mark { justify-self: center; width: 14rpx; height: 14rpx; border-radius: 50%; background: #d7b982; }
-.mark.big { width: 22rpx; height: 22rpx; border-radius: 5rpx; }
-.hero-foot { margin-top: 24rpx; color: #8f8579; font-size: 21rpx; line-height: 1.6; }
+
+.map-head { display: flex; align-items: baseline; justify-content: space-between; margin-top: 38rpx; padding-top: 24rpx; border-top: 1rpx solid #332c23; }
+.map-head-label { color: #a99f91; font-size: 21rpx; letter-spacing: 2rpx; }
+.map-head-count { color: #d7b982; font-size: 21rpx; }
+
+.map-frame { position: relative; width: 100%; height: 400rpx; margin-top: 20rpx; overflow: hidden; border: 1rpx solid #332c23; border-radius: 18rpx; background: #1b1712; }
+.map-bg { position: absolute; top: 0; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; }
+.map-hint { position: absolute; left: 0; right: 0; bottom: 18rpx; color: #8f8579; font-size: 20rpx; letter-spacing: 1rpx; text-align: center; }
+
+/* 每个国家一个光点：按到访顺序依次点亮 */
+.mark-node { position: absolute; z-index: 2; display: flex; align-items: center; justify-content: center; width: 56rpx; height: 56rpx; margin-left: -28rpx; margin-top: -28rpx; opacity: 0; animation: markLight .55s cubic-bezier(.2, .8, .3, 1) forwards; }
+@keyframes markLight { from { opacity: 0; transform: scale(.25); } to { opacity: 1; transform: scale(1); } }
+.mark-dot { width: 12rpx; height: 12rpx; border-radius: 50%; background: #d7b982; box-shadow: 0 0 12rpx 3rpx rgba(215, 185, 130, .5); transition: width .2s, height .2s, background .2s; }
+.mark-halo { position: absolute; width: 14rpx; height: 14rpx; border-radius: 50%; border: 1rpx solid rgba(215, 185, 130, .7); opacity: 0; }
+.mark-node.selected .mark-dot { width: 22rpx; height: 22rpx; background: #f2dcae; box-shadow: 0 0 24rpx 9rpx rgba(215, 185, 130, .65); }
+.mark-node.selected .mark-halo { animation: haloPulse 1.5s ease-out infinite; }
+@keyframes haloPulse { 0% { opacity: .75; transform: scale(1); } 100% { opacity: 0; transform: scale(4.2); } }
+
+.mark-detail { margin-top: 20rpx; padding: 22rpx 24rpx; border: 1rpx solid #4b4135; border-radius: 16rpx; background: #241f19; animation: detailIn .28s ease-out; }
+@keyframes detailIn { from { opacity: 0; transform: translateY(14rpx); } to { opacity: 1; transform: none; } }
+.mark-detail-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16rpx; }
+.mark-detail-left { flex: 1; min-width: 0; }
+.mark-detail-no { color: #a99f91; font-size: 20rpx; letter-spacing: 1rpx; }
+.mark-detail-name { margin-top: 6rpx; color: #f5f0e8; font-size: 38rpx; font-weight: 500; letter-spacing: 2rpx; }
+.mark-detail-close { width: 44rpx; height: 44rpx; color: #8f8579; font-size: 34rpx; line-height: 40rpx; text-align: center; }
+.mark-detail-meta { margin-top: 14rpx; color: #c8bfb3; font-size: 22rpx; }
+.mark-detail-go { display: inline-block; margin-top: 18rpx; padding: 12rpx 22rpx; border-radius: 999rpx; background: #d7b982; color: #211a12; font-size: 23rpx; font-weight: 600; }
+.hero-foot { margin-top: 22rpx; color: #8f8579; font-size: 21rpx; line-height: 1.6; }
 
 .region-switch { display: flex; gap: 8rpx; width: 100%; margin: 34rpx 0 26rpx; padding: 6rpx; border: 1rpx solid #40372d; border-radius: 18rpx; background: #1d1914; }
 .region-switch button { display: flex; flex: 1; align-items: center; justify-content: center; min-width: 0; min-height: 76rpx; border-radius: 13rpx; color: #a99f91; font-size: 26rpx; line-height: 1.2; text-align: center; white-space: nowrap; }
@@ -41,8 +65,10 @@
 .trip-card-photo { width: 100%; height: 100%; }
 .trip-card-fallback { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; background: linear-gradient(135deg, #332b21, #1d1914); color: #d7b982; }
 .trip-card-fallback text { font-family: Georgia, serif; font-size: 54rpx; letter-spacing: 8rpx; }
-.bookmark-button { position: absolute; top: 16rpx; right: 16rpx; z-index: 2; display: flex; align-items: center; justify-content: center; width: 64rpx; height: 64rpx; border-radius: 50%; background: rgba(23, 20, 16, .62); color: #f5f0e8; font-size: 32rpx; }
-.bookmark-button.active { color: #d7b982; }
+/* 收藏：用 view 避开 button 的默认样式，只留右上角一个干净的小星标 */
+.bookmark { position: absolute; top: 14rpx; right: 16rpx; z-index: 2; display: flex; align-items: center; justify-content: center; width: 52rpx; height: 52rpx; }
+.bookmark-star { color: #f5f0e8; font-size: 34rpx; line-height: 1; text-shadow: 0 2rpx 10rpx rgba(0, 0, 0, .85), 0 0 4rpx rgba(0, 0, 0, .7); }
+.bookmark-star.active { color: #d7b982; }
 .trip-card-body { padding: 22rpx 4rpx 0; }
 .trip-card-date { color: #a99f91; font-size: 21rpx; line-height: 1.5; }
 .local-badge { margin-left: 10rpx; color: #d7b982; font-size: 18rpx; }

@@ -33,7 +33,7 @@
   "simulatorPluginLibVersion": {},
   "packOptions": {
     "ignore": [],
-    "include": [{ "type": "folder", "value": "assets" }]
+    "include": []
   },
   "editorSetting": {}
 }

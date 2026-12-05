@@ -41,7 +41,6 @@ function decorate(trip) {
     collection,
     coverUrl: trip.cover ? trip.cover.thumb : '',
     coverLarge: trip.cover ? trip.cover.large : '',
-    coverLocal: trip.cover ? `/assets/covers/${trip.id}.webp` : '',
     thumbUrl: trip.cover ? trip.cover.thumb : '',
     coverKey: trip.cover ? trip.cover.key : trip.id,
     isChina: (trip.countries || []).includes('中国') || trip.id === 'china-diary',

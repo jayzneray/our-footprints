@@ -68,10 +68,10 @@ public/photos/*  ───────→ 官网展示 + 小程序远程图片 U
 
 **小程序**：底部三标签 **旅行 / 足迹 / 随记**。
 - 三页 `disableScroll: true` + 外层 `scroll-view scroll-y`，`utils/tabSwipe.js` 横滑切相邻标签、两端不滑出空白、纵向滚动不误触；足迹/随记页仍用统一 `.page-head` / `.head-action`。
-- 「旅行」首屏是**点亮统计 hero**：「留下标记」眉标 + 品牌名「留标」+「走过的地方，都在这里亮着」，三列大数字（国家/城市/段旅行，取 `content.stats()`），下方 14 列点阵（前 N 个大点=国家，其余小点=城市，数量全部来自真实统计），底部「已点亮 N 处」。
+- 「旅行」首屏是**「点亮地图」hero**：「留下标记」眉标 + 品牌名「留标」+「每走过一处，就在这里留一个标」；三列大数字（国家/城市/段旅行，取 `content.stats()`，进页面 720ms count-up）；下方是一张**暗色欧亚非世界地图**（`data/world-map.js` 内联 PNG，由 `tools/generate_miniprogram_worldmap.py` 从 `public/data/world-countries.json` 生成），17 个国家按**真实经纬度**投成金色光点，按首次到访顺序依次点亮（`animation-delay`）；点光点放大 + 光晕扩散，弹出该国家详情卡（城市/照片/旅行数、首次到访），「看看这一站」跳 `/pages/atlas/country?name=…`。**不要再回去做无意义的方块点阵**。投影常量 `PROJ` 必须与地图生成脚本一致，否则点会偏。
 - 首屏下是**全部 / 国际旅行 / 国内旅行**切换（`region` + `isChina`），搜索＋筛选面板（已移除重复的「国内旅行」chip），**单列大图卡片**（420rpx 封面 + 日期/标题/一句话/元信息含照片数），右上角只保留收藏小标志，**图片上不再有「N 张」椭圆徽章**，「新增」改成纯文字。
 - 列表底部有醒目的金色「＋ 留下一段新旅程」大按钮（`createTrip`），页头右上 ＋ 保留。
-- **封面加载**：`utils/catalog.js` 的 `decorate` 给每条旅行加 `coverLocal`（`/assets/covers/<id>.webp`）、`coverLarge`（详情大图）、`coverUrl`（480px 远程缩略图）与 `isChina`。卡片优先本地封面 → 失败降级远程 thumb → 再失败显示「留标」占位；26 张 480px 封面由 `tools/generate_miniprogram_covers.py` 从 `public/photos/*-480.webp` 生成，`project.config.json` 的 `packOptions.include` 强制打包 `assets`。
+- **封面加载（零网络）**：26 张封面压成 400px JPEG q42 后以 base64 内联进 `miniprogram/data/covers.js`（`tools/generate_miniprogram_covers.py` 生成，勿手改），`pages/trips/index.js` 在 `loadTrips()` 给每条旅行加 `coverInline`；WXML `src="{{item.coverInline || item.coverUrl}}"`，失败降级远程 thumb、再失败显示「留标」占位。**原因**：CLI upload/preview 走编译缓存，`assets/` 静态资源不保证进包，1.2.2 的「本地封面」真机实测无效、仍走 GitHub Pages 远程图，国内很慢。`utils/catalog.js` 的 `decorate` 只保留 `coverUrl`/`coverLarge`/`thumbUrl`/`isChina`，已删 `coverLocal`；`packOptions.include` 改回 `[]`，`miniprogram/assets/covers/` 为废弃生成物、不再引用。1.2.3 上传包 898.4 KB（1.2.2 为 308 KB），增量即内联资源，可据此验证是否进包。
 - 「足迹」分 **国际旅行 / 国内旅行**：国际按国家 → 该国旅行与照片；国内按**省份 → 城市 → 照片**。无原生 `<map>` 组件，路线用文字呈现。
 - 「随记」只放还没整理成旅行的一句话 + 一张照片。
 - 备份、云同步、恢复原版收在「设置」页，不占主标签。
@@ -90,6 +90,7 @@ public/photos/*  ───────→ 官网展示 + 小程序远程图片 U
 - **数据链路**：`data/trips-brief.kimi.json` 与 `tools/generate_miniprogram_catalog.py` 的 `china-diary` 标题改「国内旅行」，重新生成 `catalog.js`。
 - **交付**：上传 1.2.0、1.2.1 开发版；`git push` 推上 7 个提交（含二进制 `marker.png` 与完整历史）；官网 Pages 新版上线；凭据托管进钥匙串；`HANDOFF.md` 增补 13.7–13.10 交接记录。
 - **1.2.2（2026-12-05 晚，按本人反馈改版）**：首屏加「留标 / 留下标记」点亮统计 hero；旅行页加国内/国际切换；列表底部加金色大号「留下一段新旅程」；去掉卡片图片上的椭圆「N 张」徽章与「新增」椭圆，照片数并入文字元信息；封面由 960px 远程大图改为本地 480px 打包封面 + 远程 thumb 两级降级（`decorate` 新增 `coverLocal`/`coverLarge`/`isChina`，`onCoverError` 两级降级）；`project.config.json` 加 `packOptions.include` 强制打包 assets；新增 `tools/generate_miniprogram_covers.py`。
+- **1.2.3（2026-12-05 深夜，按本人第二轮反馈重做首屏）**：本人反馈「方块点阵不知道啥意思、没有留标的感觉、交互不行」，且图片仍慢、收藏星标是丑椭圆。① 首屏换成真实经纬度驱动的**点亮地图**（暗色欧亚非底图 + 17 国金色标记 + 依次点亮 + 点选详情 + 跳国家页），数字 count-up，slogan 改「每走过一处，就在这里留一个标」；② 收藏 `<button>` 改 `<view>`（全局 `button { width:auto }` 把圆标撑成横向椭圆），只留右上角无底小星标 + 文字阴影；③ 封面改为 base64 内联进代码包，彻底零网络。新增 `tools/generate_miniprogram_worldmap.py`、`miniprogram/data/world-map.js`；`tools/generate_miniprogram_covers.py` 改为输出 `data/covers.js`。静态预览页同步内嵌封面与地图。验证 8 组测试、JS 语法、WXML 20 个事件绑定、官网 build.py sha256 一致全绿。
 
 ## 5. 标准作业流程（以后怎么改）
 
@@ -126,11 +127,12 @@ CLI=/Applications/wechatwebdevtools.app/Contents/MacOS/cli
 node tools/serve.js          # Node 脚本，不要用 python3 跑；页面要 fetch JSON，不能用 file://
 ```
 
-**5.7 更新小程序封面（公开数据或照片变了就跑）**
+**5.7 更新小程序内联封面与点亮地图（公开数据或照片变了就跑）**
 ```bash
-python3 tools/generate_miniprogram_covers.py   # 从 public/photos/*-480.webp 生成 26 张 assets/covers/<id>.webp
+python3 tools/generate_miniprogram_covers.py     # 26 张封面 -> miniprogram/data/covers.js
+python3 tools/generate_miniprogram_worldmap.py   # 世界地图 -> miniprogram/data/world-map.js
 ```
-不要手改 `miniprogram/assets/covers/`，它是生成物。
+不要手改 `miniprogram/data/covers.js` / `world-map.js`，都是生成物；`miniprogram/assets/covers/` 是 1.2.2 废弃产物，不再引用。
 
 **5.7 提交与推送**
 ```bash
@@ -192,7 +194,7 @@ node -e "const s=require('fs').readFileSync('index.html','utf8');const m=s.match
 
 - **代码**：小程序与官网改动全部落地；`git status -sb` 干净，本地 = 远程。
 - **官网**：线上新版已上线，线上 `index.html` 与本地 sha256 一致。
-- **小程序**：1.2.2 开发版已上传（代码包 308042 字节 + 26 张本地封面 713 KB），**未提交审核、未上架**。线上无发布版本。CLI 的包大小只统计代码文件、不显示静态资源；封面是否秒出需真机验证，已配三级降级不会白屏。
+- **小程序**：1.2.3 开发版已上传（代码包 898.4 KB，含 26 张内联封面 565 KB + 地图 27 KB），**未提交审核、未上架**。线上无发布版本。封面已零网络，1.2.2 的「本地静态资源」方案作废。
 - **GitHub**：推送完成，凭据已托管，本环境可直接 `git push`。
 - **云同步**：未联通。`public/data/sync-config.json` 的 `envId` 为空，云函数未部署，此前 `cloud env list` 返回 `ret: 1000`。
 - **第二条渠道**：WorkBuddy 分享链接独立、未同步新版，需单独重新发布。

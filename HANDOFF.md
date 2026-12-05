@@ -640,3 +640,15 @@ node tests/navigation.test.js
 - 验证：8 组 node 测试、全部 JS `node --check`、WXML 事件绑定（navigation 测试）、官网 `build.py` 前后 sha256 一致（`ca4aa515…`）全绿。
 - 上传：CLI `upload -v 1.2.2` 成功（`✔ upload`，代码包 308042 字节）；重新 `preview -f image -o` 生成 `../deliverables/wechat-release/preview-1.2.2.png`（有效 QR，payload `mp.weixin.qq.com/a/...`）。CLI 的 size 只统计代码文件，不含静态资源，本地封面是否秒出需真机扫码确认。
 - 仍是开发版，未审核未上架；§9 外部待办不变。
+
+
+## 13.12 2026-12-05 深夜（1.2.3：点亮地图、封面内联、星标精简）
+
+- 本人第二轮反馈（附真机截图）：图片仍半天才出来；收藏星标后面有个横向椭圆、太丑且位置不对；「已点亮 56 处」那片方块点阵看不出意义、没有「留标」的感觉、体验与交互都不行，要重新想。并提醒「之前还有呢」——指官网那套世界地图点亮视觉。
+- **图片慢的真正根因**：1.2.2 把封面放进 `assets/covers/` 并加 `packOptions.include`，但 CLI upload/preview 走编译缓存，静态资源没进包；`binderror` 降级到 GitHub Pages 远程 480px thumb，国内真机慢甚至空白（截图里「新加坡展会之行」是纯色占位）。1.2.2 上传包仅 308 KB 即为证据。
+- **修复**：26 张封面用 Pillow 压成 400px JPEG q42（423 KB）后 base64 内联进 `miniprogram/data/covers.js`（564 KB），`pages/trips/index.js` 在 `loadTrips()` 注入 `coverInline`，WXML 优先用它，零网络、必然随代码包编译。1.2.3 上传包 **898.4 KB**（preview 879.2 KB），增量正是内联资源，可复验。`utils/catalog.js` 删 `coverLocal`，`packOptions.include` 改回 `[]`。
+- **首屏重做**：删掉方块点阵，改用 `public/data/world-countries.json`（176 国）自绘暗色欧亚非地图轮廓，投影 lng [-25,145] / lat [72,-12]，生成 `miniprogram/data/world-map.js`（26 KB 内联 PNG，脚本 `tools/generate_miniprogram_worldmap.py`）。17 个国家按 `content.countrySummary()` 的真实经纬度投成金色光点（冰岛无 stops，补标准地理中心坐标 64.1466/-21.9426），按首次到访顺序 75ms 间隔依次点亮；点光点 → 放大+光晕扩散+详情卡（城市/照片/旅行数/首次到访）→ 「看看这一站」跳 `/pages/atlas/country?name=…`。三列大数字加 720ms count-up。slogan 改「每走过一处，就在这里留一个标」。
+- **收藏椭圆根因**：`app.wxss` 全局 `button { width:auto; border-radius:0 }` 叠加小程序 button UA 样式，把 `.bookmark-button` 撑成横向胶囊。改成 `<view class="bookmark">` + 无底小星标（26rpx、文字阴影保证浅色照片上可见）。
+- **验证**：8 组 node 测试全过；全部 JS `node --check` 通过（含 565 KB 内联文件）；WXML 20 个事件 handler 全部有对应 JS 函数；官网 `build.py` 前后 sha256 一致（`ca4aa515…`）。
+- **交付**：CLI `upload -v 1.2.3` 成功；`preview -f image -o` 生成 `../deliverables/wechat-release/preview-1.2.3.png`（QR payload 有效）；静态预览页 `preview-ui.html` 同步新首屏、内嵌 26 张封面与地图、可点光点看详情，右侧二维码换成 1.2.3。
+- 仍是开发版，未审核未上架；§9 外部待办不变。
