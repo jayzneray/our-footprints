@@ -1,14 +1,33 @@
 <scroll-view scroll-y enhanced show-scrollbar="{{false}}" class="page-scroll">
   <view class="page index-page" bindtouchstart="onTabTouchStart" bindtouchend="onTabTouchEnd">
-    <view class="page-head">
-      <view class="page-head-main">
-        <view class="page-title">留标</view>
-        <view class="page-sub">兴兴和嘉怡，走过的地方</view>
+    <!-- 首屏：留标 = 留下标记，走过的地方都亮着 -->
+    <view class="hero">
+      <view class="hero-top">
+        <view class="hero-top-main">
+          <view class="hero-eyebrow">留下标记</view>
+          <view class="hero-title">留标</view>
+          <view class="hero-sub">走过的地方，都在这里亮着</view>
+        </view>
+        <button class="head-action" bindtap="createTrip" aria-label="记一段旅行">＋</button>
       </view>
-      <button class="head-action" bindtap="createTrip" aria-label="记一段旅行">＋</button>
+
+      <view class="hero-stats">
+        <view class="hero-stat"><text class="hero-num">{{stats.countries}}</text><text class="hero-unit">个国家</text></view>
+        <view class="hero-stat"><text class="hero-num">{{stats.cities}}</text><text class="hero-unit">座城市</text></view>
+        <view class="hero-stat"><text class="hero-num">{{stats.entries}}</text><text class="hero-unit">段旅行</text></view>
+      </view>
+
+      <view class="hero-marks">
+        <view wx:for="{{marks}}" wx:key="id" class="mark {{item.big ? 'big' : ''}}" style="opacity:{{item.opacity}}"></view>
+      </view>
+      <view class="hero-foot">已点亮 {{stats.cities}} 处 · {{stats.photos}} 张照片 · 每一处都是留下的标记</view>
     </view>
 
-    <view class="journey-line">{{stats.trips}} 段旅行 · {{stats.countries}} 个国家 · {{stats.cities}} 座城市</view>
+    <view class="region-switch" role="tablist">
+      <button class="{{region === 'all' ? 'active' : ''}}" data-value="all" bindtap="setRegion" role="tab">全部</button>
+      <button class="{{region === 'world' ? 'active' : ''}}" data-value="world" bindtap="setRegion" role="tab">国际旅行</button>
+      <button class="{{region === 'china' ? 'active' : ''}}" data-value="china" bindtap="setRegion" role="tab">国内旅行</button>
+    </view>
 
     <view class="index-tools">
       <view class="search-field"><text class="search-symbol">⌕</text><input value="{{query}}" bindinput="onSearchInput" placeholder="搜索旅行、城市" placeholder-class="placeholder" confirm-type="search" /><button wx:if="{{query}}" class="search-clear" bindtap="clearSearch">×</button></view>
@@ -17,7 +36,7 @@
 
     <view wx:if="{{showFilters}}" class="filter-panel">
       <view class="filter-label">范围</view>
-      <scroll-view scroll-x enhanced show-scrollbar="{{false}}"><view class="chip-row"><button class="chip {{scope === 'all' ? 'active' : ''}}" data-value="all" bindtap="setScope">全部</button><button class="chip {{scope === 'favorites' ? 'active' : ''}}" data-value="favorites" bindtap="setScope">收藏</button><button class="chip {{scope === 'china' ? 'active' : ''}}" data-value="china" bindtap="setScope">国内旅行</button><button class="chip {{scope === 'local' ? 'active' : ''}}" data-value="local" bindtap="setScope">我添加的</button></view></scroll-view>
+      <scroll-view scroll-x enhanced show-scrollbar="{{false}}"><view class="chip-row"><button class="chip {{scope === 'all' ? 'active' : ''}}" data-value="all" bindtap="setScope">全部</button><button class="chip {{scope === 'favorites' ? 'active' : ''}}" data-value="favorites" bindtap="setScope">收藏</button><button class="chip {{scope === 'local' ? 'active' : ''}}" data-value="local" bindtap="setScope">我添加的</button></view></scroll-view>
       <view class="filter-label">年份</view>
       <scroll-view scroll-x enhanced show-scrollbar="{{false}}"><view class="chip-row"><button class="chip {{!year ? 'active' : ''}}" data-value="" bindtap="setYear">全部年份</button><button wx:for="{{years}}" wx:key="*this" class="chip {{year === item ? 'active' : ''}}" data-value="{{item}}" bindtap="setYear">{{item === '合集' ? '合集' : item}}</button></view></scroll-view>
       <view class="filter-label">同行</view>
@@ -29,21 +48,21 @@
     <view wx:if="{{trips.length}}" class="trip-grid">
       <view wx:for="{{trips}}" wx:key="id" class="trip-card">
         <view class="trip-card-media" bindtap="openTrip" data-id="{{item.id}}" role="button" aria-label="查看{{item.title}}">
-          <image wx:if="{{item.coverUrl && !item.coverError}}" src="{{item.coverUrl}}" mode="aspectFill" lazy-load binderror="onCoverError" data-index="{{index}}" class="trip-card-photo" />
+          <image wx:if="{{(item.coverLocal || item.coverUrl) && !item.coverError}}" src="{{item.coverLocal || item.coverUrl}}" mode="aspectFill" lazy-load binderror="onCoverError" data-index="{{index}}" class="trip-card-photo" />
           <view wx:else class="trip-card-fallback"><text>留标</text></view>
-          <view wx:if="{{item.photoCount}}" class="trip-card-count">{{item.photoCount}} 张</view>
         </view>
         <button class="bookmark-button {{item.favorite ? 'active' : ''}}" catchtap="toggleFavorite" data-id="{{item.id}}" aria-label="{{item.favorite ? '取消收藏' : '收藏'}}{{item.title}}">{{item.favorite ? '★' : '☆'}}</button>
         <view class="trip-card-body" bindtap="openTrip" data-id="{{item.id}}">
-          <view class="trip-card-date">{{item.dateLabel}}<text wx:if="{{item.custom}}" class="local-badge">新增</text></view>
+          <view class="trip-card-date">{{item.dateLabel}}<text wx:if="{{item.custom}}" class="local-badge">· 新增</text></view>
           <view class="trip-card-title">{{item.title}}</view>
           <view class="trip-card-summary">{{item.summary || item.routeLabel}}</view>
-          <view class="trip-card-meta">{{item.metaLabel}}</view>
+          <view class="trip-card-meta">{{item.photoCount}} 张照片{{item.metaLabel ? ' · ' + item.metaLabel : ''}}</view>
         </view>
       </view>
     </view>
     <view wx:else class="empty-state"><text class="empty-title">没有找到</text><button class="secondary-button empty-reset" bindtap="clearFilters">清除筛选</button></view>
 
+    <button class="add-trip-button" bindtap="createTrip">＋ 留下一段新旅程</button>
     <button class="page-footer-link" bindtap="openSync">同步与备份 ›</button>
   </view>
 </scroll-view>

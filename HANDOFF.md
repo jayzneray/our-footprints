@@ -630,3 +630,13 @@ node tests/navigation.test.js
 - 排查留档：连接器 `push_files` 实测 `403 Resource not accessible by integration`（只读授权）；OAuth 设备授权流程在自动化会话中授权按钮始终未提交成功，两条路均放弃，改用网页 PAT。若以后再遇 `duration: 0` 的 Page build failed，先主动请求一次干净重构建，不要改源码。
 
 **当前现状、完整待办与给下一个 AI 的接手指令统一见 [AGENTS.md](AGENTS.md) §7 / §9 / §10。** 本文件 §13.5 的旧待办清单中，GitHub 推送与官网发布两项已完成，其余外部依赖以 AGENTS.md 为准。
+
+
+## 13.11 2026-12-05 晚（1.2.2：首屏点亮统计与封面本地化）
+
+- 本人反馈：开屏不够惊艳、没体现「留标＝留下标记」、图片只有前两条能秒出、旅行页也要国内/国际切换、新增入口太小、图片上的椭圆徽章丑。
+- 改动：旅行页首屏换成「留下标记 / 留标 / 走过的地方，都在这里亮着」hero，含国家/城市/段旅行三列大数字与真实数量驱动的点亮点阵；新增 `region` 全部/国际/国内切换（`isChina`）；列表底部金色大按钮「＋ 留下一段新旅程」；删掉图片右下椭圆「N 张」与「新增」椭圆徽章，照片数并入文字元信息，只留右上角收藏。
+- 图片提速：卡片封面原为 `cover.large`（960px，实测单张约 80 KB，托管在 GitHub Pages，国内慢），改为 `coverUrl`=480px thumb + `coverLocal`=/assets/covers/<id>.webp（26 张共 713 KB），`onCoverError` 本地→远程→品牌占位三级降级；`coverLarge` 保留供详情页。`project.config.json` 加 `packOptions.include: [{type:folder,value:assets}]`。新增 `tools/generate_miniprogram_covers.py`。
+- 验证：8 组 node 测试、全部 JS `node --check`、WXML 事件绑定（navigation 测试）、官网 `build.py` 前后 sha256 一致（`ca4aa515…`）全绿。
+- 上传：CLI `upload -v 1.2.2` 成功（`✔ upload`，代码包 308042 字节）；重新 `preview -f image -o` 生成 `../deliverables/wechat-release/preview-1.2.2.png`（有效 QR，payload `mp.weixin.qq.com/a/...`）。CLI 的 size 只统计代码文件，不含静态资源，本地封面是否秒出需真机扫码确认。
+- 仍是开发版，未审核未上架；§9 外部待办不变。

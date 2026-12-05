@@ -67,8 +67,11 @@ public/photos/*  ───────→ 官网展示 + 小程序远程图片 U
 **官网**：顶部只有「旅行 / 足迹 / 随记」，手机底栏三格；打开根地址直接进旅行目录（三列大图卡片、照片为主），筛选默认折叠；已去掉「记一笔」「管理」常驻按钮、继续阅读浮层、加载遮罩、装饰英文、重复入口。世界地图保留（可点国家跳转，实际有用）。`renderHome()` 等旧代码仍在 bundle 但正常路由不进入，**不要恢复旧大首页**。
 
 **小程序**：底部三标签 **旅行 / 足迹 / 随记**。
-- 三页 `disableScroll: true` + 外层 `scroll-view scroll-y`，`utils/tabSwipe.js` 横滑切相邻标签、两端不滑出空白、纵向滚动不误触；统一 `.page-head` / `.page-head-main` / `.head-action`。
-- 「旅行」页头右上圆形「＋」、一行统计小字、搜索＋筛选面板、**单列大图卡片**（420rpx 封面 + 日期/标题/一句话/元信息），收藏浮在照片右上。
+- 三页 `disableScroll: true` + 外层 `scroll-view scroll-y`，`utils/tabSwipe.js` 横滑切相邻标签、两端不滑出空白、纵向滚动不误触；足迹/随记页仍用统一 `.page-head` / `.head-action`。
+- 「旅行」首屏是**点亮统计 hero**：「留下标记」眉标 + 品牌名「留标」+「走过的地方，都在这里亮着」，三列大数字（国家/城市/段旅行，取 `content.stats()`），下方 14 列点阵（前 N 个大点=国家，其余小点=城市，数量全部来自真实统计），底部「已点亮 N 处」。
+- 首屏下是**全部 / 国际旅行 / 国内旅行**切换（`region` + `isChina`），搜索＋筛选面板（已移除重复的「国内旅行」chip），**单列大图卡片**（420rpx 封面 + 日期/标题/一句话/元信息含照片数），右上角只保留收藏小标志，**图片上不再有「N 张」椭圆徽章**，「新增」改成纯文字。
+- 列表底部有醒目的金色「＋ 留下一段新旅程」大按钮（`createTrip`），页头右上 ＋ 保留。
+- **封面加载**：`utils/catalog.js` 的 `decorate` 给每条旅行加 `coverLocal`（`/assets/covers/<id>.webp`）、`coverLarge`（详情大图）、`coverUrl`（480px 远程缩略图）与 `isChina`。卡片优先本地封面 → 失败降级远程 thumb → 再失败显示「留标」占位；26 张 480px 封面由 `tools/generate_miniprogram_covers.py` 从 `public/photos/*-480.webp` 生成，`project.config.json` 的 `packOptions.include` 强制打包 `assets`。
 - 「足迹」分 **国际旅行 / 国内旅行**：国际按国家 → 该国旅行与照片；国内按**省份 → 城市 → 照片**。无原生 `<map>` 组件，路线用文字呈现。
 - 「随记」只放还没整理成旅行的一句话 + 一张照片。
 - 备份、云同步、恢复原版收在「设置」页，不占主标签。
@@ -86,6 +89,7 @@ public/photos/*  ───────→ 官网展示 + 小程序远程图片 U
 - **官网做减法**：首页大图卡片、筛选默认折叠、修掉 `display:contents` 控件重叠、去掉重复按钮与装饰英文、底栏三格、去掉 `world.topo.json` 无用 preload 和加载遮罩。
 - **数据链路**：`data/trips-brief.kimi.json` 与 `tools/generate_miniprogram_catalog.py` 的 `china-diary` 标题改「国内旅行」，重新生成 `catalog.js`。
 - **交付**：上传 1.2.0、1.2.1 开发版；`git push` 推上 7 个提交（含二进制 `marker.png` 与完整历史）；官网 Pages 新版上线；凭据托管进钥匙串；`HANDOFF.md` 增补 13.7–13.10 交接记录。
+- **1.2.2（2026-12-05 晚，按本人反馈改版）**：首屏加「留标 / 留下标记」点亮统计 hero；旅行页加国内/国际切换；列表底部加金色大号「留下一段新旅程」；去掉卡片图片上的椭圆「N 张」徽章与「新增」椭圆，照片数并入文字元信息；封面由 960px 远程大图改为本地 480px 打包封面 + 远程 thumb 两级降级（`decorate` 新增 `coverLocal`/`coverLarge`/`isChina`，`onCoverError` 两级降级）；`project.config.json` 加 `packOptions.include` 强制打包 assets；新增 `tools/generate_miniprogram_covers.py`。
 
 ## 5. 标准作业流程（以后怎么改）
 
@@ -121,6 +125,12 @@ CLI=/Applications/wechatwebdevtools.app/Contents/MacOS/cli
 ```bash
 node tools/serve.js          # Node 脚本，不要用 python3 跑；页面要 fetch JSON，不能用 file://
 ```
+
+**5.7 更新小程序封面（公开数据或照片变了就跑）**
+```bash
+python3 tools/generate_miniprogram_covers.py   # 从 public/photos/*-480.webp 生成 26 张 assets/covers/<id>.webp
+```
+不要手改 `miniprogram/assets/covers/`，它是生成物。
 
 **5.7 提交与推送**
 ```bash
@@ -182,7 +192,7 @@ node -e "const s=require('fs').readFileSync('index.html','utf8');const m=s.match
 
 - **代码**：小程序与官网改动全部落地；`git status -sb` 干净，本地 = 远程。
 - **官网**：线上新版已上线，线上 `index.html` 与本地 sha256 一致。
-- **小程序**：1.2.1 开发版已上传（304431 字节），**未提交审核、未上架**。线上无发布版本。
+- **小程序**：1.2.2 开发版已上传（代码包 308042 字节 + 26 张本地封面 713 KB），**未提交审核、未上架**。线上无发布版本。CLI 的包大小只统计代码文件、不显示静态资源；封面是否秒出需真机验证，已配三级降级不会白屏。
 - **GitHub**：推送完成，凭据已托管，本环境可直接 `git push`。
 - **云同步**：未联通。`public/data/sync-config.json` 的 `envId` 为空，云函数未部署，此前 `cloud env list` 返回 `ret: 1000`。
 - **第二条渠道**：WorkBuddy 分享链接独立、未同步新版，需单独重新发布。

@@ -37,7 +37,7 @@ Page({
       const trip = {
         ...source,
         date: source.dateLabel,
-        coverPath: source.coverUrl,
+        coverPath: source.coverLarge || source.coverUrl,
         coverError: false,
         transportLabel: (source.transport || []).join(' · '),
         stats: [
