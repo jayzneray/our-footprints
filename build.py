@@ -63,11 +63,11 @@ html = f'''<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>留标</title>
-<meta name="description" content="兴兴嘉怡一起的留标：走过的城市和路线。">
+<meta name="description" content="留标：走过的城市和路线，每走过一处就留一个标。">
 <meta name="theme-color" content="#12100E">
 <link rel="canonical" href="https://jayzneray.github.io/our-footprints/">
 <meta property="og:title" content="留标">
-<meta property="og:description" content="兴兴嘉怡一起的留标：走过的城市和路线。">
+<meta property="og:description" content="留标：走过的城市和路线，每走过一处就留一个标。">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:url" content="https://jayzneray.github.io/our-footprints/">

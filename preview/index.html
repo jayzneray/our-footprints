@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>旅行日志</title>
-<meta name="description" content="兴兴嘉怡一起的旅行日志：走过的城市和路线。">
+<title>留标</title>
+<meta name="description" content="留标：走过的城市和路线，每走过一处就留一个标。">
 <meta name="theme-color" content="#12100E">
-<meta property="og:title" content="旅行日志">
+<meta property="og:title" content="留标">
 <meta property="og:description" content="Somewhere between here and everywhere.">
 <meta property="og:image" content="public/og-cover.jpg">
 <link rel="icon" href="public/favicon.svg" type="image/svg+xml">
@@ -861,7 +861,7 @@ body.is-detail .menub{display:flex}
 <div class="veil" id="veil"></div>
 <div class="progress" id="progress"></div>
 <header class="top" id="top">
-  <a class="mark" href="#/">旅行日志<i>Travel Journal</i></a>
+  <a class="mark" href="#/">留标<i>Liubiao</i></a>
   <a class="back" href="#/">←&nbsp; 全部旅行</a>
   <div class="d-title" id="dtitle"></div>
   <div style="display:flex;align-items:center;gap:22px">
@@ -1460,7 +1460,7 @@ function renderHome(view){
  var nc=isMob()?3:6,cols=[];for(var c=0;c<nc;c++)cols.push(MOS.filter(function(p,k){return k%nc===c}).slice(0,2));
  h+='<section class="hero hero-m" id="globe"><div class="mosaic" aria-hidden="true">'+cols.map(function(col,c){return '<div class="mc mc'+c+'">'+col.map(function(p){return img(p,{eager:true,alt:'',sizes:isMob()?'34vw':'17vw'})}).join('')+'</div>'}).join('')+'</div>'+
   '<div class="hglobe"><div class="gl-canvas" id="gl"></div></div><div class="gscrub" id="gscrub"></div>'+
-  '<div class="cap"><div class="eyebrow latin">'+yr+'</div><h1>'+chars('旅行日志',.45)+'</h1><div class="en latin">Somewhere between here and everywhere</div></div>'+
+  '<div class="cap"><div class="eyebrow latin">'+yr+'</div><h1>'+chars('留标',.45)+'</h1><div class="en latin">Somewhere between here and everywhere</div></div>'+
   '<div class="gl-card" id="glcard" aria-live="polite"></div>'+
   '<div class="ghint">拖动地球，点一条线</div><a class="cue" href="#y2026" data-scroll="y2026">往下<i></i></a></section>';
  // chapters
@@ -1599,7 +1599,7 @@ function tripCard(t,n,L){
 function rboxHTML(t){var seen={},chips=[];t.stops.forEach(function(s,i){if(s.area||seen[s.city])return;seen[s.city]=1;chips.push('<button type="button" class="chip" data-si="'+i+'">'+esc(s.city)+'</button>')});
  var n=t.nights||t.dayCount;return '<div class="rbox"><div class="rinfo">'+(n?'<div class="dn latin">'+p2(n)+'</div><div class="dl">'+(t.nights?'nights':'days')+'</div>':'')+'<div class="dd">'+fmtRange(t.start,t.end)+'</div>'+(chips.length?'<div class="chips">'+chips.join('')+'</div>':'')+'</div>'+
  '<a class="rthumb" href="#/trip/'+t.id+'" tabindex="-1">'+thumbs(t,'rth')+'</a>'+'</div>'}
-function footHTML(){return '<div class="foot"><div>旅行日志 · 兴兴嘉怡一起</div><div>背景音乐：Erik Satie《Gymnopédie No. 1》，Robin Alciatore 演奏；Chopin《降 E 大调夜曲 Op. 9 No. 2》，Frank Lévy 演奏。均为公有领域录音，来自 <a href="https://musopen.org/" target="_blank" rel="noopener">Musopen</a> / <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>。</div></div>'}
+function footHTML(){return '<div class="foot"><div>留标 · 兴兴嘉怡一起</div><div>背景音乐：Erik Satie《Gymnopédie No. 1》，Robin Alciatore 演奏；Chopin《降 E 大调夜曲 Op. 9 No. 2》，Frank Lévy 演奏。均为公有领域录音，来自 <a href="https://musopen.org/" target="_blank" rel="noopener">Musopen</a> / <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>。</div></div>'}
 
 function setupHome(view){
  reveal(view);
@@ -2152,9 +2152,9 @@ function route(first){
  var go=function(){cleanup();
   document.body.classList.toggle('is-detail',r.v!=='home');
   try{
-   if(r.v==='trip'){renderDetail(view,r.id);window.scrollTo(0,0);document.title=(BYID[r.id]?BYID[r.id].title+' · ':'')+'旅行日志'}
-   else if(r.v==='country'){renderCountry(view,r.id);window.scrollTo(0,0);document.title=r.id+' · 旅行日志'}
-   else{renderHome(view);document.title='旅行日志';
+   if(r.v==='trip'){renderDetail(view,r.id);window.scrollTo(0,0);document.title=(BYID[r.id]?BYID[r.id].title+' · ':'')+'留标'}
+   else if(r.v==='country'){renderCountry(view,r.id);window.scrollTo(0,0);document.title=r.id+' · 留标'}
+   else{renderHome(view);document.title='留标';
     if(r.anchor&&!document.getElementById(r.anchor)){cleanup();view.innerHTML=missHTML();document.body.classList.add('is-detail');window.scrollTo(0,0)}
     else if(r.anchor&&(jump||!curRoute||curRoute.v==='home'||!homeY)){var an=r.anchor;requestAnimationFrame(function(){scrollToId(an,true)})}
     else window.scrollTo(0,curRoute&&curRoute.v!=='home'?homeY:0)}
