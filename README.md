@@ -16,4 +16,5 @@
 - 官网：`python3 build.py`；本地预览 `node tools/serve.js`（Node 脚本，默认 `http://127.0.0.1:8809/`）。
 - 小程序公开目录 `miniprogram/data/catalog.js` 也是生成物，公开数据变化后跑 `python3 tools/generate_miniprogram_catalog.py`。
 - 加一段新旅行见 [HOW-TO-ADD-A-TRIP.md](HOW-TO-ADD-A-TRIP.md)；小程序功能与本机数据见 [miniprogram/README.md](miniprogram/README.md)。
+- 给家人看的静态预览页 / 自包含分享页在 [deliverables/wechat-release/](deliverables/wechat-release/)，两份 HTML 同源，改一份要同步另一份；重出二维码、内联资源重做、线上分享渠道的规则见同目录 README.md。
 - 改完跑 AGENTS.md §6 的整套验证，再 `git push origin main`（凭据已托管，直接推即可）。
